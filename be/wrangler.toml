@@ -1,0 +1,25 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "tablegamesarena-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# Local dev serves on http://localhost:8787 (wrangler dev default).
+
+[vars]
+# Comma-separated list of browser origins allowed by CORS.
+# Add the FE workers.dev origin after first FE deploy, then redeploy BE.
+ALLOWED_ORIGINS = "http://localhost:3000"
+
+# --- Durable Objects: one RoomDurableObject per room/session ---
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "RoomDurableObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomDurableObject"]
+
+# Secrets (never commit):
+#   local  -> be/.dev.vars   (see .dev.vars.example, `npm run dev:vars`)
+#   deploy -> npx wrangler secret put SUPABASE_URL
+#             npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY

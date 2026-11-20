@@ -1,0 +1,23 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "tablegamesarena"
+main = ".open-next/worker.js"
+compatibility_date = "2026-11-14"
+compatibility_flags = ["nodejs_compat"]
+upload_source_maps = true
+workers_dev = true
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[observability]
+enabled = true
+
+# Fill for your own deploy, or copy this file to wrangler.private.toml (gitignored).
+# SITE_PASSWORD is a Worker secret: npx wrangler secret put SITE_PASSWORD
+[vars]
+NEXT_PUBLIC_APP_URL = "http://localhost:3000"
+NEXT_PUBLIC_API_URL = "http://localhost:8787"
+NEXT_PUBLIC_WS_URL = "ws://localhost:8787"
+NEXT_PUBLIC_SUPABASE_URL = ""
+NEXT_PUBLIC_SUPABASE_ANON_KEY = ""

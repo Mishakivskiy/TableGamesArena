@@ -1,0 +1,25 @@
+{
+  "name": "@tablegamesarena/be",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "predev": "node scripts/sync-dev-vars.mjs",
+    "dev:vars": "node scripts/sync-dev-vars.mjs",
+    "deploy": "sh -c 'cfg=wrangler.toml; [ -f wrangler.private.toml ] && cfg=wrangler.private.toml; wrangler deploy --config \"$cfg\"'",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261114.1",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9",
+    "wrangler": "^4.162.0"
+  }
+}

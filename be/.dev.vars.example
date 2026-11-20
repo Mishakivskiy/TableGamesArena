@@ -1,0 +1,9 @@
+# Copy to .dev.vars (gitignored) or run `npm run dev:vars` to copy from the root .env.
+# Values come from Supabase dashboard -> Settings -> API. Never commit real secrets.
+
+SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+# service_role / secret key: bypasses RLS. Worker/DO only, NEVER expose to FE.
+SUPABASE_SERVICE_ROLE_KEY=
+
+# Optional override of wrangler.toml [vars]
+# ALLOWED_ORIGINS=http://localhost:3000

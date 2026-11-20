@@ -1,0 +1,18 @@
+# Supabase CLI config (be/).
+# Link once:  npx supabase link --project-ref <SUPABASE_PROJECT_REF>
+# Push to cloud:  npx supabase db push --remote
+
+[api]
+enabled = true
+
+[db]
+major_version = 15
+
+[auth]
+enabled = true
+# Hosted Auth URL Configuration (push via Management API / Dashboard).
+# Site URL = post-login fallback when redirect_to is missing/disallowed.
+site_url = "http://localhost:3000"
+additional_redirect_urls = [
+  "http://localhost:3000/auth/callback",
+]

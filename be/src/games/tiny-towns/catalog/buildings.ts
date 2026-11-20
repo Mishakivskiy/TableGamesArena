@@ -1,0 +1,322 @@
+import type { CardDefinition } from './types.js';
+
+/**
+ * All 25 building cards: Cottage + 4 per category (red/grey/orange/green/yellow/black).
+ * Source of truth: docs/games/tiny-towns/04_BUILDINGS_AND_SCORING.md
+ */
+export const BUILDINGS: readonly CardDefinition[] = [
+  // ── Cottage (blue) ────────────────────────────────────────────────────────
+  {
+    id: 'COTTAGE',
+    name: 'Cottage',
+    category: 'COTTAGE',
+    pattern: [
+      [null, 'WHEAT'],
+      ['BRICK', 'GLASS'],
+    ],
+    needsFeeding: true,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'COTTAGE',
+    text: '3 VP if this building is fed.',
+  },
+
+  // ── Red (feeders) ─────────────────────────────────────────────────────────
+  {
+    id: 'FARM',
+    name: 'Farm',
+    category: 'RED',
+    pattern: [
+      ['WHEAT', 'WHEAT'],
+      ['WOOD', 'WOOD'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'FEEDER',
+    text: 'Feeds 4 buildings anywhere in your town.',
+  },
+  {
+    id: 'GRANARY',
+    name: 'Granary',
+    category: 'RED',
+    pattern: [
+      ['WHEAT', 'WHEAT'],
+      ['WOOD', 'BRICK'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'FEEDER',
+    text: 'Feeds all buildings in the 8 squares surrounding this building.',
+  },
+  {
+    id: 'GREENHOUSE',
+    name: 'Greenhouse',
+    category: 'RED',
+    pattern: [
+      ['WHEAT', 'GLASS'],
+      ['WOOD', 'WOOD'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'FEEDER',
+    text: 'Feeds 1 contiguous group of buildings anywhere in your town.',
+  },
+  {
+    id: 'ORCHARD',
+    name: 'Orchard',
+    category: 'RED',
+    pattern: [
+      ['STONE', 'WHEAT'],
+      ['WHEAT', 'WOOD'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'FEEDER',
+    text: 'Feeds all buildings in the same row and column as this building.',
+  },
+
+  // ── Grey (wells) ──────────────────────────────────────────────────────────
+  {
+    id: 'FOUNTAIN',
+    name: 'Fountain',
+    category: 'GREY',
+    pattern: [['WOOD', 'STONE']],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'FOUNTAIN',
+    text: '2 VP if adjacent to a grey building.',
+  },
+  {
+    id: 'MILLSTONE',
+    name: 'Millstone',
+    category: 'GREY',
+    pattern: [['WOOD', 'STONE']],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'MILLSTONE',
+    text: '2 VP if adjacent to a red or yellow building.',
+  },
+  {
+    id: 'SHED',
+    name: 'Shed',
+    category: 'GREY',
+    pattern: [['WOOD', 'STONE']],
+    needsFeeding: false,
+    placementRule: 'ANY_EMPTY_SQUARE',
+    scoringKind: 'SHED',
+    text: '1 VP. May be constructed on any empty square in your town.',
+  },
+  {
+    id: 'WELL',
+    name: 'Well',
+    category: 'GREY',
+    pattern: [['WOOD', 'STONE']],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'WELL',
+    text: '1 VP for each adjacent Cottage.',
+  },
+
+  // ── Orange (chapels) ──────────────────────────────────────────────────────
+  {
+    id: 'ABBEY',
+    name: 'Abbey',
+    category: 'ORANGE',
+    pattern: [
+      [null, null, 'GLASS'],
+      ['BRICK', 'STONE', 'STONE'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'ABBEY',
+    text: '3 VP if not adjacent to a black, green, or yellow building.',
+  },
+  {
+    id: 'CHAPEL',
+    name: 'Chapel',
+    category: 'ORANGE',
+    pattern: [
+      [null, null, 'GLASS'],
+      ['STONE', 'GLASS', 'STONE'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'CHAPEL',
+    text: '1 VP for each fed Cottage.',
+  },
+  {
+    id: 'CLOISTER',
+    name: 'Cloister',
+    category: 'ORANGE',
+    pattern: [
+      [null, null, 'GLASS'],
+      ['WOOD', 'BRICK', 'STONE'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'CLOISTER',
+    text: '1 VP for each orange building in a corner of your town.',
+  },
+  {
+    id: 'TEMPLE',
+    name: 'Temple',
+    category: 'ORANGE',
+    pattern: [
+      [null, null, 'GLASS'],
+      ['BRICK', 'BRICK', 'STONE'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'TEMPLE',
+    text: '4 VP if adjacent to 2 or more fed Cottages.',
+  },
+
+  // ── Green (taverns) ───────────────────────────────────────────────────────
+  {
+    id: 'ALMSHOUSE',
+    name: 'Almshouse',
+    category: 'GREEN',
+    pattern: [['STONE', 'STONE', 'GLASS']],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'ALMSHOUSE',
+    text: 'VP based on your constructed green buildings: 1→-1, 2→5, 3→-3, 4→15, 5→-5, 6→26.',
+  },
+  {
+    id: 'FEAST_HALL',
+    name: 'Feast Hall',
+    category: 'GREEN',
+    pattern: [['WOOD', 'WOOD', 'GLASS']],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'FEAST_HALL',
+    text: '2 VP. +1 VP if you have more green buildings than the player on your right.',
+  },
+  {
+    id: 'INN',
+    name: 'Inn',
+    category: 'GREEN',
+    pattern: [['WHEAT', 'STONE', 'GLASS']],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'INN',
+    text: '3 VP if not in a row or column with another green building.',
+  },
+  {
+    id: 'TAVERN',
+    name: 'Tavern',
+    category: 'GREEN',
+    pattern: [['BRICK', 'BRICK', 'GLASS']],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'TAVERN',
+    text: 'VP based on your constructed green buildings: 1→2, 2→5, 3→9, 4→14, 5→20.',
+  },
+
+  // ── Yellow (theaters) ─────────────────────────────────────────────────────
+  {
+    id: 'BAKERY',
+    name: 'Bakery',
+    category: 'YELLOW',
+    pattern: [
+      [null, 'WHEAT', null],
+      ['BRICK', 'GLASS', 'BRICK'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'BAKERY',
+    text: '3 VP if adjacent to a red or black building.',
+  },
+  {
+    id: 'MARKET',
+    name: 'Market',
+    category: 'YELLOW',
+    pattern: [
+      [null, 'WOOD', null],
+      ['STONE', 'GLASS', 'STONE'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'MARKET',
+    text: '1 VP for each yellow building in the same row or column (not both) as this building.',
+  },
+  {
+    id: 'TAILOR',
+    name: 'Tailor',
+    category: 'YELLOW',
+    pattern: [
+      [null, 'WHEAT', null],
+      ['STONE', 'GLASS', 'STONE'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'TAILOR',
+    text: '1 VP. +1 VP for each yellow building in the 4 center squares in your town.',
+  },
+  {
+    id: 'THEATER',
+    name: 'Theater',
+    category: 'YELLOW',
+    pattern: [
+      [null, 'STONE', null],
+      ['WOOD', 'GLASS', 'WOOD'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'THEATER',
+    text: '1 VP for each other unique building type in the same row and column as this building.',
+  },
+
+  // ── Black (factories) ─────────────────────────────────────────────────────
+  {
+    id: 'BANK',
+    name: 'Bank',
+    category: 'BLACK',
+    pattern: [
+      ['WHEAT', 'WHEAT', null],
+      ['WOOD', 'GLASS', 'BRICK'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'BANK',
+    text: '4 VP. When constructed, place a resource on this building that is not on another Bank in your town. As Master Builder, you can no longer name the resource on your Bank.',
+  },
+  {
+    id: 'FACTORY',
+    name: 'Factory',
+    category: 'BLACK',
+    pattern: [
+      ['WOOD', null, null, null],
+      ['BRICK', 'STONE', 'STONE', 'BRICK'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'NONE',
+    text: 'When constructed, place 1 of the 5 resources on this building. When another player names this resource, you may place a different resource instead.',
+  },
+  {
+    id: 'TRADING_POST',
+    name: 'Trading Post',
+    category: 'BLACK',
+    pattern: [
+      ['STONE', 'WOOD', null],
+      ['STONE', 'WOOD', 'BRICK'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'TRADING_POST',
+    text: '1 VP. You may treat this building as a wild resource for future buildings.',
+  },
+  {
+    id: 'WAREHOUSE',
+    name: 'Warehouse',
+    category: 'BLACK',
+    pattern: [
+      ['WHEAT', 'WOOD', 'WHEAT'],
+      ['BRICK', null, 'BRICK'],
+    ],
+    needsFeeding: false,
+    placementRule: 'ON_PATTERN_SQUARE',
+    scoringKind: 'WAREHOUSE',
+    text: '-1 VP for each resource on this building. Each Warehouse can store 3 resources. When another player names a resource, you may place that resource on a Warehouse or swap it with another resource on a Warehouse.',
+  },
+];

@@ -1,0 +1,57 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# env & secrets — never commit filled values
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+be/.dev.vars
+be/.dev.vars.*
+!be/.dev.vars.example
+fe/.env*.local
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# local production wrangler overlays (real origins / publishable keys)
+be/wrangler.private.toml
+fe/wrangler.private.toml
+
+# private notes (not part of the public repo)
+docs/
+**/*.md
+!/README.md
+!LICENSE
+!LICENSE.md
+
+# supabase link cache (project ref, pooler host)
+be/supabase/.temp/
+
+# local playtest crops
+.tmp_tt_crops/
+
+# build / tooling
+dist/
+.next/
+.open-next/
+.wrangler/
+.turbo/
+coverage/
+*.tsbuildinfo
+fe/cloudflare-env.d.ts
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.cursor/
+
+# logs
+*.log
+npm-debug.log*
