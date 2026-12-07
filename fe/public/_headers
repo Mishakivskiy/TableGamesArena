@@ -1,0 +1,14 @@
+# Cloudflare Workers static assets (OpenNext copies public/ → .open-next/assets)
+/games/elias/pwa/elias.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
+
+/games/elias/sw.js
+  Content-Type: application/javascript; charset=utf-8
+  Cache-Control: no-cache
+
+/games/elias/packs/manifest.json
+  Cache-Control: no-cache
+
+/games/elias/packs/*.v*.json
+  Cache-Control: public, max-age=31536000, immutable

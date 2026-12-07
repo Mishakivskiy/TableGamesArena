@@ -23,7 +23,10 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/api/gate") ||
     pathname.startsWith("/auth/callback") ||
     pathname.startsWith("/_next") ||
-    pathname === "/favicon.ico";
+    pathname === "/favicon.ico" ||
+    pathname.startsWith("/games/elias/packs/") ||
+    pathname.startsWith("/games/elias/pwa/") ||
+    pathname === "/games/elias/sw.js";
 
   if (sitePasswordConfigured() && !gateExempt) {
     const cookie = request.cookies.get(SITE_GATE_COOKIE)?.value;
@@ -40,6 +43,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|icons/|images/|sounds/|games/elias/packs/).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icons/|images/|sounds/|games/elias/packs/|games/elias/pwa/|games/elias/sw\\.js).*)",
   ],
 };

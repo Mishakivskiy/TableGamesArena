@@ -22,6 +22,32 @@ const nextConfig = {
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL ?? "",
     NEXT_PUBLIC_WS_URL: process.env.NEXT_PUBLIC_WS_URL ?? "",
   },
+  async headers() {
+    return [
+      {
+        source: "/games/elias/pwa/elias.webmanifest",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "application/manifest+json",
+          },
+        ],
+      },
+      {
+        source: "/games/elias/sw.js",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache",
+          },
+          {
+            key: "Content-Type",
+            value: "application/javascript; charset=utf-8",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 initOpenNextCloudflareForDev();
