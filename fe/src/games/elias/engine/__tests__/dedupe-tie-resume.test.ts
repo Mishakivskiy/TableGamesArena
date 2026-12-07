@@ -35,11 +35,13 @@ describe("no duplicate words within a game", () => {
 describe("tie-break sudden death", () => {
   it("enters sudden death when totals tie after last round", () => {
     const packs = testPacks();
-    let { game, deps: d } = startWith(
+    const started = startWith(
       { format: "1v1", players: [["A"], ["B"]], drawingEnabled: false },
       packs,
       "tie",
     );
+    let game = started.game;
+    const d = started.deps;
     // Jump to last round summary with equal scores
     game = {
       ...game,
@@ -108,11 +110,13 @@ describe("tie-break sudden death", () => {
 describe("resume from saved state", () => {
   it("JSON round-trip preserves and continues play", () => {
     const packs = testPacks();
-    let { game, deps: d } = startWith(
+    const started = startWith(
       { format: "2v2", players: [["A1", "A2"], ["B1", "B2"]] },
       packs,
       "resume",
     );
+    let game = started.game;
+    const d = started.deps;
     game = toTimedActive(game, d, 7_000_000);
     game = run(game, { type: "guessed", now: 7_000_100 }, d);
 
@@ -129,11 +133,13 @@ describe("resume from saved state", () => {
 
   it("pause stores remaining; resume re-arms endsAt", () => {
     const packs = testPacks();
-    let { game, deps: d } = startWith(
+    const started = startWith(
       { format: "1v1", players: [["A"], ["B"]] },
       packs,
       "pause",
     );
+    let game = started.game;
+    const d = started.deps;
     const t0 = 8_000_000;
     game = toTimedActive(game, d, t0);
     const endsAt = game.turn!.endsAt!;

@@ -1,5 +1,8 @@
+import { eliasEn } from "@/games/elias/i18n/en";
+
 export const en = {
   brand: "Table Games Arena",
+  elias: eliasEn,
   gate: {
     password: "Password",
     enter: "Enter",
@@ -20,6 +23,8 @@ export const en = {
     subtitle: "Play table games online with friends. Starting with Tiny Towns.",
     continueGoogle: "Continue with Google",
     goLobby: "Go to lobby",
+    playElias: "Play Elias (local)",
+    eliasHint: "Pass one phone around — no login required.",
   },
   auth: {
     title: "Log in",
@@ -65,6 +70,9 @@ export const en = {
     editProfile: "Edit profile",
     supabaseMissing:
       "Supabase is not configured. Check the root .env.",
+    eliasTitle: "Elias",
+    eliasHint: "Local party game — one phone, no account needed.",
+    eliasPlay: "Play Elias",
   },
   room: {
     title: "Room {code}",

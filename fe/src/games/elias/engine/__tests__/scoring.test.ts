@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { createSeededRandom } from "../random";
-import { applyAndSyncCounter } from "../reducer";
-import { deps, run, startWith, testPacks, toTimedActive } from "./helpers";
+import { run, startWith, testPacks, toTimedActive } from "./helpers";
 
 describe("scoring per round", () => {
   it("R1: guessed +1, skipped -1", () => {
     const packs = testPacks();
-    let { game, deps: d } = startWith({ format: "1v1", players: [["A"], ["B"]] }, packs);
+    const started = startWith({ format: "1v1", players: [["A"], ["B"]] }, packs);
+    let game = started.game;
+    const d = started.deps;
     game = toTimedActive(game, d);
     expect(game.phase).toBe("TURN_ACTIVE");
     expect(game.turn?.card).toBeTruthy();
@@ -21,43 +22,20 @@ describe("scoring per round", () => {
   it("R2 taboo forbidden burns for -1", () => {
     const packs = testPacks();
     let { game, deps: d } = startWith(
-      { format: "1v1", players: [["A"], ["B"]], drawingEnabled: false },
-      packs,
-      "taboo",
-    );
-    // Skip to round 2: finish round 1 quickly by confirming empty reviews… instead jump state
-    game = {
-      ...game,
-      roundIndex: 1,
-      startTeam: 0,
-    };
-    const prepared = applyAndSyncCounter(
-      game,
-      { type: "continue" },
-      d,
-    );
-    // We're still on ROUND_INTRO of r1. Rebuild: start and manually set round
-    ({ game, deps: d } = startWith(
       { format: "1v1", players: [["A"], ["B"]] },
       packs,
       "taboo2",
-    ));
-    // Force round 2
+    );
+    // Jump via ROUND_SUMMARY → next round (TABOO)
     game = {
       ...game,
-      roundIndex: 1,
-      turnOrder: game.turnOrder,
+      phase: "ROUND_SUMMARY",
+      roundIndex: 0,
     };
     d = {
       ...d,
       random: createSeededRandom("taboo2", game.rngCounter),
       packs,
-    };
-    // ensure deck for taboo by going through prepare via continue from a fake ROUND_SUMMARY
-    game = {
-      ...game,
-      phase: "ROUND_SUMMARY",
-      roundIndex: 0,
     };
     game = run(game, { type: "continue" }, d);
     expect(game.phase).toBe("ROUND_INTRO");
@@ -95,7 +73,9 @@ describe("scoring per round", () => {
 
   it("timer end does not score current card", () => {
     const packs = testPacks();
-    let { game, deps: d } = startWith({ format: "1v1", players: [["A"], ["B"]] }, packs);
+    const started = startWith({ format: "1v1", players: [["A"], ["B"]] }, packs);
+    let game = started.game;
+    const d = started.deps;
     game = toTimedActive(game, d, 5_000_000);
     const cardId = game.turn!.card!.entryId;
     const beforeUsed = game.usedIds.includes(cardId);

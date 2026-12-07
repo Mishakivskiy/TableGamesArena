@@ -1,7 +1,15 @@
 export { createLobbyGame, assertValidForStart } from "./createGame";
 export { apply, applyAndSyncCounter, startGame } from "./reducer";
 export { createSeededRandom } from "./random";
-export { buildRoundPlan, defaultSettings, ROUNDS, validateSettings } from "./rules";
+export {
+  buildRoundPlan,
+  defaultSettings,
+  ROUNDS,
+  validateSettings,
+  COUNTDOWN_MS,
+  TIMER_GRACE_MS,
+  UNDO_WINDOW_MS,
+} from "./rules";
 export { filterPackEntries } from "./filters";
 export { buildTurnOrder, buildPlayers } from "./turns";
 export { pointsForOutcome, roundScores, totals, recomputeTeamScores } from "./scoring";

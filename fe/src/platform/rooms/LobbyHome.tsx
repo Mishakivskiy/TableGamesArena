@@ -74,6 +74,14 @@ export function LobbyHome({ displayName, avatarEmoji }: LobbyHomeProps) {
       </div>
 
       <div className="card stack">
+        <h2 className="card-title">{t("lobby.eliasTitle")}</h2>
+        <p className="muted">{t("lobby.eliasHint")}</p>
+        <Link href="/games/elias" className="btn">
+          {t("lobby.eliasPlay")}
+        </Link>
+      </div>
+
+      <div className="card stack">
         <h2 className="card-title">{t("lobby.createTitle")}</h2>
         <p className="muted">{t("lobby.createHint")}</p>
         <button

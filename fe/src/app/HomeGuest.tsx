@@ -22,6 +22,17 @@ export function HomeGuest() {
           {t("home.goLobby")}
         </Link>
       </div>
+      <div className="card stack" style={{ marginTop: 8 }}>
+        <h2 className="card-title" style={{ marginBottom: 0 }}>
+          {t("home.playElias")}
+        </h2>
+        <p className="muted" style={{ margin: 0 }}>
+          {t("home.eliasHint")}
+        </p>
+        <Link href="/games/elias" className="btn">
+          {t("home.playElias")}
+        </Link>
+      </div>
     </section>
   );
 }

@@ -1,7 +1,9 @@
+import { eliasUk } from "@/games/elias/i18n/uk";
 import type { Messages } from "./en";
 
 export const uk: Messages = {
   brand: "Table Games Arena",
+  elias: eliasUk as Messages["elias"],
   gate: {
     password: "Пароль",
     enter: "Увійти",
@@ -22,6 +24,8 @@ export const uk: Messages = {
     subtitle: "Грайте в настільні ігри онлайн з друзями. Починаємо з Tiny Towns.",
     continueGoogle: "Продовжити з Google",
     goLobby: "До лобі",
+    playElias: "Грати в Еліас (локально)",
+    eliasHint: "Один телефон між гравцями — без акаунта.",
   },
   auth: {
     title: "Увійти",
@@ -66,6 +70,9 @@ export const uk: Messages = {
     joinCodeInvalid: "Код має бути 6 літер/цифр.",
     editProfile: "Редагувати профіль",
     supabaseMissing: "Supabase не налаштовано. Перевірте кореневий .env.",
+    eliasTitle: "Еліас",
+    eliasHint: "Локальна гра — один телефон, без акаунта.",
+    eliasPlay: "Грати в Еліас",
   },
   room: {
     title: "Кімната {code}",
