@@ -4,6 +4,8 @@ type TimerBarProps = {
   /** Remaining time; `null` while no deadline is running (shows the full length). */
   remainingMs: number | null;
   totalMs: number;
+  /** After the buzzer: unlimited time for the card still on screen. */
+  lastWord?: boolean;
 };
 
 export function formatRemaining(ms: number): string {
@@ -15,7 +17,18 @@ export function formatRemaining(ms: number): string {
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
 }
 
-export function TimerBar({ remainingMs, totalMs }: TimerBarProps) {
+export function TimerBar({ remainingMs, totalMs, lastWord = false }: TimerBarProps) {
+  if (lastWord) {
+    return (
+      <div className="elias-timer is-last-word" role="status">
+        <span className="elias-timer-text">∞</span>
+        <div className="elias-timer-track" aria-hidden>
+          <div className="elias-timer-fill" style={{ transform: "scaleX(0)" }} />
+        </div>
+      </div>
+    );
+  }
+
   const effective = remainingMs ?? totalMs;
   const fraction =
     totalMs > 0 ? Math.min(1, Math.max(0, effective / totalMs)) : 0;

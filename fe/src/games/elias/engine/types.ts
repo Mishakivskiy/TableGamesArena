@@ -173,6 +173,8 @@ export interface Turn {
   endsAt?: number;
   pausedRemainingMs?: number;
   countdownEndsAt?: number;
+  /** Timed rounds: timer expired; current card stays until Guessed/Skip/Forbidden. */
+  lastWord?: boolean;
   wordIndex: number;
   card: CurrentCard | null;
   results: CardResult[];

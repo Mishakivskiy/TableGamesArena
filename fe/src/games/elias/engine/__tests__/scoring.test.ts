@@ -71,20 +71,30 @@ describe("scoring per round", () => {
     expect(game.teams[team].score).toBe(0);
   });
 
-  it("timer end does not score current card", () => {
+  it("timer end keeps last word unlimited; resolving does not return it to the deck", () => {
     const packs = testPacks();
     const started = startWith({ format: "1v1", players: [["A"], ["B"]] }, packs);
     let game = started.game;
     const d = started.deps;
     game = toTimedActive(game, d, 5_000_000);
     const cardId = game.turn!.card!.entryId;
-    const beforeUsed = game.usedIds.includes(cardId);
-    expect(beforeUsed).toBe(true);
+    expect(game.usedIds.includes(cardId)).toBe(true);
     const endsAt = game.turn!.endsAt!;
     game = run(game, { type: "tick", now: endsAt }, d);
+    expect(game.phase).toBe("TURN_ACTIVE");
+    expect(game.turn?.lastWord).toBe(true);
+    expect(game.turn?.endsAt).toBeUndefined();
+    expect(game.turn?.card?.entryId).toBe(cardId);
+    expect(game.usedIds.includes(cardId)).toBe(true);
+
+    const team = game.turn!.teamIndex;
+    game = run(game, { type: "guessed", now: endsAt + 30_000 }, d);
     expect(game.phase).toBe("TURN_REVIEW");
-    expect(game.usedIds.includes(cardId)).toBe(false);
-    expect(game.teams[0].score + game.teams[1].score).toBe(0);
+    expect(game.teams[team].score).toBe(1);
+    expect(game.usedIds.includes(cardId)).toBe(true);
+    // Not sitting at the front of the deck for the next explainer
+    const deck = game.decks["elias-r1-hard"];
+    expect(deck?.order[deck.next]).not.toBe(cardId);
   });
 });
 

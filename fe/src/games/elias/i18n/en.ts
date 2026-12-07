@@ -106,6 +106,7 @@ export const eliasEn = {
     forbiddenHold: "Hold to mark",
     burned: "−1, card burned",
     undo: "Undo",
+    lastWord: "Last word — no time limit. Guess or skip, then the turn ends.",
   },
   word: {
     sudden: "Sudden death",

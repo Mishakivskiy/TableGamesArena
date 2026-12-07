@@ -34,13 +34,13 @@ export function TimedTurn({
 }: TimedTurnProps) {
   const t = useT();
   const totalMs = (round.turnSeconds ?? 60) * 1000;
-  const ended = remainingMs !== null && remainingMs <= 0;
+  const lastWord = Boolean(turn.lastWord);
   const turnPoints = turn.results.reduce((sum, r) => sum + r.points, 0);
   const lastOutcome = turn.results[turn.results.length - 1]?.outcome;
   const part = turn.card?.part;
   const isPeople = round.special === "PEOPLE_BOTH_PARTS";
   const isTaboo = round.special === "TABOO_FORBIDDEN";
-  const disabled = ended || !turn.card;
+  const disabled = !turn.card;
 
   const togglePart = (which: "first" | "last") => {
     dispatch({
@@ -52,8 +52,15 @@ export function TimedTurn({
   };
 
   return (
-    <div className="elias-screen-body elias-turn">
-      <TimerBar remainingMs={remainingMs} totalMs={totalMs} />
+    <div className={`elias-screen-body elias-turn${lastWord ? " is-last-word" : ""}`}>
+      <TimerBar
+        remainingMs={lastWord ? null : remainingMs}
+        totalMs={totalMs}
+        lastWord={lastWord}
+      />
+      {lastWord ? (
+        <p className="elias-last-word-banner">{t("elias.turn.lastWord")}</p>
+      ) : null}
 
       <div className="elias-turn-meta">
         <span>

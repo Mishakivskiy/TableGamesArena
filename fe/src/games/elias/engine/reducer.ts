@@ -1,4 +1,4 @@
-import { drawCard, ensureDeck, returnCardToFront } from "./deck";
+import { drawCard, ensureDeck } from "./deck";
 import { assertValidForStart, createLobbyGame } from "./createGame";
 import { buildRoundPlan } from "./rules";
 import { COUNTDOWN_MS, TIMER_GRACE_MS, UNDO_WINDOW_MS } from "./rules";
@@ -193,6 +193,21 @@ function finishCard(
   }
 
   if (rules.mode === "TIMED_TURN") {
+    // Last word after the buzzer: resolve it, then review (do not draw another).
+    if (g.turn?.lastWord) {
+      g = {
+        ...g,
+        phase: "TURN_REVIEW",
+        turn: {
+          ...g.turn!,
+          card: null,
+          endsAt: undefined,
+          pausedRemainingMs: undefined,
+          lastWord: true,
+        },
+      };
+      return { game: touch(g, now), effects };
+    }
     // Continue with next card while timer runs
     if (g.phase === "TURN_ACTIVE") {
       const next = drawIntoTurn(g, deps, true);
@@ -210,8 +225,14 @@ function finishCard(
   return { game: touch(g, now), effects };
 }
 
+/**
+ * Timed-turn clock finished.
+ * - Card on screen → "last word" with no timer (stay TURN_ACTIVE until resolved).
+ * - No card → go straight to review.
+ * The last word stays in usedIds (not returned to the deck), so the next
+ * explainer does not immediately draw the same card.
+ */
 function endTimedTurn(game: Game, now: number): ApplyResult {
-  const rules = currentRules(game);
   let g = game;
   const effects: Effect[] = [
     { kind: "sound", name: "buzzer" },
@@ -222,17 +243,44 @@ function endTimedTurn(game: Game, now: number): ApplyResult {
   }
 
   if (g.turn?.card) {
-    // Current card unscored → return to deck
-    const entryId = g.turn.card.entryId;
-    g = returnCardToFront(g, rules.packId, entryId);
     g = {
       ...g,
-      turn: { ...g.turn!, card: null },
+      phase: "TURN_ACTIVE",
+      turn: {
+        ...g.turn,
+        lastWord: true,
+        endsAt: undefined,
+        pausedRemainingMs: undefined,
+      },
     };
+    return { game: touch(g, now), effects };
   }
 
-  g = { ...g, phase: "TURN_REVIEW", turn: g.turn ? { ...g.turn, endsAt: undefined } : null };
+  g = {
+    ...g,
+    phase: "TURN_REVIEW",
+    turn: g.turn
+      ? { ...g.turn, endsAt: undefined, pausedRemainingMs: undefined }
+      : null,
+  };
   return { game: touch(g, now), effects };
+}
+
+/** If the clock already expired but lastWord was not set yet, arm it. */
+function ensureLastWordIfExpired(game: Game, now: number): Game {
+  if (!game.turn || game.turn.lastWord) return game;
+  if (game.turn.endsAt == null) return game;
+  if (now <= game.turn.endsAt + TIMER_GRACE_MS) return game;
+  if (!game.turn.card) return game;
+  return {
+    ...game,
+    turn: {
+      ...game.turn,
+      lastWord: true,
+      endsAt: undefined,
+      pausedRemainingMs: undefined,
+    },
+  };
 }
 
 function advanceAfterReview(game: Game, now: number): ApplyResult {
@@ -686,31 +734,25 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
       }
       if (game.phase !== "TURN_ACTIVE") throw new EngineError("WRONG_PHASE");
       if (!game.turn?.card) throw new EngineError("WRONG_PHASE");
-      if (
-        game.turn.endsAt != null &&
-        cmd.now > game.turn.endsAt + TIMER_GRACE_MS
-      ) {
-        return endTimedTurn(game, cmd.now);
+      {
+        const rules = currentRules(game);
+        if (rules.special === "PEOPLE_BOTH_PARTS") {
+          throw new EngineError("NOT_ALLOWED_IN_ROUND", "Use name/surname toggles");
+        }
+        const g = ensureLastWordIfExpired(game, cmd.now);
+        return finishCard(g, deps, "GUESSED", cmd.now);
       }
-      const rules = currentRules(game);
-      if (rules.special === "PEOPLE_BOTH_PARTS") {
-        // People: guessed only via both parts — treat as skip? disallow
-        throw new EngineError("NOT_ALLOWED_IN_ROUND", "Use name/surname toggles");
-      }
-      return finishCard(game, deps, "GUESSED", cmd.now);
     }
 
     case "skip": {
       if (game.phase !== "TURN_ACTIVE") throw new EngineError("WRONG_PHASE");
       const rules = currentRules(game);
       if (!rules.canSkip) throw new EngineError("NOT_ALLOWED_IN_ROUND");
-      if (
-        game.turn?.endsAt != null &&
-        cmd.now > game.turn.endsAt + TIMER_GRACE_MS
-      ) {
-        return endTimedTurn(game, cmd.now);
+      if (!game.turn?.card) throw new EngineError("WRONG_PHASE");
+      {
+        const g = ensureLastWordIfExpired(game, cmd.now);
+        return finishCard(g, deps, "SKIPPED", cmd.now);
       }
-      return finishCard(game, deps, "SKIPPED", cmd.now);
     }
 
     case "forbidden": {
@@ -719,7 +761,11 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
       if (rules.special !== "TABOO_FORBIDDEN") {
         throw new EngineError("NOT_ALLOWED_IN_ROUND");
       }
-      return finishCard(game, deps, "FORBIDDEN", cmd.now, { burn: true });
+      if (!game.turn?.card) throw new EngineError("WRONG_PHASE");
+      {
+        const g = ensureLastWordIfExpired(game, cmd.now);
+        return finishCard(g, deps, "FORBIDDEN", cmd.now, { burn: true });
+      }
     }
 
     case "personPart": {
@@ -729,7 +775,7 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
         throw new EngineError("NOT_ALLOWED_IN_ROUND");
       }
       if (!game.turn?.card) throw new EngineError("WRONG_PHASE");
-      let g = pushUndo(game, cmd.now);
+      let g = pushUndo(ensureLastWordIfExpired(game, cmd.now), cmd.now);
       const part = {
         first: g.turn!.card!.part?.first ?? false,
         last: g.turn!.card!.part?.last ?? false,
