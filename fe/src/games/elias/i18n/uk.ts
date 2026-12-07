@@ -60,6 +60,14 @@ export const eliasUk = {
     resume: "Продовжити",
     newGame: "Нова гра",
     resumeSummary: "{team0} проти {team1} · раунд {round}/{rounds}",
+    installTitle: "Додай на домашній екран",
+    installAndroid: "Так зручніше передавати телефон і грати офлайн.",
+    installIos:
+      "У Safari натисни Поділитися → «На екран Додому». Так зручніше й можна грати офлайн.",
+    installGeneric:
+      "Додай Еліас на домашній екран — зручніше передавати телефон і грати офлайн.",
+    installAction: "Встановити",
+    installDismiss: "Не зараз",
   },
   intro: {
     roundOf: "Раунд {n} з {total}",

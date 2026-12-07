@@ -60,6 +60,14 @@ export const eliasEn = {
     resume: "Resume game",
     newGame: "New game",
     resumeSummary: "{team0} vs {team1} · round {round}/{rounds}",
+    installTitle: "Add to Home Screen",
+    installAndroid: "Easier to pass the phone around — and it works offline.",
+    installIos:
+      "In Safari tap Share → Add to Home Screen. Easier to pass around and play offline.",
+    installGeneric:
+      "Add Elias to your Home Screen — easier to pass the phone and play offline.",
+    installAction: "Install",
+    installDismiss: "Not now",
   },
   intro: {
     roundOf: "Round {n} of {total}",

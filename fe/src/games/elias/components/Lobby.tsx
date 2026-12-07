@@ -11,6 +11,7 @@ import {
   type TeamFormat,
 } from "../engine";
 import type { SavedEnvelope } from "../storage/save";
+import { InstallPrompt } from "./InstallPrompt";
 import { roundI18nPrefix, teamClass } from "./helpers";
 
 type LobbyProps = {
@@ -172,6 +173,7 @@ export function Lobby({
 
   return (
     <form className="elias-lobby" onSubmit={submit}>
+      <InstallPrompt />
       <div className="elias-panel stack">
         <h1>{t("elias.lobby.title")}</h1>
         <p className="muted">{t("elias.lobby.subtitle")}</p>

@@ -1518,6 +1518,33 @@ button.tt-card-info:hover {
 
 /* Lobby */
 .elias-lobby { display: flex; flex-direction: column; gap: 14px; }
+.elias-install {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, #fe9b00 18%, transparent),
+      color-mix(in srgb, #ca09b0 12%, transparent)
+    ),
+    color-mix(in srgb, var(--surface) 94%, transparent);
+}
+.elias-install-title {
+  margin: 0 0 4px;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.elias-install-text { margin: 0; font-size: 0.92rem; line-height: 1.35; }
+.elias-install-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.elias-install-actions .btn { min-height: 44px; }
 .elias-panel {
   padding: 20px;
   border: 1.5px solid color-mix(in srgb, var(--border) 85%, transparent);
