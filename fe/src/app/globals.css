@@ -1655,7 +1655,7 @@ button.tt-card-info:hover {
   width: 100%;
   transform-origin: left center;
   background: linear-gradient(90deg, var(--accent-hot), var(--accent-2));
-  transition: transform 120ms linear;
+  /* No CSS transition — it fights rAF updates and looks frozen on mobile when frames drop. */
 }
 .elias-timer.is-low .elias-timer-text { color: var(--danger); }
 .elias-timer.is-low .elias-timer-fill { background: var(--danger); }
