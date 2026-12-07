@@ -63,7 +63,9 @@ export const eliasEn = {
     installTitle: "Add to Home Screen",
     installAndroid: "Easier to pass the phone around — and it works offline.",
     installIos:
-      "In Safari tap Share → Add to Home Screen. Easier to pass around and play offline.",
+      "Tap Share → Add to Home Screen. Easier to pass around and play offline.",
+    installIosOther:
+      "On iPhone the home-screen app only works from Safari: open this page in Safari → Share → Add to Home Screen.",
     installGeneric:
       "Add Elias to your Home Screen — easier to pass the phone and play offline.",
     installAction: "Install",
