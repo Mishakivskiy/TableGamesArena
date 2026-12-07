@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "Еліас — гра в слова",
+  title: "Еліас 2.0",
   description:
     "Вечіркова командна гра в слова на одному телефоні: пояснюй слова, табу, малювання, відомі люди та англійська.",
-  applicationName: "Еліас",
+  applicationName: "Еліас 2.0",
   manifest: "/games/elias/pwa/elias.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Еліас",
+    title: "Еліас 2.0",
     statusBarStyle: "black-translucent",
   },
   icons: {
