@@ -54,6 +54,15 @@
    "bytes": 96744,
    "gzipBytes": 10800,
    "entries": 1232
+  },
+  {
+   "id": "elias-r7-turkish",
+   "version": "1.0.0",
+   "file": "elias-r7-turkish.v1.0.0.json",
+   "sha256": "0547220bc819b06dab8f3c66eeacbad1416cf185fdf59d97f74733f04919130a",
+   "bytes": 17436,
+   "gzipBytes": 2214,
+   "entries": 53
   }
  ]
 }

@@ -45,7 +45,7 @@ describe("R7 Turkish optional round", () => {
 
   it("scores +2 / −2", () => {
     const packs = testPacks();
-    let { game, deps: d } = startWith(
+    const started = startWith(
       {
         format: "1v1",
         players: [["A"], ["B"]],
@@ -54,6 +54,8 @@ describe("R7 Turkish optional round", () => {
       packs,
       "r7score",
     );
+    let game = started.game;
+    const d = started.deps;
     expect(game.rounds[0]?.kind).toBe("TURKISH");
     const t0 = 40_000_000;
     game = toTimedActive(game, d, t0);
@@ -69,7 +71,6 @@ describe("R7 Turkish optional round", () => {
     );
     expect(game.teams[team].score).toBe(0);
 
-    // Confirm deltas via score log
     const deltas = game.scoreLog.map((e) => e.delta);
     expect(deltas).toContain(2);
     expect(deltas).toContain(-2);
@@ -77,15 +78,14 @@ describe("R7 Turkish optional round", () => {
 
   it("configure can enable TURKISH mid-lobby", () => {
     const packs = testPacks();
-    let { game, deps: d } = startWith(
+    const started = startWith(
       { format: "1v1", players: [["A"], ["B"]] },
       packs,
       "r7cfg",
     );
-    // Reset to lobby-like configure path after start is awkward; use fresh lobby via startGame path
     const configured = applyAndSyncCounter(
       {
-        ...game,
+        ...started.game,
         phase: "LOBBY",
         rounds: [],
         roundIndex: 0,
@@ -96,7 +96,7 @@ describe("R7 Turkish optional round", () => {
           enabledRounds: ["HARD", "TURKISH"],
         },
       },
-      d,
+      started.deps,
     ).game;
     expect(configured.rounds.map((r) => r.kind)).toEqual(["HARD", "TURKISH"]);
   });
