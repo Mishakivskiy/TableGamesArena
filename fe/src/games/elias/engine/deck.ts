@@ -63,6 +63,75 @@ export function ensureDeck(
 }
 
 /**
+ * Align a restored game with currently loaded packs: refresh versions,
+ * drop missing deck IDs, and clear a live card that no longer exists.
+ */
+export function reconcileGameWithPacks(
+  game: Game,
+  packs: Record<string, Pack>,
+): Game {
+  if (Object.keys(packs).length === 0) return game;
+
+  const present = new Set<string>();
+  const packVersions = { ...game.packVersions };
+  for (const [id, pack] of Object.entries(packs)) {
+    packVersions[id] = pack.version;
+    for (const entry of pack.entries) present.add(entry.id);
+  }
+
+  const decks: Game["decks"] = {};
+  for (const [packId, deck] of Object.entries(game.decks)) {
+    const pack = packs[packId];
+    if (!pack) {
+      decks[packId] = deck;
+      continue;
+    }
+    const inPack = new Set(pack.entries.map((e) => e.id));
+    const order = deck.order.filter((id) => inPack.has(id));
+    if (order.length === 0) {
+      // Drop empty deck so ensureDeck rebuilds from the current pack.
+      continue;
+    }
+    const next = deck.order
+      .slice(0, deck.next)
+      .filter((id) => inPack.has(id)).length;
+    decks[packId] = {
+      packId,
+      order,
+      next: Math.min(next, order.length),
+    };
+  }
+
+  let { turn, phase } = game;
+  if (turn?.card && !present.has(turn.card.entryId)) {
+    turn = {
+      ...turn,
+      card: null,
+      endsAt: undefined,
+      pausedRemainingMs: undefined,
+      countdownEndsAt: undefined,
+    };
+    if (
+      phase === "WORD_ACTIVE" ||
+      phase === "TURN_ACTIVE" ||
+      phase === "WORD_HIDDEN" ||
+      phase === "WORD_DONE" ||
+      phase === "COUNTDOWN"
+    ) {
+      phase = "HAND_OFF";
+    }
+  }
+
+  return {
+    ...game,
+    decks,
+    packVersions,
+    turn,
+    phase,
+  };
+}
+
+/**
  * Draw next unused card id. Adds to usedIds.
  * Exhausted: rebuild from pack minus usedIds; then reshuffle unscored return pool.
  */
@@ -79,12 +148,16 @@ export function drawCard(
   }
 
   const used = new Set(g.usedIds);
+  const packEntryIds = deps.packs[packId]
+    ? new Set(deps.packs[packId]!.entries.map((e) => e.id))
+    : null;
 
   const tryDraw = (d: Deck): string | null => {
     while (d.next < d.order.length) {
       const id = d.order[d.next]!;
       d.next += 1;
       if (used.has(id)) continue;
+      if (packEntryIds && !packEntryIds.has(id)) continue;
       return id;
     }
     return null;

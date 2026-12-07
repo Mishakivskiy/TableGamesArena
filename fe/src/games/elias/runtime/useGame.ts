@@ -5,6 +5,7 @@ import {
   applyAndSyncCounter,
   createLobbyGame,
   createSeededRandom,
+  reconcileGameWithPacks,
   type Command,
   type Effect,
   type Game,
@@ -230,9 +231,11 @@ export function useGame(): UseGameResult {
     }
 
     const revived = reviveSavedGame(saved, performance.now());
-    gameRef.current = revived;
-    setGame(revived);
-    if (revived.turn?.pausedRemainingMs != null) {
+    const packsNow = { ...getCachedPacks(), ...packsRef.current };
+    const reconciled = reconcileGameWithPacks(revived, packsNow);
+    gameRef.current = reconciled;
+    setGame(reconciled);
+    if (reconciled.turn?.pausedRemainingMs != null) {
       setShowPausedOverlay(true);
     }
   }, [ensurePack, pendingResume]);
