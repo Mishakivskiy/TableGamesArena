@@ -20,8 +20,15 @@ export const metadata: Metadata = {
         sizes: "32x32",
         type: "image/png",
       },
+      {
+        url: "/games/elias/pwa/icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
     ],
+    // iOS often prefers apple-touch-icon without a sizes attribute as well.
     apple: [
+      { url: "/games/elias/pwa/apple-touch-icon-180.png" },
       {
         url: "/games/elias/pwa/apple-touch-icon-180.png",
         sizes: "180x180",

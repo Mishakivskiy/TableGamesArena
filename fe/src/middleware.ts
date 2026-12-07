@@ -18,15 +18,16 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Elias is a public single-device PWA: gate must not wrap /games/elias, or
+  // iOS "Add to Home Screen" scrapes the password page (wrong title/icon).
   const gateExempt =
     pathname === SITE_GATE_PATH ||
     pathname.startsWith("/api/gate") ||
     pathname.startsWith("/auth/callback") ||
     pathname.startsWith("/_next") ||
     pathname === "/favicon.ico" ||
-    pathname.startsWith("/games/elias/packs/") ||
-    pathname.startsWith("/games/elias/pwa/") ||
-    pathname === "/games/elias/sw.js";
+    pathname === "/games/elias" ||
+    pathname.startsWith("/games/elias/");
 
   if (sitePasswordConfigured() && !gateExempt) {
     const cookie = request.cookies.get(SITE_GATE_COOKIE)?.value;
@@ -43,6 +44,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|icons/|images/|sounds/|games/elias/packs/|games/elias/pwa/|games/elias/sw\\.js).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icons/|images/|sounds/|games/elias(?:/|$)).*)",
   ],
 };
