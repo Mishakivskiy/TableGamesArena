@@ -109,6 +109,12 @@ export interface Settings {
   format: TeamFormat;
   teamNames: [string, string];
   players: [string[], string[]];
+  /**
+   * Which rounds to play (order follows ROUNDS). At least one required.
+   * Replaces the old drawing-only toggle.
+   */
+  enabledRounds: RoundKind[];
+  /** @deprecated Prefer enabledRounds; kept in sync for older call sites. */
   drawingEnabled: boolean;
   difficultyShift: DifficultyShift;
   oneVsOneScoring: "EXPLAINER" | "GUESSER";

@@ -45,7 +45,7 @@ export const eliasEn = {
     difficulty_normal: "Normal",
     difficulty_harder: "Harder",
     drawing: "Drawing round",
-    drawingHint: "Round 4 — draw with a finger (2 words × 60 s)",
+    drawingHint: "Round 4 — draw with a finger (111 s, as many words as you can)",
     mute: "Mute",
     muteHint: "Turns off beeps and vibration",
     namesRequired: "Enter all player names (equal teams).",
@@ -62,6 +62,7 @@ export const eliasEn = {
     scoringLabel: "Scoring",
     startsLabel: "Starts",
     timerTurn: "{seconds} s per turn",
+    timerTurnUnlimited: "{seconds} s for the whole turn · as many words as you can",
     timerWord: "{seconds} s × {count} words",
     pointsGuessed: "Guessed {points}",
     pointsSkipped: "Skip {points}",
@@ -83,7 +84,7 @@ export const eliasEn = {
     },
     drawing: {
       name: "Drawing",
-      rule: "Draw with a finger. No letters or numbers. Two words per turn.",
+      rule: "Draw with a finger. No letters or numbers. One 111 s turn — as many words as you can.",
     },
     twentyTwo: {
       name: "22 seconds",
@@ -111,9 +112,11 @@ export const eliasEn = {
   word: {
     sudden: "Sudden death",
     progress: "Word {n} of {total}",
+    progressOpen: "Word {n}",
     reveal: "Reveal",
     showWord: "Show word",
     revealHold: "Hold to reveal",
+    nextHold: "Next word",
     drawerOnly: "Look at the word — then turn the phone",
     hideNow: "Drawing…",
     undoStroke: "Undo stroke",

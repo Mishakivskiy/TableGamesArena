@@ -9,6 +9,7 @@ import { entryLabel, formatSigned, nowMs, type EliasDispatch } from "./helpers";
 import { TimerBar } from "./TimerBar";
 
 const REVEAL_HOLD_MS = 300;
+const NEXT_HOLD_MS = 300;
 /** Drawing round: the word is shown to the drawer for this long, then the canvas takes over. */
 const DRAWER_WORD_MS = 4000;
 
@@ -21,6 +22,8 @@ type WordTurnProps = {
   sudden: boolean;
   turn: Turn;
   wordsPerTurn: number;
+  /** Drawing: as many words as fit in the shared turn clock. */
+  unlimitedWords?: boolean;
   totalMs: number;
   remainingMs: number | null;
   guessedPoints: number;
@@ -28,13 +31,14 @@ type WordTurnProps = {
   dispatch: EliasDispatch;
 };
 
-/** Rounds 4 (drawing), 5 (22 seconds) and sudden death: one word per timer. */
+/** Rounds 4 (drawing), 5 (22 seconds) and sudden death. */
 export function WordTurn({
   phase,
   kind,
   sudden,
   turn,
   wordsPerTurn,
+  unlimitedWords = false,
   totalMs,
   remainingMs,
   guessedPoints,
@@ -43,6 +47,7 @@ export function WordTurn({
 }: WordTurnProps) {
   const t = useT();
   const isDrawing = kind === "DRAWING";
+  const lastWord = Boolean(turn.lastWord);
   const canvasRef = useRef<DrawingCanvasHandle | null>(null);
   const [peeking, setPeeking] = useState(false);
   const [introDoneFor, setIntroDoneFor] = useState<string | null>(null);
@@ -52,8 +57,9 @@ export function WordTurn({
   const entryId =
     turn.card?.entryId ?? (phase === "WORD_DONE" ? lastResult?.entryId : undefined);
   const entry = entryId ? getEntry(entryId) : null;
-  const wordNumber = Math.min(turn.wordIndex + 1, wordsPerTurn);
-  const isLastWord = turn.wordIndex + 1 >= wordsPerTurn;
+  const wordNumber = turn.wordIndex + 1;
+  const isLastWord =
+    !unlimitedWords && turn.wordIndex + 1 >= wordsPerTurn;
 
   const introActive =
     isDrawing &&
@@ -73,14 +79,33 @@ export function WordTurn({
   const showWord =
     phase === "WORD_DONE" || (phase === "WORD_ACTIVE" && !isDrawing);
 
-  const timeUp = phase === "WORD_ACTIVE" && remainingMs !== null && remainingMs <= 0;
   const heading = sudden
     ? t("elias.word.sudden")
-    : t("elias.word.progress", { n: wordNumber, total: wordsPerTurn });
+    : unlimitedWords
+      ? t("elias.word.progressOpen", { n: wordNumber })
+      : t("elias.word.progress", {
+          n: Math.min(wordNumber, wordsPerTurn),
+          total: wordsPerTurn,
+        });
+
+  const showTimer =
+    !sudden &&
+    (isDrawing || phase === "WORD_ACTIVE") &&
+    (remainingMs != null || lastWord);
 
   if (phase === "WORD_HIDDEN") {
     return (
       <div className="elias-screen-body elias-word-turn">
+        {showTimer ? (
+          <TimerBar
+            remainingMs={lastWord ? null : remainingMs}
+            totalMs={totalMs}
+            lastWord={lastWord}
+          />
+        ) : null}
+        {lastWord ? (
+          <p className="elias-last-word-banner">{t("elias.turn.lastWord")}</p>
+        ) : null}
         <p className="elias-eyebrow">{heading}</p>
         <div className="elias-card elias-card-hidden">
           <p className="elias-word-hidden" aria-hidden>
@@ -112,9 +137,15 @@ export function WordTurn({
   );
 
   return (
-    <div className="elias-screen-body elias-word-turn">
-      {phase === "WORD_ACTIVE" ? (
-        <TimerBar remainingMs={remainingMs} totalMs={totalMs} />
+    <div
+      className={`elias-screen-body elias-word-turn${lastWord ? " is-last-word" : ""}`}
+    >
+      {phase === "WORD_ACTIVE" || (isDrawing && showTimer) ? (
+        <TimerBar
+          remainingMs={lastWord ? null : remainingMs}
+          totalMs={totalMs}
+          lastWord={lastWord}
+        />
       ) : (
         <p className="elias-eyebrow">
           {phase === "WORD_DONE" && !sudden && lastResult
@@ -126,6 +157,9 @@ export function WordTurn({
             : t("elias.word.timeUp")}
         </p>
       )}
+      {lastWord && phase === "WORD_ACTIVE" ? (
+        <p className="elias-last-word-banner">{t("elias.turn.lastWord")}</p>
+      ) : null}
       <p className="elias-eyebrow">{heading}</p>
 
       {isDrawing ? (
@@ -133,7 +167,7 @@ export function WordTurn({
           <DrawingCanvas
             key={`${turn.id}-${turn.wordIndex}`}
             ref={canvasRef}
-            disabled={phase !== "WORD_ACTIVE" || timeUp}
+            disabled={phase !== "WORD_ACTIVE"}
           />
           {wordOverlay ? (
             <div className="elias-canvas-word" aria-live="polite">
@@ -213,6 +247,15 @@ export function WordTurn({
               {guessedLabel}
             </button>
           </>
+        ) : isDrawing && unlimitedWords ? (
+          <HoldButton
+            className="btn elias-btn-big"
+            holdMs={NEXT_HOLD_MS}
+            onHold={() => dispatch({ type: "nextWord" })}
+          >
+            {t("elias.word.nextHold")}
+            <small>{t("elias.word.revealHold")}</small>
+          </HoldButton>
         ) : (
           <button
             type="button"

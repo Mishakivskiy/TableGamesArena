@@ -1,7 +1,7 @@
 "use client";
 
 import { useT } from "@/shared/i18n";
-import type { RoundRules } from "../engine";
+import { hasSharedTurnClock, type RoundRules } from "../engine";
 import { formatSigned, roundI18nPrefix, teamClass } from "./helpers";
 
 type RoundIntroProps = {
@@ -24,8 +24,11 @@ export function RoundIntro({
   const t = useT();
   const prefix = roundI18nPrefix(round.kind);
 
-  const timerLine =
-    round.mode === "WORD_TIMER"
+  const timerLine = hasSharedTurnClock(round)
+    ? t("elias.intro.timerTurnUnlimited", {
+        seconds: round.turnSeconds ?? 111,
+      })
+    : round.mode === "WORD_TIMER"
       ? t("elias.intro.timerWord", {
           seconds: round.wordSeconds ?? 0,
           count: round.wordsPerTurn ?? 1,

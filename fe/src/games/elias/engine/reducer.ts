@@ -1,7 +1,14 @@
 import { drawCard, ensureDeck } from "./deck";
 import { assertValidForStart, createLobbyGame } from "./createGame";
-import { buildRoundPlan } from "./rules";
-import { COUNTDOWN_MS, TIMER_GRACE_MS, UNDO_WINDOW_MS } from "./rules";
+import {
+  buildRoundPlan,
+  COUNTDOWN_MS,
+  hasSharedTurnClock,
+  isUnlimitedWords,
+  normalizeEnabledRounds,
+  TIMER_GRACE_MS,
+  UNDO_WINDOW_MS,
+} from "./rules";
 import {
   appendScoreEvent,
   pointsForOutcome,
@@ -218,10 +225,21 @@ function finishCard(
   }
 
   // WORD_TIMER rounds: wait for nextWord / review
-  g = { ...g, phase: "WORD_DONE" };
-  if (rules.special === "DRAW_CANVAS") {
-    // canvas stays until next show
+  if (hasSharedTurnClock(rules) && g.turn?.lastWord) {
+    g = {
+      ...g,
+      phase: "TURN_REVIEW",
+      turn: {
+        ...g.turn!,
+        card: null,
+        endsAt: undefined,
+        pausedRemainingMs: undefined,
+        lastWord: true,
+      },
+    };
+    return { game: touch(g, now), effects };
   }
+  g = { ...g, phase: "WORD_DONE" };
   return { game: touch(g, now), effects };
 }
 
@@ -243,9 +261,12 @@ function endTimedTurn(game: Game, now: number): ApplyResult {
   }
 
   if (g.turn?.card) {
+    const rules = currentRules(g);
+    // Drawing stays on WORD_ACTIVE so the canvas UI keeps rendering.
+    const phase = hasSharedTurnClock(rules) ? "WORD_ACTIVE" : "TURN_ACTIVE";
     g = {
       ...g,
-      phase: "TURN_ACTIVE",
+      phase,
       turn: {
         ...g.turn,
         lastWord: true,
@@ -516,6 +537,29 @@ function applyCountdownTick(game: Game, now: number, deps: Deps): ApplyResult {
   }
 
   const rules = currentRules(game);
+
+  // Drawing: start the shared 111s clock, then wait for "Show word".
+  if (hasSharedTurnClock(rules)) {
+    const g: Game = {
+      ...game,
+      phase: "WORD_HIDDEN",
+      turn: {
+        ...game.turn,
+        countdownEndsAt: undefined,
+        endsAt: now + (rules.turnSeconds ?? 111) * 1000,
+        card: null,
+        wordIndex: 0,
+      },
+    };
+    return {
+      game: touch(g, now),
+      effects: [
+        { kind: "sound", name: "countdown" },
+        { kind: "persist" },
+      ],
+    };
+  }
+
   let g: Game = {
     ...game,
     phase: "TURN_ACTIVE",
@@ -586,6 +630,18 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
       if (cmd.settings.excludeFlags) {
         settings.excludeFlags = cmd.settings.excludeFlags;
       }
+      if (cmd.settings.enabledRounds) {
+        settings.enabledRounds = normalizeEnabledRounds(
+          cmd.settings.enabledRounds,
+          cmd.settings.drawingEnabled,
+        );
+      } else if (cmd.settings.drawingEnabled !== undefined) {
+        settings.enabledRounds = normalizeEnabledRounds(
+          settings.enabledRounds,
+          cmd.settings.drawingEnabled,
+        );
+      }
+      settings.drawingEnabled = settings.enabledRounds.includes("DRAWING");
       const { players, teams } = buildPlayers(settings);
       return {
         game: touch(
@@ -674,7 +730,8 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
         };
       }
 
-      if (rules.mode === "WORD_TIMER") {
+      // Drawing with shared clock uses countdown then WORD_HIDDEN.
+      if (rules.mode === "WORD_TIMER" && !rules.hasCountdown) {
         return {
           game: touch({ ...game, phase: "WORD_HIDDEN" }, cmd.now),
           effects: [{ kind: "persist" }],
@@ -704,22 +761,57 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
       if (game.phase === "COUNTDOWN") {
         return applyCountdownTick(game, cmd.now, deps);
       }
+      if (game.sudden && game.phase === "WORD_ACTIVE") {
+        if (game.turn?.endsAt && cmd.now + TIMER_GRACE_MS >= game.turn.endsAt) {
+          return finishSuddenTimer(game, cmd.now);
+        }
+        return { game, effects: [] };
+      }
+
+      // Drawing shared clock while waiting between words / after a result
       if (
-        game.phase === "TURN_ACTIVE" ||
-        game.phase === "WORD_ACTIVE"
+        (game.phase === "WORD_HIDDEN" || game.phase === "WORD_DONE") &&
+        game.turn?.endsAt != null &&
+        !game.turn.lastWord
       ) {
-        if (game.sudden && game.phase === "WORD_ACTIVE") {
-          if (game.turn?.endsAt && cmd.now + TIMER_GRACE_MS >= game.turn.endsAt) {
-            return finishSuddenTimer(game, cmd.now);
-          }
-          return { game, effects: [] };
+        if (cmd.now + TIMER_GRACE_MS >= game.turn.endsAt) {
+          return {
+            game: touch(
+              {
+                ...game,
+                phase: "TURN_REVIEW",
+                turn: {
+                  ...game.turn,
+                  endsAt: undefined,
+                  pausedRemainingMs: undefined,
+                  card: null,
+                },
+              },
+              cmd.now,
+            ),
+            effects: [
+              { kind: "sound", name: "buzzer" },
+              ...(game.settings.vibration
+                ? [{ kind: "vibrate" as const, ms: [80, 40, 80] }]
+                : []),
+              { kind: "persist" },
+            ],
+          };
         }
-        if (game.phase === "WORD_ACTIVE") {
-          if (game.turn?.endsAt && cmd.now + TIMER_GRACE_MS >= game.turn.endsAt) {
-            return finishCard(game, deps, "NOT_GUESSED", cmd.now);
+        return applyActiveTimerTick(game, cmd.now);
+      }
+
+      if (game.phase === "WORD_ACTIVE") {
+        if (game.turn?.endsAt && cmd.now + TIMER_GRACE_MS >= game.turn.endsAt) {
+          const rules = currentRules(game);
+          if (hasSharedTurnClock(rules)) {
+            return endTimedTurn(game, cmd.now);
           }
-          return { game, effects: [] };
+          return finishCard(game, deps, "NOT_GUESSED", cmd.now);
         }
+        return applyActiveTimerTick(game, cmd.now);
+      }
+      if (game.phase === "TURN_ACTIVE") {
         return applyActiveTimerTick(game, cmd.now);
       }
       return { game, effects: [] };
@@ -730,7 +822,8 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
         return resolveSuddenWord(game, true, cmd.now, deps);
       }
       if (game.phase === "WORD_ACTIVE" || game.phase === "WORD_DONE") {
-        return finishCard(game, deps, "GUESSED", cmd.now);
+        const g = ensureLastWordIfExpired(game, cmd.now);
+        return finishCard(g, deps, "GUESSED", cmd.now);
       }
       if (game.phase !== "TURN_ACTIVE") throw new EngineError("WRONG_PHASE");
       if (!game.turn?.card) throw new EngineError("WRONG_PHASE");
@@ -812,7 +905,31 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
         g = drawn.game;
       }
 
-      const seconds = rules.wordSeconds ?? 22;
+      const shared = !game.sudden && hasSharedTurnClock(rules);
+      // Shared drawing clock was armed at countdown end — do not reset it.
+      const endsAt = shared
+        ? g.turn!.endsAt
+        : cmd.now + (rules.wordSeconds ?? 22) * 1000;
+
+      if (shared && (endsAt == null || cmd.now + TIMER_GRACE_MS >= endsAt)) {
+        // Clock already over while still on WORD_HIDDEN — nothing to draw.
+        return {
+          game: touch(
+            {
+              ...g,
+              phase: "TURN_REVIEW",
+              turn: {
+                ...g.turn!,
+                endsAt: undefined,
+                card: null,
+              },
+            },
+            cmd.now,
+          ),
+          effects: [{ kind: "persist" }],
+        };
+      }
+
       g = {
         ...g,
         phase: "WORD_ACTIVE",
@@ -821,7 +938,7 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
           card: g.turn!.card
             ? { ...g.turn!.card, revealed: true }
             : g.turn!.card,
-          endsAt: cmd.now + seconds * 1000,
+          endsAt,
         },
         sudden: g.sudden ? { ...g.sudden, wordActive: true } : undefined,
       };
@@ -840,7 +957,10 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
       if (game.sudden) {
         return resolveSuddenWord(game, false, cmd.now, deps);
       }
-      return finishCard(game, deps, "NOT_GUESSED", cmd.now);
+      {
+        const g = ensureLastWordIfExpired(game, cmd.now);
+        return finishCard(g, deps, "NOT_GUESSED", cmd.now);
+      }
     }
 
     case "nextWord": {
@@ -850,16 +970,30 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
         throw new EngineError("WRONG_PHASE");
       }
       const rules = currentRules(game);
-      const wordsPerTurn = rules.wordsPerTurn ?? 1;
+      const shared = hasSharedTurnClock(rules);
       const nextIndex = (game.turn?.wordIndex ?? 0) + 1;
-      if (nextIndex >= wordsPerTurn) {
+      const clockOver =
+        shared &&
+        game.turn?.endsAt != null &&
+        now + TIMER_GRACE_MS >= game.turn.endsAt;
+
+      if (
+        game.turn?.lastWord ||
+        clockOver ||
+        (!isUnlimitedWords(rules) && nextIndex >= (rules.wordsPerTurn ?? 1))
+      ) {
         return {
           game: touch(
             {
               ...game,
               phase: "TURN_REVIEW",
               turn: game.turn
-                ? { ...game.turn, endsAt: undefined, card: null }
+                ? {
+                    ...game.turn,
+                    endsAt: undefined,
+                    pausedRemainingMs: undefined,
+                    card: null,
+                  }
                 : null,
             },
             now,
@@ -867,6 +1001,7 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
           effects: [{ kind: "persist" }],
         };
       }
+
       return {
         game: touch(
           {
@@ -876,7 +1011,8 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
               ...game.turn!,
               wordIndex: nextIndex,
               card: null,
-              endsAt: undefined,
+              // Keep the shared drawing clock running across words.
+              endsAt: shared ? game.turn!.endsAt : undefined,
             },
           },
           now,
@@ -892,6 +1028,8 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
       if (
         game.phase !== "TURN_ACTIVE" &&
         game.phase !== "WORD_ACTIVE" &&
+        game.phase !== "WORD_HIDDEN" &&
+        game.phase !== "WORD_DONE" &&
         game.phase !== "COUNTDOWN"
       ) {
         return { game, effects: [] };

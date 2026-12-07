@@ -45,7 +45,7 @@ export const eliasUk = {
     difficulty_normal: "Звичайно",
     difficulty_harder: "Складніше",
     drawing: "Раунд малювання",
-    drawingHint: "Раунд 4 — малюйте пальцем (2 слова × 60 с)",
+    drawingHint: "Раунд 4 — малюйте пальцем (111 с, скільки встигнете слів)",
     mute: "Без звуку",
     muteHint: "Вимикає сигнали й вібрацію",
     namesRequired: "Введіть усі імена (команди однакової кількості).",
@@ -62,6 +62,7 @@ export const eliasUk = {
     scoringLabel: "Очки",
     startsLabel: "Починає",
     timerTurn: "{seconds} с на хід",
+    timerTurnUnlimited: "{seconds} с на весь хід · скільки встигнете слів",
     timerWord: "{seconds} с × {count} слів",
     pointsGuessed: "Вгадано {points}",
     pointsSkipped: "Пропуск {points}",
@@ -83,7 +84,7 @@ export const eliasUk = {
     },
     drawing: {
       name: "Малювання",
-      rule: "Малюйте пальцем. Без літер і цифр. Два слова за хід.",
+      rule: "Малюйте пальцем. Без літер і цифр. Один хід 111 с — скільки встигнете слів.",
     },
     twentyTwo: {
       name: "22 секунди",
@@ -111,9 +112,11 @@ export const eliasUk = {
   word: {
     sudden: "Раптова смерть",
     progress: "Слово {n} з {total}",
+    progressOpen: "Слово {n}",
     reveal: "Відкрити",
     showWord: "Показати слово",
     revealHold: "Утримуйте, щоб відкрити",
+    nextHold: "Наступне слово",
     drawerOnly: "Подивіться на слово — потім поверніть телефон",
     hideNow: "Малюємо…",
     undoStroke: "Скасувати штрих",

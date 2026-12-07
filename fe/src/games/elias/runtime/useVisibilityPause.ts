@@ -19,6 +19,8 @@ export function useVisibilityPause(game: Game | null, fns: PauseFns): void {
       const timed =
         game.phase === "TURN_ACTIVE" ||
         game.phase === "WORD_ACTIVE" ||
+        game.phase === "WORD_HIDDEN" ||
+        game.phase === "WORD_DONE" ||
         game.phase === "COUNTDOWN";
       if (!timed) return;
       fns.pause(performance.now());

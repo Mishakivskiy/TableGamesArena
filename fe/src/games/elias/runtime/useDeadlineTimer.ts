@@ -42,7 +42,10 @@ function isClockRunning(snap: DeadlineSnapshot): boolean {
   if (snap.lastWord) return false;
   if (snap.phase === "COUNTDOWN" && snap.countdownEndsAt != null) return true;
   if (
-    (snap.phase === "TURN_ACTIVE" || snap.phase === "WORD_ACTIVE") &&
+    (snap.phase === "TURN_ACTIVE" ||
+      snap.phase === "WORD_ACTIVE" ||
+      snap.phase === "WORD_HIDDEN" ||
+      snap.phase === "WORD_DONE") &&
     snap.endsAt != null
   ) {
     return true;

@@ -83,8 +83,8 @@ describe("R5 twenty-two flow", () => {
   });
 });
 
-describe("drawing round", () => {
-  it("no skip; guessed +2; clearCanvas on reveal/next", () => {
+describe("drawing round — shared 111s clock", () => {
+  it("one turn timer; many words; hold-next keeps the clock", () => {
     const packs = testPacks();
     let { game, deps } = startWith(
       { format: "1v1", players: [["A"], ["B"]], drawingEnabled: true },
@@ -92,26 +92,72 @@ describe("drawing round", () => {
       "draw",
     );
     ({ game, deps } = advanceToKind(game, deps, "DRAWING"));
+    expect(game.rounds[game.roundIndex]?.turnSeconds).toBe(111);
+    expect(game.rounds[game.roundIndex]?.wordsPerTurn).toBe(0);
+
     const t0 = 20_000_000;
     game = run(game, { type: "continue" }, deps);
     game = run(game, { type: "handOffAck" }, deps);
     game = run(game, { type: "ready", now: t0 }, deps);
+    expect(game.phase).toBe("COUNTDOWN");
+
+    game = run(game, { type: "tick", now: t0 + 3000 }, deps);
+    expect(game.phase).toBe("WORD_HIDDEN");
+    const endsAt = game.turn!.endsAt!;
+    expect(endsAt).toBe(t0 + 3000 + 111_000);
 
     const revealed = applyAndSyncCounter(
       game,
-      { type: "reveal", now: t0 },
+      { type: "reveal", now: t0 + 4000 },
       deps,
     );
     expect(revealed.effects.some((e) => e.kind === "clearCanvas")).toBe(true);
     game = revealed.game;
+    expect(game.phase).toBe("WORD_ACTIVE");
+    expect(game.turn?.endsAt).toBe(endsAt);
 
     const team = game.turn!.teamIndex;
-    game = run(game, { type: "guessed", now: t0 + 500 }, deps);
+    game = run(game, { type: "guessed", now: t0 + 5000 }, deps);
+    expect(game.phase).toBe("WORD_DONE");
     expect(game.teams[team].score).toBe(2);
 
     const next = applyAndSyncCounter(game, { type: "nextWord" }, deps);
     expect(next.effects.some((e) => e.kind === "clearCanvas")).toBe(true);
     expect(next.game.phase).toBe("WORD_HIDDEN");
     expect(next.game.turn?.wordIndex).toBe(1);
+    expect(next.game.turn?.endsAt).toBe(endsAt);
+
+    game = next.game;
+    game = run(game, { type: "reveal", now: t0 + 6000 }, deps);
+    game = run(game, { type: "guessed", now: t0 + 7000 }, deps);
+    expect(game.teams[team].score).toBe(4);
+    expect(game.turn?.results).toHaveLength(2);
+  });
+
+  it("buzzer keeps last drawing word unlimited", () => {
+    const packs = testPacks();
+    let { game, deps } = startWith(
+      { format: "1v1", players: [["A"], ["B"]], drawingEnabled: true },
+      packs,
+      "draw-last",
+    );
+    ({ game, deps } = advanceToKind(game, deps, "DRAWING"));
+    const t0 = 30_000_000;
+    game = run(game, { type: "continue" }, deps);
+    game = run(game, { type: "handOffAck" }, deps);
+    game = run(game, { type: "ready", now: t0 }, deps);
+    game = run(game, { type: "tick", now: t0 + 3000 }, deps);
+    const endsAt = game.turn!.endsAt!;
+    game = run(game, { type: "reveal", now: t0 + 4000 }, deps);
+    const cardId = game.turn!.card!.entryId;
+
+    game = run(game, { type: "tick", now: endsAt }, deps);
+    expect(game.phase).toBe("WORD_ACTIVE");
+    expect(game.turn?.lastWord).toBe(true);
+    expect(game.turn?.card?.entryId).toBe(cardId);
+
+    game = run(game, { type: "guessed", now: endsAt + 20_000 }, deps);
+    expect(game.phase).toBe("TURN_REVIEW");
+    expect(game.usedIds.includes(cardId)).toBe(true);
   });
 });

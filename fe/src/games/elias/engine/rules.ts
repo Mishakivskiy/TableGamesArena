@@ -1,4 +1,4 @@
-import type { RoundRules, Settings } from "./types";
+import type { RoundKind, RoundRules, Settings } from "./types";
 
 export const ROUNDS: RoundRules[] = [
   {
@@ -42,11 +42,12 @@ export const ROUNDS: RoundRules[] = [
     packId: "elias-r4-drawing",
     lang: "uk",
     mode: "WORD_TIMER",
-    wordsPerTurn: 2,
-    wordSeconds: 60,
+    /** Shared clock for the whole turn; words are unlimited. */
+    turnSeconds: 111,
+    wordsPerTurn: 0,
     points: { guessed: 2, skipped: 0, notGuessed: 0 },
     canSkip: false,
-    hasCountdown: false,
+    hasCountdown: true,
     special: "DRAW_CANVAS",
     optional: true,
   },
@@ -87,8 +88,44 @@ export const DEFAULT_EXCLUDE_FLAGS = [
   "multiword",
 ] as const;
 
-export function buildRoundPlan(settings: Pick<Settings, "drawingEnabled">): RoundRules[] {
-  return ROUNDS.filter((r) => !r.optional || settings.drawingEnabled);
+export const ALL_ROUND_KINDS: RoundKind[] = ROUNDS.map((r) => r.kind);
+
+/** Drawing: one turn clock, many words (wordsPerTurn <= 0). */
+export function hasSharedTurnClock(rules: RoundRules): boolean {
+  return rules.special === "DRAW_CANVAS" && (rules.turnSeconds ?? 0) > 0;
+}
+
+export function isUnlimitedWords(rules: RoundRules): boolean {
+  return (rules.wordsPerTurn ?? 0) <= 0;
+}
+
+export function normalizeEnabledRounds(
+  kinds: RoundKind[] | undefined,
+  drawingEnabled?: boolean,
+): RoundKind[] {
+  const fromList = (kinds ?? []).filter((k) =>
+    ALL_ROUND_KINDS.includes(k),
+  );
+  // Deduplicate, keep ROUNDS order
+  const selected = new Set(
+    fromList.length > 0
+      ? fromList
+      : ALL_ROUND_KINDS.filter((k) => k !== "DRAWING" || drawingEnabled !== false),
+  );
+  // Legacy: only drawingEnabled was configurable
+  if ((!kinds || kinds.length === 0) && drawingEnabled === false) {
+    selected.delete("DRAWING");
+  }
+  return ALL_ROUND_KINDS.filter((k) => selected.has(k));
+}
+
+export function buildRoundPlan(
+  settings: Pick<Settings, "enabledRounds" | "drawingEnabled">,
+): RoundRules[] {
+  const enabled = new Set(
+    normalizeEnabledRounds(settings.enabledRounds, settings.drawingEnabled),
+  );
+  return ROUNDS.filter((r) => enabled.has(r.kind));
 }
 
 export function teamSizeForFormat(format: Settings["format"]): number {
@@ -107,10 +144,18 @@ export function validateSettings(settings: Settings): string | null {
   if (a.some((name) => !name.trim()) || b.some((name) => !name.trim())) {
     return "Player names required";
   }
+  const rounds = normalizeEnabledRounds(
+    settings.enabledRounds,
+    settings.drawingEnabled,
+  );
+  if (rounds.length === 0) {
+    return "Select at least one round";
+  }
   return null;
 }
 
 export function defaultSettings(): Settings {
+  const enabledRounds = [...ALL_ROUND_KINDS];
   return {
     format: "2v2",
     teamNames: ["Team Blue", "Team Orange"],
@@ -118,7 +163,8 @@ export function defaultSettings(): Settings {
       ["A1", "A2"],
       ["B1", "B2"],
     ],
-    drawingEnabled: true,
+    enabledRounds,
+    drawingEnabled: enabledRounds.includes("DRAWING"),
     difficultyShift: 0,
     oneVsOneScoring: "EXPLAINER",
     excludeFlags: [...DEFAULT_EXCLUDE_FLAGS],

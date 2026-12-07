@@ -11,6 +11,7 @@ import {
 import { useT } from "@/shared/i18n";
 import {
   EngineError,
+  hasSharedTurnClock,
   selectCanUndo,
   selectCurrentRound,
   selectExplainer,
@@ -72,14 +73,15 @@ function shouldTick(
     return turn.countdownEndsAt != null && now >= turn.countdownEndsAt;
   }
 
-  if (game.phase === "TURN_ACTIVE" || game.phase === "WORD_ACTIVE") {
+  if (
+    game.phase === "TURN_ACTIVE" ||
+    game.phase === "WORD_ACTIVE" ||
+    game.phase === "WORD_HIDDEN" ||
+    game.phase === "WORD_DONE"
+  ) {
     if (turn.endsAt == null) return false;
     if (now + TIMER_GRACE_MS >= turn.endsAt) return true;
-    if (
-      game.phase === "TURN_ACTIVE" &&
-      game.settings.sound &&
-      turn.endsAt - now <= WARN_MS
-    ) {
+    if (game.settings.sound && turn.endsAt - now <= WARN_MS) {
       const key = `${turn.id}:${turn.endsAt}`;
       if (warnedFor.current !== key) {
         warnedFor.current = key;
@@ -213,7 +215,9 @@ export function EliasGame() {
     turn?.pausedRemainingMs != null &&
     (game.phase === "COUNTDOWN" ||
       game.phase === "TURN_ACTIVE" ||
-      game.phase === "WORD_ACTIVE");
+      game.phase === "WORD_ACTIVE" ||
+      game.phase === "WORD_HIDDEN" ||
+      game.phase === "WORD_DONE");
   const showPaused = pausedTurn || showPausedOverlay;
 
   // --- actions -------------------------------------------------------------
@@ -256,6 +260,11 @@ export function EliasGame() {
       return t("elias.intro.timerWord", { seconds: SUDDEN_WORD_SECONDS, count: 1 });
     }
     if (!round) return "";
+    if (hasSharedTurnClock(round)) {
+      return t("elias.intro.timerTurnUnlimited", {
+        seconds: round.turnSeconds ?? 111,
+      });
+    }
     return round.mode === "WORD_TIMER"
       ? t("elias.intro.timerWord", {
           seconds: round.wordSeconds ?? 0,
@@ -349,6 +358,12 @@ export function EliasGame() {
       case "WORD_DONE": {
         if (!round || !turn) return null;
         const kind: RoundKind = sudden ? "TWENTY_TWO" : round.kind;
+        const shared = !sudden && hasSharedTurnClock(round);
+        const totalMs = sudden
+          ? SUDDEN_WORD_SECONDS * 1000
+          : shared
+            ? (round.turnSeconds ?? 111) * 1000
+            : (round.wordSeconds ?? 22) * 1000;
         return (
           <WordTurn
             phase={game.phase}
@@ -356,7 +371,8 @@ export function EliasGame() {
             sudden={sudden}
             turn={turn}
             wordsPerTurn={sudden ? 1 : (round.wordsPerTurn ?? 1)}
-            totalMs={(sudden ? SUDDEN_WORD_SECONDS : (round.wordSeconds ?? 22)) * 1000}
+            unlimitedWords={shared}
+            totalMs={totalMs}
             remainingMs={remaining}
             guessedPoints={sudden ? 1 : round.points.guessed}
             getEntry={getEntry}

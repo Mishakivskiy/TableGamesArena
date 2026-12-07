@@ -2,8 +2,12 @@ export { createLobbyGame, assertValidForStart } from "./createGame";
 export { apply, applyAndSyncCounter, startGame } from "./reducer";
 export { createSeededRandom } from "./random";
 export {
+  ALL_ROUND_KINDS,
   buildRoundPlan,
   defaultSettings,
+  hasSharedTurnClock,
+  isUnlimitedWords,
+  normalizeEnabledRounds,
   ROUNDS,
   validateSettings,
   COUNTDOWN_MS,
