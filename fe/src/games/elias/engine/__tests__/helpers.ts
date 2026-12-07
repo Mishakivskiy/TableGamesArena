@@ -19,13 +19,13 @@ export function word(
 
 export function makePack(
   id: string,
-  round: 1 | 2 | 3 | 4 | 5 | 6,
+  round: 1 | 2 | 3 | 4 | 5 | 6 | 7,
   entries: Entry[],
 ): Pack {
   return {
     id,
     version: "1.0.0",
-    lang: round === 6 ? "en" : "uk",
+    lang: round === 6 ? "en" : round === 7 ? "tr" : "uk",
     round,
     name: id,
     generatedAt: "2026-12-07",
@@ -34,7 +34,7 @@ export function makePack(
 }
 
 export function testPacks(count = 40): Record<string, Pack> {
-  const mk = (prefix: string, round: 1 | 2 | 3 | 4 | 5 | 6, n: number) =>
+  const mk = (prefix: string, round: 1 | 2 | 3 | 4 | 5 | 6 | 7, n: number) =>
     makePack(
       prefix,
       round,
@@ -65,6 +65,15 @@ export function testPacks(count = 40): Record<string, Pack> {
             flags: [],
           };
         }
+        if (round === 7) {
+          return word(`${prefix}:${i}`, `tr${i}`, {
+            cefr: "A1",
+            level: "A1",
+            uk: `укр${i}`,
+            en: `en${i}`,
+            category: i % 2 === 0 ? "animals" : "food",
+          });
+        }
         const cefr =
           round === 1
             ? i % 2 === 0
@@ -94,6 +103,7 @@ export function testPacks(count = 40): Record<string, Pack> {
     "elias-r4-drawing": mk("elias-r4-drawing", 4, count),
     "elias-r5-very-hard": mk("elias-r5-very-hard", 5, count),
     "elias-r6-english": mk("elias-r6-english", 6, count),
+    "elias-r7-turkish": mk("elias-r7-turkish", 7, count),
   };
 }
 
