@@ -15,6 +15,13 @@ const wordEntrySchema = z.object({
   topic: z.string().optional(),
   flags: z.array(z.string()).default([]),
   source: z.union([z.literal("C1"), z.literal("unrated-picked")]).optional(),
+  /** R5 bucket: C1 / unrated / tech (see pack JSON). */
+  level: z
+    .union([z.literal("C1"), z.literal("unrated"), z.literal("tech")])
+    .optional(),
+  category: z.string().optional(),
+  sources: z.array(z.string()).optional(),
+  rankSentinel: z.boolean().optional(),
   forbidden: z.tuple([z.string(), z.string(), z.string(), z.string()]).optional(),
   generated: z.boolean().optional(),
   reviewed: z.boolean().optional(),

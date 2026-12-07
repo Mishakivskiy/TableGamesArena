@@ -57,6 +57,8 @@ export interface RoundRules {
   optional?: boolean;
 }
 
+export type WordLevel = "C1" | "unrated" | "tech";
+
 export interface WordEntry {
   id: string;
   text: string;
@@ -65,6 +67,11 @@ export interface WordEntry {
   topic?: string;
   flags: string[];
   source?: "C1" | "unrated-picked";
+  /** R5 difficulty bucket (packs v1.1+). */
+  level?: WordLevel;
+  category?: string;
+  sources?: string[];
+  rankSentinel?: boolean;
 }
 
 export interface TabooEntry extends WordEntry {
