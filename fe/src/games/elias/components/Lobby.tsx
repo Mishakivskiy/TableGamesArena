@@ -2,9 +2,15 @@
 
 import { useState, type FormEvent } from "react";
 import { useT } from "@/shared/i18n";
-import type { DifficultyShift, Settings, TeamFormat } from "../engine";
+import {
+  ALL_ROUND_KINDS,
+  type DifficultyShift,
+  type RoundKind,
+  type Settings,
+  type TeamFormat,
+} from "../engine";
 import type { SavedEnvelope } from "../storage/save";
-import { teamClass } from "./helpers";
+import { roundI18nPrefix, teamClass } from "./helpers";
 
 type LobbyProps = {
   pendingResume: SavedEnvelope | null;
@@ -53,9 +59,21 @@ export function Lobby({
     ["", ""],
     ["", ""],
   ]);
-  const [drawingEnabled, setDrawingEnabled] = useState(true);
+  const [enabledRounds, setEnabledRounds] = useState<RoundKind[]>([
+    ...ALL_ROUND_KINDS,
+  ]);
   const [difficulty, setDifficulty] = useState<DifficultyShift>(0);
   const [muted, setMuted] = useState(false);
+
+  function toggleRound(kind: RoundKind) {
+    setEnabledRounds((prev) => {
+      if (prev.includes(kind)) {
+        if (prev.length <= 1) return prev;
+        return ALL_ROUND_KINDS.filter((k) => prev.includes(k) && k !== kind);
+      }
+      return ALL_ROUND_KINDS.filter((k) => prev.includes(k) || k === kind);
+    });
+  }
 
   function changeFormat(next: TeamFormat) {
     setFormat(next);
@@ -80,10 +98,12 @@ export function Lobby({
     players[0].length === size &&
     players[1].length === size &&
     players.every((team) => team.every((name) => name.trim().length > 0));
+  const roundsValid = enabledRounds.length > 0;
+  const canStart = namesValid && roundsValid && !starting;
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (!namesValid || starting) return;
+    if (!canStart) return;
     void onStart({
       format,
       teamNames: [
@@ -94,7 +114,8 @@ export function Lobby({
         players[0].map((n) => n.trim()),
         players[1].map((n) => n.trim()),
       ],
-      drawingEnabled,
+      enabledRounds,
+      drawingEnabled: enabledRounds.includes("DRAWING"),
       difficultyShift: difficulty,
       sound: !muted,
       vibration: !muted,
@@ -230,17 +251,37 @@ export function Lobby({
           <p className="muted elias-hint">{t("elias.lobby.difficultyHint")}</p>
         </fieldset>
 
-        <label className="elias-toggle">
-          <input
-            type="checkbox"
-            checked={drawingEnabled}
-            onChange={(e) => setDrawingEnabled(e.target.checked)}
-          />
-          <span>
-            {t("elias.lobby.drawing")}
-            <small className="muted"> {t("elias.lobby.drawingHint")}</small>
-          </span>
-        </label>
+        <fieldset className="elias-fieldset">
+          <legend>{t("elias.lobby.rounds")}</legend>
+          <p className="muted elias-hint">{t("elias.lobby.roundsHint")}</p>
+          <div className="elias-round-checks">
+            {ALL_ROUND_KINDS.map((kind, index) => {
+              const checked = enabledRounds.includes(kind);
+              return (
+                <label key={kind} className="elias-toggle">
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    disabled={checked && enabledRounds.length === 1}
+                    onChange={() => toggleRound(kind)}
+                  />
+                  <span>
+                    <span className="elias-round-check-title">
+                      {t("elias.lobby.roundN", { n: index + 1 })}{" "}
+                      {t(`${roundI18nPrefix(kind)}.name`)}
+                    </span>
+                    {kind === "DRAWING" ? (
+                      <small className="muted">
+                        {" "}
+                        {t("elias.lobby.drawingHint")}
+                      </small>
+                    ) : null}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
 
         <label className="elias-toggle">
           <input
@@ -257,12 +298,15 @@ export function Lobby({
         {!namesValid ? (
           <p className="notice">{t("elias.lobby.namesRequired")}</p>
         ) : null}
+        {!roundsValid ? (
+          <p className="notice">{t("elias.lobby.roundsRequired")}</p>
+        ) : null}
         {error ? <p className="error">{error}</p> : null}
 
         <button
           type="submit"
           className="btn elias-btn-big"
-          disabled={!namesValid || starting}
+          disabled={!canStart}
         >
           {starting ? t("elias.lobby.starting") : t("elias.lobby.start")}
         </button>
