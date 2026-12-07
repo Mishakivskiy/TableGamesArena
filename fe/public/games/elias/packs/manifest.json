@@ -12,12 +12,12 @@
   },
   {
    "id": "elias-r2-taboo",
-   "version": "1.0.0",
-   "file": "elias-r2-taboo.v1.0.0.json",
-   "sha256": "1f21d691ec74b704b4a85226f6e6399b7e71d4fdfcd78fbb2f1bae16ce30b7d8",
-   "bytes": 46574,
-   "gzipBytes": 8760,
-   "entries": 235
+   "version": "1.1.0",
+   "file": "elias-r2-taboo.v1.1.0.json",
+   "sha256": "26697dcc6543fd8c171f5166168122fdfffb72f09e4f80be0141cb364d895813",
+   "bytes": 211724,
+   "gzipBytes": 36505,
+   "entries": 1086
   },
   {
    "id": "elias-r3-people",
