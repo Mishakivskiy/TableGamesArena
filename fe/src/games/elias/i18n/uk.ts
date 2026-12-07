@@ -153,6 +153,7 @@ export const eliasUk = {
     draw: "Нічия",
     suddenNote: "Вирішено в раптовій смерті",
     suddenRow: "Раптова смерть",
+    roundHeader: "Раунд",
     round: "Р{n}",
     total: "Разом",
     newGame: "Нова гра",

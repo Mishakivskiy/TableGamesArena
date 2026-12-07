@@ -153,6 +153,7 @@ export const eliasEn = {
     draw: "Draw",
     suddenNote: "Decided in sudden death",
     suddenRow: "Sudden death",
+    roundHeader: "Round",
     round: "R{n}",
     total: "Total",
     newGame: "New game",

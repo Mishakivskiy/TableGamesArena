@@ -65,7 +65,7 @@ export function Result({
       <table className="elias-table">
         <thead>
           <tr>
-            <th>{t("elias.result.round")}</th>
+            <th>{t("elias.result.roundHeader")}</th>
             <th className="elias-team-0">{game.teams[0].name}</th>
             <th className="elias-team-1">{game.teams[1].name}</th>
           </tr>
