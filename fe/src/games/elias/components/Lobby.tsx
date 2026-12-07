@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useT } from "@/shared/i18n";
 import {
   ALL_ROUND_KINDS,
+  DEFAULT_ENABLED_ROUNDS,
   type DifficultyShift,
   type RoundKind,
   type Settings,
@@ -60,7 +61,7 @@ export function Lobby({
     ["", ""],
   ]);
   const [enabledRounds, setEnabledRounds] = useState<RoundKind[]>([
-    ...ALL_ROUND_KINDS,
+    ...DEFAULT_ENABLED_ROUNDS,
   ]);
   const [difficulty, setDifficulty] = useState<DifficultyShift>(0);
   const [muted, setMuted] = useState(false);
@@ -274,6 +275,12 @@ export function Lobby({
                       <small className="muted">
                         {" "}
                         {t("elias.lobby.drawingHint")}
+                      </small>
+                    ) : null}
+                    {kind === "TURKISH" ? (
+                      <small className="muted">
+                        {" "}
+                        {t("elias.lobby.turkishHint")}
                       </small>
                     ) : null}
                   </span>

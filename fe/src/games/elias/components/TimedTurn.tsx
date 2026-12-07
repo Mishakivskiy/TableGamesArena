@@ -104,6 +104,13 @@ export function TimedTurn({
               <span className="elias-word">{entry.last_uk}</span>
             </button>
           </div>
+        ) : round.kind === "TURKISH" && entry && "text" in entry ? (
+          <div className="elias-turkish-card">
+            <p className="elias-word">{entry.text}</p>
+            {entry.uk ? (
+              <p className="elias-word-gloss muted">{entry.uk}</p>
+            ) : null}
+          </div>
         ) : (
           <p className="elias-word">{entry && "text" in entry ? entry.text : "…"}</p>
         )}

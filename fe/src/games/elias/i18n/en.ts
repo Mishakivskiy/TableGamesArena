@@ -50,6 +50,7 @@ export const eliasEn = {
     roundsRequired: "Select at least one round.",
     drawing: "Drawing round",
     drawingHint: "Draw with a finger · 111 s · as many words as you can",
+    turkishHint: "Turkish A1 words: animals, food · 60 s · +2 / −2",
     mute: "Mute",
     muteHint: "Turns off beeps and vibration",
     namesRequired: "Enter all player names (equal teams).",
@@ -97,6 +98,10 @@ export const eliasEn = {
     english: {
       name: "English",
       rule: "A1–A2 English nouns. Explain in English only.",
+    },
+    turkish: {
+      name: "Для Юлі",
+      rule: "Turkish A1 words: animals, food · 60 s · +2 / −2. Explain in Ukrainian; the team must say the Turkish word.",
     },
   },
   turn: {

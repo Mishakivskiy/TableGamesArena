@@ -24,6 +24,7 @@ export const ROUND_I18N_KEY: Record<RoundKind, string> = {
   DRAWING: "drawing",
   TWENTY_TWO: "twentyTwo",
   ENGLISH: "english",
+  TURKISH: "turkish",
 };
 
 export function roundI18nPrefix(kind: RoundKind): string {
@@ -43,6 +44,9 @@ export function entryLabel(entry: Entry | null | undefined): string {
   if (!entry) return "…";
   if (isPersonEntry(entry)) {
     return `${entry.first_uk} ${entry.last_uk}`.trim() || entry.name_uk;
+  }
+  if ("uk" in entry && entry.uk) {
+    return `${entry.text} — ${entry.uk}`;
   }
   return entry.text;
 }
