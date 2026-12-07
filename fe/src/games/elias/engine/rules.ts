@@ -83,6 +83,8 @@ export const DEFAULT_EXCLUDE_FLAGS = [
   "abstract?",
   "controversial",
   "ru-state",
+  /** English R6 compounds like "ice cream" — only single-token nouns. */
+  "multiword",
 ] as const;
 
 export function buildRoundPlan(settings: Pick<Settings, "drawingEnabled">): RoundRules[] {

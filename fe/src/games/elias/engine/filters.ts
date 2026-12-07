@@ -112,8 +112,13 @@ function filterTwentyTwo(entries: Entry[], shift: DifficultyShift): Entry[] {
   return words.filter((w) => (w.rank ?? 0) >= median);
 }
 
+function isSingleTokenEnglish(w: WordEntry): boolean {
+  // Drop space-separated compounds even if the multiword flag is missing.
+  return !/\s/.test(w.text.trim());
+}
+
 function filterEnglish(entries: Entry[], shift: DifficultyShift): Entry[] {
-  const words = entries.filter(isWord);
+  const words = entries.filter(isWord).filter(isSingleTokenEnglish);
   if (shift === -1) return words.filter((w) => w.cefr === "A1");
   if (shift === 1) return words.filter((w) => w.cefr === "A2");
   return words.filter((w) => w.cefr === "A1" || w.cefr === "A2");
