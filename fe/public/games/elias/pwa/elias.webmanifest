@@ -1,0 +1,40 @@
+{
+  "id": "/games/elias",
+  "name": "Еліас — гра в слова",
+  "short_name": "Еліас",
+  "description": "Вечіркова командна гра в слова на одному телефоні: пояснюй слова, табу, малювання, відомі люди та англійська.",
+  "lang": "uk",
+  "start_url": "/games/elias?source=pwa",
+  "scope": "/games/elias",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#F26037",
+  "background_color": "#F26037",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/games/elias/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/games/elias/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/games/elias/pwa/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/games/elias/pwa/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
