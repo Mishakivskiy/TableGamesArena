@@ -1,0 +1,26 @@
+{
+ "raw_rows": 2519,
+ "unique_candidates_with_uk_label_and_names": 1595,
+ "kept": 835,
+ "by_scope": {
+  "world": 724,
+  "ua": 111
+ },
+ "with_flags": 67,
+ "flag_counts": {
+  "controversial": 16,
+  "ru-state": 12,
+  "ru": 51,
+  "sensitive": 5
+ },
+ "clean_default": 806,
+ "excluded_by_reason": {
+  "sitelinks < 30": 334,
+  "name is not exactly two Cyrillic words": 425,
+  "duplicate name": 1
+ },
+ "thresholds": {
+  "ua": 30,
+  "world": 70
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "generatedAt": "2026-12-07",
+ "packs": [
+  {
+   "id": "elias-r1-hard",
+   "version": "1.0.0",
+   "file": "elias-r1-hard.v1.0.0.json",
+   "sha256": "4bf64b950828647211f36b0237cd1de5378271f20b97e4c1e4e4d0dd1f31e050",
+   "bytes": 92051,
+   "gzipBytes": 14663,
+   "entries": 1089
+  },
+  {
+   "id": "elias-r2-taboo",
+   "version": "1.0.0",
+   "file": "elias-r2-taboo.v1.0.0.json",
+   "sha256": "1f21d691ec74b704b4a85226f6e6399b7e71d4fdfcd78fbb2f1bae16ce30b7d8",
+   "bytes": 46574,
+   "gzipBytes": 8760,
+   "entries": 235
+  },
+  {
+   "id": "elias-r3-people",
+   "version": "1.0.0",
+   "file": "elias-r3-people.v1.0.0.json",
+   "sha256": "1cf9a738a3c46ec71a440206981dbb8bdb6c7b210406cd9acf1838831283f384",
+   "bytes": 273402,
+   "gzipBytes": 55925,
+   "entries": 835
+  },
+  {
+   "id": "elias-r4-drawing",
+   "version": "1.0.0",
+   "file": "elias-r4-drawing.v1.0.0.json",
+   "sha256": "28510147b189d6cac542f95a7bb5fa927694a94d09fe050b8abf6d69579b5d2f",
+   "bytes": 21544,
+   "gzipBytes": 4248,
+   "entries": 256
+  },
+  {
+   "id": "elias-r5-very-hard",
+   "version": "1.0.0",
+   "file": "elias-r5-very-hard.v1.0.0.json",
+   "sha256": "53c2739e1a12b9cdd2ba083cad7eb8fe4be9a333a706d8c067894dce3bdd357d",
+   "bytes": 37265,
+   "gzipBytes": 5866,
+   "entries": 357
+  },
+  {
+   "id": "elias-r6-english",
+   "version": "1.0.0",
+   "file": "elias-r6-english.v1.0.0.json",
+   "sha256": "660d2be9f904c41121fb24573da63da1b2e6dd887d92d7d6c1e97a653c305040",
+   "bytes": 96744,
+   "gzipBytes": 10800,
+   "entries": 1232
+  }
+ ]
+}

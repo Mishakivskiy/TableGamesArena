@@ -1,0 +1,63 @@
+{
+ "elias-r4-drawing": {
+  "entries": 256,
+  "bytes": 21544,
+  "not_in_easy_tier(dropped)": [
+   "мікрофон",
+   "корона"
+  ]
+ },
+ "elias-r5-very-hard": {
+  "entries": 357,
+  "bytes": 37265,
+  "from_C1": 211,
+  "from_unrated_picked": 146,
+  "picks_not_found_in_unrated(dropped)": [
+   "борд",
+   "вугілля",
+   "город.ище",
+   "торпеда"
+  ]
+ },
+ "elias-r2-taboo": {
+  "entries": 235,
+  "bytes": 46574,
+  "dropped(not in A1-B1 / duplicate / overlap)": [
+   "новини",
+   "злодій",
+   "конкурент",
+   "турбота",
+   "брехня",
+   "чесність",
+   "довіра",
+   "вчора",
+   "сьогодні",
+   "тиша",
+   "швидкість"
+  ]
+ },
+ "elias-r1-hard": {
+  "entries": 1089,
+  "bytes": 92051,
+  "B2(normal)": 622,
+  "B1(easier shift only)": 467
+ },
+ "elias-r6-english": {
+  "entries": 1232,
+  "bytes": 96744,
+  "A1": 560,
+  "A2": 672,
+  "without_flags": 1182,
+  "single_word_without_flags": 1182
+ },
+ "_uk_cross_pack_duplicates": 0,
+ "elias-r3-people": {
+  "entries": 835,
+  "bytes": 273402,
+  "without_flags": 768,
+  "by_scope": {
+   "world": 724,
+   "ua": 111
+  }
+ }
+}

@@ -1,0 +1,173 @@
+word,level,reason
+ability,A2,abstract_suffix_heuristic(review)
+action,A1,abstract_suffix_heuristic(review)
+activity,A1,abstract_suffix_heuristic(review)
+addition,A2,topic_not_explainable(colours/nationalities/collocations)
+advantage,A2,abstract_suffix_heuristic(review)
+advertisement,A2,abstract_suffix_heuristic(review)
+age,A1,abstract_suffix_heuristic(review)
+ambition,A2,abstract_suffix_heuristic(review)
+amusement,A2,abstract_suffix_heuristic(review)
+appearance,A2,abstract_suffix_heuristic(review)
+appointment,A2,abstract_suffix_heuristic(review)
+april,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+architecture,A2,abstract_suffix_heuristic(review)
+argument,A2,abstract_suffix_heuristic(review)
+association,A2,abstract_suffix_heuristic(review)
+attention,A2,abstract_suffix_heuristic(review)
+audience,A2,abstract_suffix_heuristic(review)
+august,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+average,A2,abstract_suffix_heuristic(review)
+batch,A2,topic_not_explainable(colours/nationalities/collocations)
+being,A2,topic_not_explainable(colours/nationalities/collocations)
+bit,A2,topic_not_explainable(colours/nationalities/collocations)
+black,A1,topic_not_explainable(colours/nationalities/collocations)
+blue,A1,topic_not_explainable(colours/nationalities/collocations)
+business,A1,abstract_suffix_heuristic(review)
+CD,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+cd player,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+celebration,A1,abstract_suffix_heuristic(review)
+championship,A2,abstract_suffix_heuristic(review)
+chance,A2,abstract_suffix_heuristic(review)
+childhood,A2,abstract_suffix_heuristic(review)
+citizen,A2,topic_not_explainable(colours/nationalities/collocations)
+city,A1,abstract_suffix_heuristic(review)
+collection,A1,abstract_suffix_heuristic(review)
+color,A1,topic_not_explainable(colours/nationalities/collocations)
+commitment,A2,abstract_suffix_heuristic(review)
+communication,A2,abstract_suffix_heuristic(review)
+competition,A2,abstract_suffix_heuristic(review)
+condition,A2,abstract_suffix_heuristic(review)
+consequence,A2,abstract_suffix_heuristic(review)
+convenience,A2,abstract_suffix_heuristic(review)
+conversation,A1,abstract_suffix_heuristic(review)
+country,A2,topic_not_explainable(colours/nationalities/collocations)
+countryside,A2,topic_not_explainable(colours/nationalities/collocations)
+creativity,A2,abstract_suffix_heuristic(review)
+culture,A1,topic_not_explainable(colours/nationalities/collocations)
+custom,A2,topic_not_explainable(colours/nationalities/collocations)
+deal,A2,topic_not_explainable(colours/nationalities/collocations)
+december,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+description,A2,abstract_suffix_heuristic(review)
+difference,A1,abstract_suffix_heuristic(review)
+direction,A2,abstract_suffix_heuristic(review)
+disadvantage,A2,abstract_suffix_heuristic(review)
+discussion,A2,abstract_suffix_heuristic(review)
+DVD,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+earth,A2,topic_not_explainable(colours/nationalities/collocations)
+education,A2,abstract_suffix_heuristic(review)
+entertainment,A2,abstract_suffix_heuristic(review)
+entrance,A2,abstract_suffix_heuristic(review)
+evidence,A2,abstract_suffix_heuristic(review)
+exhibition,A2,abstract_suffix_heuristic(review)
+experience,A2,abstract_suffix_heuristic(review)
+explanation,A2,abstract_suffix_heuristic(review)
+expression,A2,abstract_suffix_heuristic(review)
+feature,A2,abstract_suffix_heuristic(review)
+february,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+fiction,A2,abstract_suffix_heuristic(review)
+figure,A2,abstract_suffix_heuristic(review)
+freedom,A2,abstract_suffix_heuristic(review)
+friday,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+friendship,A2,abstract_suffix_heuristic(review)
+fun,A1,topic_not_explainable(colours/nationalities/collocations)
+garbage,A1,abstract_suffix_heuristic(review)
+generation,A2,abstract_suffix_heuristic(review)
+government,A2,abstract_suffix_heuristic(review)
+gray,A1,topic_not_explainable(colours/nationalities/collocations)
+happiness,A2,abstract_suffix_heuristic(review)
+hometown,A1,topic_not_explainable(colours/nationalities/collocations)
+ID,A2,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+id card,A2,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+imagination,A2,abstract_suffix_heuristic(review)
+importance,A2,abstract_suffix_heuristic(review)
+independence,A2,abstract_suffix_heuristic(review)
+influence,A2,abstract_suffix_heuristic(review)
+information,A1,abstract_suffix_heuristic(review)
+inspiration,A2,abstract_suffix_heuristic(review)
+intelligence,A2,abstract_suffix_heuristic(review)
+internet,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+invention,A2,abstract_suffix_heuristic(review)
+island,A1,topic_not_explainable(colours/nationalities/collocations)
+IT,A2,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+january,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+july,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+june,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+king,A1,topic_not_explainable(colours/nationalities/collocations)
+kingdom,A2,topic_not_explainable(colours/nationalities/collocations)
+language,A1,topic_not_explainable(colours/nationalities/collocations)
+laziness,A2,abstract_suffix_heuristic(review)
+march,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+may,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+mention,A2,abstract_suffix_heuristic(review)
+miss,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+monday,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+mountain,A1,topic_not_explainable(colours/nationalities/collocations)
+mp3 player,A2,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+mr.,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+mrs.,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+ms.,A2,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+nation,A2,topic_not_explainable(colours/nationalities/collocations)
+nationality,A1,topic_not_explainable(colours/nationalities/collocations)
+nature,A2,topic_not_explainable(colours/nationalities/collocations)
+november,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+occupation,A2,abstract_suffix_heuristic(review)
+october,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+olympics,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+opportunity,A2,abstract_suffix_heuristic(review)
+palace,A1,topic_not_explainable(colours/nationalities/collocations)
+PC,A2,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+performance,A2,abstract_suffix_heuristic(review)
+permission,A2,abstract_suffix_heuristic(review)
+personality,A2,abstract_suffix_heuristic(review)
+pile,A2,topic_not_explainable(colours/nationalities/collocations)
+pity,A2,abstract_suffix_heuristic(review)
+planet,A2,topic_not_explainable(colours/nationalities/collocations)
+pleasure,A1,abstract_suffix_heuristic(review)
+plenty,A2,topic_not_explainable(colours/nationalities/collocations)
+pollution,A1,abstract_suffix_heuristic(review)
+population,A2,topic_not_explainable(colours/nationalities/collocations)
+position,A2,abstract_suffix_heuristic(review)
+prediction,A2,abstract_suffix_heuristic(review)
+prince,A1,topic_not_explainable(colours/nationalities/collocations)
+princess,A1,topic_not_explainable(colours/nationalities/collocations)
+production,A2,abstract_suffix_heuristic(review)
+pronunciation,A2,abstract_suffix_heuristic(review)
+punctuation,A2,abstract_suffix_heuristic(review)
+purple,A1,topic_not_explainable(colours/nationalities/collocations)
+quality,A2,abstract_suffix_heuristic(review)
+question,A1,abstract_suffix_heuristic(review)
+romance,A2,abstract_suffix_heuristic(review)
+saturday,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+sea,A1,topic_not_explainable(colours/nationalities/collocations)
+seaside,A2,topic_not_explainable(colours/nationalities/collocations)
+section,A1,abstract_suffix_heuristic(review)
+sentence,A1,abstract_suffix_heuristic(review)
+september,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+ship,A1,abstract_suffix_heuristic(review)
+silence,A2,abstract_suffix_heuristic(review)
+situation,A2,abstract_suffix_heuristic(review)
+smith,A1,topic_not_explainable(colours/nationalities/collocations)
+society,A2,topic_not_explainable(colours/nationalities/collocations)
+solution,A2,abstract_suffix_heuristic(review)
+spaceship,A2,abstract_suffix_heuristic(review)
+statement,A2,abstract_suffix_heuristic(review)
+structure,A2,abstract_suffix_heuristic(review)
+suggestion,A1,abstract_suffix_heuristic(review)
+sunday,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+television,A1,abstract_suffix_heuristic(review)
+thursday,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+town,A1,topic_not_explainable(colours/nationalities/collocations)
+tradition,A2,topic_not_explainable(colours/nationalities/collocations)
+t-shirt,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+tuesday,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+TV,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+university,A2,abstract_suffix_heuristic(review)
+vacation,A1,abstract_suffix_heuristic(review)
+village,A2,topic_not_explainable(colours/nationalities/collocations)
+wednesday,A1,"proper/abbreviation/capitalised(days, months, CD, TV, Mr...)"
+white,A1,topic_not_explainable(colours/nationalities/collocations)
+wisdom,A2,abstract_suffix_heuristic(review)
+world,A1,topic_not_explainable(colours/nationalities/collocations)
+yellow,A1,topic_not_explainable(colours/nationalities/collocations)
+zone,A2,topic_not_explainable(colours/nationalities/collocations)

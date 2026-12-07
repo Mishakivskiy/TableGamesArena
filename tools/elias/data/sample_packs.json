@@ -1,0 +1,717 @@
+{
+ "_note": "EXAMPLE DATA ONLY. UK levels: PULS validated CEFR (CC BY-NC-SA 4.0) + Borodin lexical minimum (CC-BY-4.0). EN levels: CEFR-J Wordlist 1.5 (cite Tono, TUFS).",
+ "packs": [
+  {
+   "id": "en-easy-sample",
+   "lang": "en",
+   "tier": "easy",
+   "words": [
+    {
+     "id": "en:apple",
+     "text": "apple",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:banana",
+     "text": "banana",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:bread",
+     "text": "bread",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:cheese",
+     "text": "cheese",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:egg",
+     "text": "egg",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:milk",
+     "text": "milk",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:chicken",
+     "text": "chicken",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:rice",
+     "text": "rice",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:potato",
+     "text": "potato",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:tomato",
+     "text": "tomato",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:table",
+     "text": "table",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:chair",
+     "text": "chair",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:bed",
+     "text": "bed",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:door",
+     "text": "door",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:window",
+     "text": "window",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:book",
+     "text": "book",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:pen",
+     "text": "pen",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:bag",
+     "text": "bag",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:bus",
+     "text": "bus",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:car",
+     "text": "car",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:train",
+     "text": "train",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:bike",
+     "text": "bike",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:boat",
+     "text": "boat",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:dog",
+     "text": "dog",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:cat",
+     "text": "cat",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:horse",
+     "text": "horse",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:bird",
+     "text": "bird",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:fish",
+     "text": "fish",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:lion",
+     "text": "lion",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:tree",
+     "text": "tree",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:flower",
+     "text": "flower",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:sun",
+     "text": "sun",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:moon",
+     "text": "moon",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:star",
+     "text": "star",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:house",
+     "text": "house",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:school",
+     "text": "school",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:hospital",
+     "text": "hospital",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:shop",
+     "text": "shop",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:bank",
+     "text": "bank",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:hotel",
+     "text": "hotel",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:garden",
+     "text": "garden",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:kitchen",
+     "text": "kitchen",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:shirt",
+     "text": "shirt",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:shoe",
+     "text": "shoe",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:hat",
+     "text": "hat",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:watch",
+     "text": "watch",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:phone",
+     "text": "phone",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:computer",
+     "text": "computer",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:clock",
+     "text": "clock",
+     "cefr": "A1"
+    },
+    {
+     "id": "en:key",
+     "text": "key",
+     "cefr": "A1"
+    }
+   ]
+  },
+  {
+   "id": "en-medium-sample",
+   "lang": "en",
+   "tier": "medium",
+   "words": [
+    {
+     "id": "en:wallet",
+     "text": "wallet",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:balcony",
+     "text": "balcony",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:sausage",
+     "text": "sausage",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:globe",
+     "text": "globe",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:fence",
+     "text": "fence",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:stair",
+     "text": "stair",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:racket",
+     "text": "racket",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:handbag",
+     "text": "handbag",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:gallery",
+     "text": "gallery",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:playground",
+     "text": "playground",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:suitcase",
+     "text": "suitcase",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:blanket",
+     "text": "blanket",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:envelope",
+     "text": "envelope",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:elevator",
+     "text": "elevator",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:castle",
+     "text": "castle",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:scissors",
+     "text": "scissors",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:soap",
+     "text": "soap",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:toothbrush",
+     "text": "toothbrush",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:scarf",
+     "text": "scarf",
+     "cefr": "A2"
+    },
+    {
+     "id": "en:glove",
+     "text": "glove",
+     "cefr": "A2"
+    }
+   ]
+  },
+  {
+   "id": "uk-easy-sample",
+   "lang": "uk",
+   "tier": "easy",
+   "words": [
+    {
+     "id": "uk:стіл",
+     "text": "стіл",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:стілець",
+     "text": "стілець",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:ліжко",
+     "text": "ліжко",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:двері",
+     "text": "двері",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:вікно",
+     "text": "вікно",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:книга",
+     "text": "книга",
+     "cefr": "A2"
+    },
+    {
+     "id": "uk:ручка",
+     "text": "ручка",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:сумка",
+     "text": "сумка",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:автобус",
+     "text": "автобус",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:машина",
+     "text": "машина",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:собака",
+     "text": "собака",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:кішка",
+     "text": "кішка",
+     "cefr": "A2"
+    },
+    {
+     "id": "uk:риба",
+     "text": "риба",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:дерево",
+     "text": "дерево",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:квітка",
+     "text": "квітка",
+     "cefr": "A2"
+    },
+    {
+     "id": "uk:сонце",
+     "text": "сонце",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:місяць",
+     "text": "місяць",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:зірка",
+     "text": "зірка",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:будинок",
+     "text": "будинок",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:школа",
+     "text": "школа",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:лікарня",
+     "text": "лікарня",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:магазин",
+     "text": "магазин",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:сад",
+     "text": "сад",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:кухня",
+     "text": "кухня",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:сорочка",
+     "text": "сорочка",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:взуття",
+     "text": "взуття",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:капелюх",
+     "text": "капелюх",
+     "cefr": "A2"
+    },
+    {
+     "id": "uk:годинник",
+     "text": "годинник",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:телефон",
+     "text": "телефон",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:яблуко",
+     "text": "яблуко",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:хліб",
+     "text": "хліб",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:сир",
+     "text": "сир",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:молоко",
+     "text": "молоко",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:яйце",
+     "text": "яйце",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:лікар",
+     "text": "лікар",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:сніданок",
+     "text": "сніданок",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:ковдра",
+     "text": "ковдра",
+     "cefr": "A1"
+    },
+    {
+     "id": "uk:фонтан",
+     "text": "фонтан",
+     "cefr": "A2"
+    },
+    {
+     "id": "uk:ліхтар",
+     "text": "ліхтар",
+     "cefr": "A2"
+    },
+    {
+     "id": "uk:візок",
+     "text": "візок",
+     "cefr": "A2"
+    }
+   ]
+  },
+  {
+   "id": "uk-medium-sample",
+   "lang": "uk",
+   "tier": "medium",
+   "words": [
+    {
+     "id": "uk:черепаха",
+     "text": "черепаха",
+     "cefr": "B1"
+    },
+    {
+     "id": "uk:мішок",
+     "text": "мішок",
+     "cefr": "B1"
+    },
+    {
+     "id": "uk:пішохід",
+     "text": "пішохід",
+     "cefr": "B1"
+    },
+    {
+     "id": "uk:робот",
+     "text": "робот",
+     "cefr": "B1"
+    },
+    {
+     "id": "uk:скарб",
+     "text": "скарб",
+     "cefr": "B1"
+    }
+   ]
+  },
+  {
+   "id": "uk-hard-sample",
+   "lang": "uk",
+   "tier": "hard",
+   "words": [
+    {
+     "id": "uk:корона",
+     "text": "корона",
+     "cefr": "B2"
+    },
+    {
+     "id": "uk:рукопис",
+     "text": "рукопис",
+     "cefr": "B2"
+    },
+    {
+     "id": "uk:труба",
+     "text": "труба",
+     "cefr": "B2"
+    },
+    {
+     "id": "uk:катер",
+     "text": "катер",
+     "cefr": "B2"
+    },
+    {
+     "id": "uk:привид",
+     "text": "привид",
+     "cefr": "B2"
+    },
+    {
+     "id": "uk:стріла",
+     "text": "стріла",
+     "cefr": "B2"
+    },
+    {
+     "id": "uk:повінь",
+     "text": "повінь",
+     "cefr": "B2"
+    },
+    {
+     "id": "uk:ґрунт",
+     "text": "ґрунт",
+     "cefr": "B2"
+    },
+    {
+     "id": "uk:епоха",
+     "text": "епоха",
+     "cefr": "B2"
+    }
+   ]
+  },
+  {
+   "id": "uk-expert-sample",
+   "lang": "uk",
+   "tier": "expert",
+   "words": [
+    {
+     "id": "uk:хабар",
+     "text": "хабар",
+     "cefr": "C1"
+    },
+    {
+     "id": "uk:локомотив",
+     "text": "локомотив",
+     "cefr": "C1"
+    },
+    {
+     "id": "uk:маєток",
+     "text": "маєток",
+     "cefr": "C1"
+    },
+    {
+     "id": "uk:друкарня",
+     "text": "друкарня",
+     "cefr": "C1"
+    },
+    {
+     "id": "uk:полк",
+     "text": "полк",
+     "cefr": "C1"
+    },
+    {
+     "id": "uk:ядро",
+     "text": "ядро",
+     "cefr": "C1"
+    },
+    {
+     "id": "uk:коваль",
+     "text": "коваль",
+     "cefr": "C1"
+    },
+    {
+     "id": "uk:шляхта",
+     "text": "шляхта",
+     "cefr": "C1"
+    },
+    {
+     "id": "uk:поміщик",
+     "text": "поміщик",
+     "cefr": "C1"
+    },
+    {
+     "id": "uk:диспетчер",
+     "text": "диспетчер",
+     "cefr": "C1"
+    }
+   ]
+  }
+ ]
+}

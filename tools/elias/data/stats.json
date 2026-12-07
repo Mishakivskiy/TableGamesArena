@@ -1,0 +1,60 @@
+{
+  "uk": {
+    "raw_nouns_in_top12000": 5157,
+    "removed_by_reason": {
+      "abstract_suffix_heuristic": 1064,
+      "unrated": 1412,
+      "bad_form": 206,
+      "derussification_flagged": 35
+    },
+    "duplicates_removed": 0,
+    "after_filtering_rated_nouns": 2440,
+    "by_cefr_level": {
+      "A1": 566,
+      "A2": 476,
+      "B1": 486,
+      "B2": 661,
+      "C1": 251
+    },
+    "by_tier": {
+      "easy": 1042,
+      "medium": 486,
+      "hard": 661,
+      "expert": 251
+    },
+    "sensitive_flagged_inside_packs": 20,
+    "abstract_flagged_inside_packs(A1/A2)": 77,
+    "by_tier_without_sensitive": {
+      "easy": 1036,
+      "medium": 480,
+      "hard": 655,
+      "expert": 249
+    },
+    "with_borodin_minimum_flag": 776,
+    "level_lowered_by_borodin_minimum": 208,
+    "rated_only_thanks_to_borodin_minimum": 10,
+    "unrated_nouns_for_review": 1412,
+    "unrated_suggested_tier_by_rank_proximity": {
+      "easy": 189,
+      "medium": 104,
+      "hard": 224,
+      "expert": 895
+    }
+  },
+  "en": {
+    "raw_A1_A2_nouns_in_CEFR-J_1.5": 1404,
+    "duplicates_removed": 0,
+    "removed_by_reason": {
+      "abstract_suffix_heuristic": 93,
+      "topic_not_explainable": 44,
+      "proper/abbreviation/capitalised": 35
+    },
+    "after_filtering": 1232,
+    "by_level_tier": {
+      "A1->easy": 560,
+      "A2->medium": 672
+    },
+    "of_which_multiword": 41,
+    "sensitive_flagged_inside_packs": 9
+  }
+}
