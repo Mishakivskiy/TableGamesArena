@@ -1,0 +1,127 @@
+import type { RoundRules, Settings } from "./types";
+
+export const ROUNDS: RoundRules[] = [
+  {
+    kind: "HARD",
+    number: 1,
+    packId: "elias-r1-hard",
+    lang: "uk",
+    mode: "TIMED_TURN",
+    turnSeconds: 60,
+    points: { guessed: 1, skipped: -1 },
+    canSkip: true,
+    hasCountdown: true,
+  },
+  {
+    kind: "TABOO",
+    number: 2,
+    packId: "elias-r2-taboo",
+    lang: "uk",
+    mode: "TIMED_TURN",
+    turnSeconds: 60,
+    points: { guessed: 1, skipped: -1, forbidden: -1 },
+    canSkip: true,
+    hasCountdown: true,
+    special: "TABOO_FORBIDDEN",
+  },
+  {
+    kind: "PEOPLE",
+    number: 3,
+    packId: "elias-r3-people",
+    lang: "uk",
+    mode: "TIMED_TURN",
+    turnSeconds: 111,
+    points: { guessed: 1, skipped: -1 },
+    canSkip: true,
+    hasCountdown: true,
+    special: "PEOPLE_BOTH_PARTS",
+  },
+  {
+    kind: "DRAWING",
+    number: 4,
+    packId: "elias-r4-drawing",
+    lang: "uk",
+    mode: "WORD_TIMER",
+    wordsPerTurn: 2,
+    wordSeconds: 60,
+    points: { guessed: 2, skipped: 0, notGuessed: 0 },
+    canSkip: false,
+    hasCountdown: false,
+    special: "DRAW_CANVAS",
+    optional: true,
+  },
+  {
+    kind: "TWENTY_TWO",
+    number: 5,
+    packId: "elias-r5-very-hard",
+    lang: "uk",
+    mode: "WORD_TIMER",
+    wordsPerTurn: 3,
+    wordSeconds: 22,
+    points: { guessed: 1, skipped: 0, notGuessed: 0 },
+    canSkip: false,
+    hasCountdown: false,
+  },
+  {
+    kind: "ENGLISH",
+    number: 6,
+    packId: "elias-r6-english",
+    lang: "en",
+    mode: "TIMED_TURN",
+    turnSeconds: 60,
+    points: { guessed: 2, skipped: -2 },
+    canSkip: true,
+    hasCountdown: true,
+  },
+];
+
+export const COUNTDOWN_MS = 3000;
+export const UNDO_WINDOW_MS = 4000;
+export const TIMER_GRACE_MS = 250;
+export const DEFAULT_EXCLUDE_FLAGS = [
+  "sensitive",
+  "abstract?",
+  "controversial",
+  "ru-state",
+] as const;
+
+export function buildRoundPlan(settings: Pick<Settings, "drawingEnabled">): RoundRules[] {
+  return ROUNDS.filter((r) => !r.optional || settings.drawingEnabled);
+}
+
+export function teamSizeForFormat(format: Settings["format"]): number {
+  if (format === "1v1") return 1;
+  if (format === "2v2") return 2;
+  return 3;
+}
+
+export function validateSettings(settings: Settings): string | null {
+  const n = teamSizeForFormat(settings.format);
+  const a = settings.players[0];
+  const b = settings.players[1];
+  if (a.length !== n || b.length !== n) {
+    return "Teams must be equal (1v1, 2v2, 3v3)";
+  }
+  if (a.some((name) => !name.trim()) || b.some((name) => !name.trim())) {
+    return "Player names required";
+  }
+  return null;
+}
+
+export function defaultSettings(): Settings {
+  return {
+    format: "2v2",
+    teamNames: ["Team Blue", "Team Orange"],
+    players: [
+      ["A1", "A2"],
+      ["B1", "B2"],
+    ],
+    drawingEnabled: true,
+    difficultyShift: 0,
+    oneVsOneScoring: "EXPLAINER",
+    excludeFlags: [...DEFAULT_EXCLUDE_FLAGS],
+    sound: true,
+    vibration: true,
+    language: "uk",
+  };
+}
