@@ -103,13 +103,32 @@ function filterPeople(entries: Entry[], shift: DifficultyShift): Entry[] {
   return sorted.slice(mid);
 }
 
+/** Resolve R5 difficulty bucket from `level`, with legacy source/cefr fallback. */
+function r5Level(w: WordEntry): "C1" | "unrated" | "tech" | null {
+  if (w.level === "C1" || w.level === "unrated" || w.level === "tech") {
+    return w.level;
+  }
+  if (w.source === "C1" || w.cefr === "C1") return "C1";
+  if (w.source === "unrated-picked") return "unrated";
+  return null;
+}
+
 function filterTwentyTwo(entries: Entry[], shift: DifficultyShift): Entry[] {
   const words = entries.filter(isWord);
-  if (shift === -1) return words.filter((w) => w.cefr === "C1");
+  if (shift === -1) {
+    return words.filter((w) => r5Level(w) === "C1");
+  }
   if (shift === 0) return words;
-  const ranks = words.map((w) => w.rank ?? 0).sort((a, b) => a - b);
-  const median = ranks[Math.floor(ranks.length / 2)] ?? 0;
-  return words.filter((w) => (w.rank ?? 0) >= median);
+
+  // Harder: prefer tech, then tech+unrated, else all (incl. C1).
+  const tech = words.filter((w) => r5Level(w) === "tech");
+  if (tech.length >= 60) return tech;
+  const harder = words.filter((w) => {
+    const lvl = r5Level(w);
+    return lvl === "tech" || lvl === "unrated";
+  });
+  if (harder.length >= 60) return harder;
+  return words;
 }
 
 function isSingleTokenEnglish(w: WordEntry): boolean {
