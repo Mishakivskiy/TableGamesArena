@@ -21,12 +21,12 @@
   },
   {
    "id": "elias-r3-people",
-   "version": "1.0.0",
-   "file": "elias-r3-people.v1.0.0.json",
-   "sha256": "1cf9a738a3c46ec71a440206981dbb8bdb6c7b210406cd9acf1838831283f384",
-   "bytes": 273402,
-   "gzipBytes": 55925,
-   "entries": 835
+   "version": "1.1.0",
+   "file": "elias-r3-people.v1.1.0.json",
+   "sha256": "3e3ac8597cac2385f0aeeb2006f0603398de430fae22fa7c9815917e189bdc7c",
+   "bytes": 257633,
+   "gzipBytes": 52631,
+   "entries": 790
   },
   {
    "id": "elias-r4-drawing",
@@ -39,12 +39,12 @@
   },
   {
    "id": "elias-r5-very-hard",
-   "version": "1.0.0",
-   "file": "elias-r5-very-hard.v1.0.0.json",
-   "sha256": "53c2739e1a12b9cdd2ba083cad7eb8fe4be9a333a706d8c067894dce3bdd357d",
-   "bytes": 37265,
-   "gzipBytes": 5866,
-   "entries": 357
+   "version": "1.1.0",
+   "file": "elias-r5-very-hard.v1.1.0.json",
+   "sha256": "09aeccf099c3fa392435dbc042a0632617e5c5f00dbf6a3c0a78ad7030d0bb2f",
+   "bytes": 123045,
+   "gzipBytes": 12289,
+   "entries": 769
   },
   {
    "id": "elias-r6-english",
