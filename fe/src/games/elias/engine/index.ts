@@ -3,6 +3,7 @@ export { apply, applyAndSyncCounter, startGame } from "./reducer";
 export { createSeededRandom } from "./random";
 export {
   ALL_ROUND_KINDS,
+  DEFAULT_ENABLED_ROUNDS,
   buildRoundPlan,
   defaultSettings,
   hasSharedTurnClock,

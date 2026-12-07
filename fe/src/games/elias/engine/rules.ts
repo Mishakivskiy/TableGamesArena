@@ -74,6 +74,18 @@ export const ROUNDS: RoundRules[] = [
     canSkip: true,
     hasCountdown: true,
   },
+  {
+    kind: "TURKISH",
+    number: 7,
+    packId: "elias-r7-turkish",
+    lang: "tr",
+    mode: "TIMED_TURN",
+    turnSeconds: 60,
+    points: { guessed: 2, skipped: -2 },
+    canSkip: true,
+    hasCountdown: true,
+    optional: true,
+  },
 ];
 
 export const COUNTDOWN_MS = 3000;
@@ -89,6 +101,11 @@ export const DEFAULT_EXCLUDE_FLAGS = [
 ] as const;
 
 export const ALL_ROUND_KINDS: RoundKind[] = ROUNDS.map((r) => r.kind);
+
+/** Default lobby selection: all rounds except optional Turkish (R7). */
+export const DEFAULT_ENABLED_ROUNDS: RoundKind[] = ALL_ROUND_KINDS.filter(
+  (k) => k !== "TURKISH",
+);
 
 /** Drawing: one turn clock, many words (wordsPerTurn <= 0). */
 export function hasSharedTurnClock(rules: RoundRules): boolean {
@@ -106,15 +123,21 @@ export function normalizeEnabledRounds(
   const fromList = (kinds ?? []).filter((k) =>
     ALL_ROUND_KINDS.includes(k),
   );
-  // Deduplicate, keep ROUNDS order
+  // Empty list → default rounds (not TURKISH); Drawing still respects drawingEnabled.
   const selected = new Set(
     fromList.length > 0
       ? fromList
-      : ALL_ROUND_KINDS.filter((k) => k !== "DRAWING" || drawingEnabled !== false),
+      : DEFAULT_ENABLED_ROUNDS.filter(
+          (k) => k !== "DRAWING" || drawingEnabled !== false,
+        ),
   );
   // Legacy: only drawingEnabled was configurable
   if ((!kinds || kinds.length === 0) && drawingEnabled === false) {
     selected.delete("DRAWING");
+  }
+  // Never auto-add TURKISH when the caller omitted an explicit list
+  if (!kinds || kinds.length === 0) {
+    selected.delete("TURKISH");
   }
   return ALL_ROUND_KINDS.filter((k) => selected.has(k));
 }
@@ -155,7 +178,7 @@ export function validateSettings(settings: Settings): string | null {
 }
 
 export function defaultSettings(): Settings {
-  const enabledRounds = [...ALL_ROUND_KINDS];
+  const enabledRounds = [...DEFAULT_ENABLED_ROUNDS];
   return {
     format: "2v2",
     teamNames: ["Team Blue", "Team Orange"],

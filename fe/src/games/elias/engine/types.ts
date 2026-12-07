@@ -6,11 +6,12 @@ export type RoundKind =
   | "PEOPLE"
   | "DRAWING"
   | "TWENTY_TWO"
-  | "ENGLISH";
+  | "ENGLISH"
+  | "TURKISH";
 
 export type TeamFormat = "1v1" | "2v2" | "3v3";
 export type DifficultyShift = -1 | 0 | 1;
-export type Lang = "uk" | "en";
+export type Lang = "uk" | "en" | "tr";
 export type Cefr = "A1" | "A2" | "B1" | "B2" | "C1";
 
 export type Phase =
@@ -38,7 +39,7 @@ export type CardOutcome =
 
 export interface RoundRules {
   kind: RoundKind;
-  number: 1 | 2 | 3 | 4 | 5 | 6;
+  number: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   packId: string;
   lang: Lang;
   mode: "TIMED_TURN" | "WORD_TIMER";
@@ -57,7 +58,7 @@ export interface RoundRules {
   optional?: boolean;
 }
 
-export type WordLevel = "C1" | "unrated" | "tech";
+export type WordLevel = "A1" | "C1" | "unrated" | "tech";
 
 export interface WordEntry {
   id: string;
@@ -67,11 +68,15 @@ export interface WordEntry {
   topic?: string;
   flags: string[];
   source?: "C1" | "unrated-picked";
-  /** R5 difficulty bucket (packs v1.1+). */
+  /** R5/R7 difficulty bucket (packs v1.1+). */
   level?: WordLevel;
   category?: string;
   sources?: string[];
   rankSentinel?: boolean;
+  /** R7 Turkish: Ukrainian / English glosses. */
+  uk?: string;
+  en?: string;
+  wikidata?: string;
 }
 
 export interface TabooEntry extends WordEntry {
@@ -103,7 +108,7 @@ export interface Pack<E extends Entry = Entry> {
   id: string;
   version: string;
   lang: Lang;
-  round: 1 | 2 | 3 | 4 | 5 | 6;
+  round: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   name: string;
   generatedAt: string;
   license?: string;

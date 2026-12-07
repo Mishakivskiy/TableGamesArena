@@ -63,6 +63,7 @@ function applyShift(
     case "PEOPLE":
       return filterPeople(entries, shift);
     case "DRAWING":
+    case "TURKISH":
       return entries;
     case "TWENTY_TWO":
       return filterTwentyTwo(entries, shift);
