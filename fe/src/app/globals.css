@@ -2244,12 +2244,17 @@ button.elias-review-row { cursor: pointer; touch-action: manipulation; }
   margin: 0 auto;
   padding: 12px 0 40px;
 }
-/* Embedded in Elias PWA hub — same chrome as Elias, no double shell padding. */
+/* Embedded in Elias PWA hub — keep side gutters so lobby/card aren’t clipped. */
 .whoami-embedded {
   max-width: none;
   margin: 0;
-  padding: 0;
   width: 100%;
+  box-sizing: border-box;
+  padding:
+    max(10px, env(safe-area-inset-top, 0px))
+    max(20px, env(safe-area-inset-right, 0px) + 8px)
+    max(16px, env(safe-area-inset-bottom, 0px))
+    max(20px, env(safe-area-inset-left, 0px) + 8px);
 }
 .elias:has(.whoami-embedded) {
   max-width: none;
@@ -2273,9 +2278,9 @@ button.elias-review-row { cursor: pointer; touch-action: manipulation; }
   .whoami {
     padding:
       max(10px, env(safe-area-inset-top, 0px))
-      max(18px, env(safe-area-inset-right, 0px))
+      max(20px, env(safe-area-inset-right, 0px) + 8px)
       max(14px, env(safe-area-inset-bottom, 0px))
-      max(18px, env(safe-area-inset-left, 0px));
+      max(20px, env(safe-area-inset-left, 0px) + 8px);
     max-width: none;
     box-sizing: border-box;
   }
@@ -2294,7 +2299,15 @@ html[data-shell="immersive"] main.container:has(.whoami) {
 .whoami-banner .btn { min-height: 36px; padding: 4px 12px; }
 
 /* Lobby */
-.whoami-lobby { display: flex; flex-direction: column; gap: 14px; }
+.whoami-lobby {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
 .whoami-back {
   align-self: flex-start;
   min-height: 40px;
@@ -2344,7 +2357,14 @@ html[data-shell="immersive"] main.container:has(.whoami) {
 /* Hand-off / forehead / review / result */
 .whoami-step,
 .whoami-review,
-.whoami-result { text-align: center; }
+.whoami-result {
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding-inline: 4px;
+  text-align: center;
+}
 .whoami-step .elias-big-title { color: var(--elias-team, var(--text)); }
 .whoami-step-team { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--elias-team); }
 .whoami-step-hint { margin: 0; }
@@ -2409,12 +2429,13 @@ html[data-shell="immersive"] main.container:has(.whoami) {
   align-items: center;
   justify-content: center;
   gap: 2vh;
-  /* Extra side inset — phone bezels / landscape clip the card otherwise. */
+  /* Wide side gutters — landscape phones were clipping the word hard. */
+  --whoami-side: max(40px, env(safe-area-inset-left, 0px) + 20px, env(safe-area-inset-right, 0px) + 20px, 6vw);
   padding:
     max(12px, env(safe-area-inset-top, 0px))
-    max(28px, env(safe-area-inset-right, 0px) + 12px)
+    var(--whoami-side)
     max(12px, env(safe-area-inset-bottom, 0px))
-    max(28px, env(safe-area-inset-left, 0px) + 12px);
+    var(--whoami-side);
   box-sizing: border-box;
   background: var(--bg);
   color: var(--text);
@@ -2432,8 +2453,9 @@ body:has(.whoami-play) {
   position: relative;
   z-index: 1;
   margin: 0;
+  width: 100%;
   max-width: 100%;
-  padding: 0 8px;
+  padding: 0;
   box-sizing: border-box;
   color: var(--muted);
   font-size: clamp(14px, 2.6vw, 22px);
@@ -2447,18 +2469,18 @@ body:has(.whoami-play) {
   z-index: 1;
   margin: 0;
   width: 100%;
-  max-width: min(100%, 36rem);
+  max-width: 100%;
   max-height: 58vh;
-  padding: 0 8px;
+  padding: 0;
   box-sizing: border-box;
   font-family: var(--font-display), sans-serif;
-  /* vmin so landscape on phones stays readable without overflowing. */
-  font-size: clamp(28px, 8.5vmin, 64px);
+  /* Slightly smaller vmax so long words stay inside the side gutters. */
+  font-size: clamp(26px, 7.5vmin, 60px);
   font-weight: 800;
   line-height: 1.12;
   text-align: center;
-  overflow-wrap: break-word;
-  word-break: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   hyphens: auto;
   text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 35%, transparent);
   pointer-events: none;
@@ -2471,7 +2493,7 @@ body:has(.whoami-play) {
   transform: translateX(-50%);
   margin: 0;
   padding: 8px 14px;
-  max-width: min(92vw, 28rem);
+  max-width: min(calc(100% - 2 * var(--whoami-side, 40px)), 28rem);
   border-radius: 999px;
   background: color-mix(in srgb, var(--danger) 22%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--danger) 55%, transparent);
