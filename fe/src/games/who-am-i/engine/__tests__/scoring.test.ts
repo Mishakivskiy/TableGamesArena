@@ -14,7 +14,13 @@ function playTurn(game: Game, outcomes: Array<"guessed" | "skipped">, t0: number
     g = run(g, { type: outcome, now: (t += 100) }, pool);
     g = afterFlash(g, pool, t);
   }
-  return run(g, { type: "tick", now: g.turn!.endsAt }, pool);
+  // Time up → last word on screen; skip it so the turn reaches review.
+  g = run(g, { type: "tick", now: g.turn!.endsAt }, pool);
+  if (g.phase === "ACTIVE" && g.turn?.lastWord && g.turn.card) {
+    g = run(g, { type: "skipped", now: (t = g.turn.endsAt + 50) }, pool);
+    g = afterFlash(g, pool, t);
+  }
+  return g;
 }
 
 describe("scoring", () => {

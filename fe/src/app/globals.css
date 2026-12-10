@@ -2397,6 +2397,27 @@ body:has(.whoami-play) {
   text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 35%, transparent);
   pointer-events: none;
 }
+.whoami-last-word-banner {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  max-width: min(92vw, 28rem);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--danger) 22%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--danger) 55%, transparent);
+  color: var(--text);
+  font-size: clamp(0.85rem, 2.8vmin, 1.05rem);
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+.whoami-play.is-last-word .whoami-card-text {
+  margin-top: 28px;
+}
 .whoami-timer {
   position: absolute;
   z-index: 2;

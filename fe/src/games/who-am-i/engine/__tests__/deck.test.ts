@@ -130,16 +130,33 @@ describe("live deck during play", () => {
     expect(game.deck.some((d) => d.card.id === guessedId)).toBe(false);
   });
 
-  it("the card on screen when time runs out returns to the deck", () => {
+  it("timer expiry with a card enters last-word mode (keep guessing)", () => {
     const pool = poolOf([card(1), card(2), card(3)]);
     const t = 10_000;
     const game = toActive(started(TEAMS, pool), pool, t);
     const onScreen = game.turn!.card!.id;
 
     const res = step(game, { type: "tick", now: game.turn!.endsAt }, pool);
-    expect(res.game.phase).toBe("TURN_REVIEW");
-    expect(res.game.turn?.results).toEqual([]);
-    expect(res.game.deck.some((d) => d.card.id === onScreen)).toBe(true);
-    expect(res.effects.some((e) => e.kind === "returnToDeck" && e.entryId === onScreen)).toBe(true);
+    expect(res.game.phase).toBe("ACTIVE");
+    expect(res.game.turn?.lastWord).toBe(true);
+    expect(res.game.turn?.card?.id).toBe(onScreen);
+    expect(res.effects.some((e) => e.kind === "sound" && e.name === "buzzer")).toBe(true);
+  });
+
+  it("answering the last word ends the turn and scores it", () => {
+    const pool = poolOf([card(1), card(2), card(3)]);
+    let t = 10_000;
+    let game = toActive(started(TEAMS, pool), pool, t);
+    game = step(game, { type: "tick", now: game.turn!.endsAt }, pool).game;
+    expect(game.turn?.lastWord).toBe(true);
+
+    game = step(game, { type: "guessed", now: (t = game.turn!.endsAt + 100) }, pool).game;
+    expect(game.phase).toBe("FLASH");
+    expect(game.turn?.lastWord).toBe(true);
+    expect(game.turn?.results.at(-1)?.outcome).toBe("GUESSED");
+
+    game = afterFlash(game, pool, t);
+    expect(game.phase).toBe("TURN_REVIEW");
+    expect(game.teams![game.turn!.teamIndex!].score).toBe(1);
   });
 });

@@ -59,6 +59,8 @@ export type Turn = {
   teamIndex: 0 | 1 | null;
   endsAt: number;
   countdownEndsAt?: number;
+  /** Timer hit zero with a card on screen — keep playing until guessed/skipped. */
+  lastWord?: boolean;
   card: WhoAmICard | null;
   packId: string | null;
   packName: string | null;

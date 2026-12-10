@@ -56,6 +56,7 @@ export const whoAmIEn = {
     skip: "Skip",
     guessed: "Guessed",
     time: "{n}s",
+    lastWord: "Last word — keep guessing",
   },
   review: {
     title: "Time’s up",

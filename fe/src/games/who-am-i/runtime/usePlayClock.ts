@@ -17,7 +17,8 @@ export function nextDeadline(game: Game): number | null {
     case "FLASH":
       return turn.flash?.until ?? null;
     case "ACTIVE":
-      return turn.endsAt;
+      // Last word has no deadline — player finishes the card by tilt/tap.
+      return turn.lastWord ? null : turn.endsAt;
     default:
       return null;
   }

@@ -29,8 +29,12 @@ export function PlayStage({
   const turn = game.turn;
   if (!turn) return null;
 
-  const remainingSec = Math.max(0, Math.ceil((turn.endsAt - now) / 1000));
-  const lowTime = game.phase !== "COUNTDOWN" && remainingSec <= 5;
+  const lastWord = Boolean(turn.lastWord);
+  const remainingSec = lastWord
+    ? 0
+    : Math.max(0, Math.ceil((turn.endsAt - now) / 1000));
+  const lowTime =
+    !lastWord && game.phase !== "COUNTDOWN" && remainingSec <= 5;
 
   let body: ReactNode = null;
   if (game.phase === "COUNTDOWN") {
@@ -83,8 +87,13 @@ export function PlayStage({
   }
 
   return (
-    <div className="whoami-play">
-      {game.phase !== "COUNTDOWN" ? (
+    <div className={`whoami-play${lastWord ? " is-last-word" : ""}`}>
+      {lastWord && game.phase === "ACTIVE" ? (
+        <p className="whoami-last-word-banner" role="status">
+          {t("whoAmI.play.lastWord")}
+        </p>
+      ) : null}
+      {game.phase !== "COUNTDOWN" && !lastWord ? (
         <div
           className={`whoami-timer${lowTime ? " is-low" : ""}`}
           role="timer"

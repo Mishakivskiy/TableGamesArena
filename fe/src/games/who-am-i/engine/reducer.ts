@@ -245,6 +245,16 @@ function applyCard(
     effects.push(returned.effect);
   }
 
+  // Last word (timer already up): no more cards — go to review after the flash.
+  if (game.turn.lastWord) {
+    g = {
+      ...g,
+      turn: g.turn
+        ? { ...g.turn, lastWord: true }
+        : null,
+    };
+  }
+
   return { game: touch(g, now), effects };
 }
 
@@ -403,8 +413,8 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
 
       if (game.phase === "FLASH" && game.turn?.flash) {
         if (cmd.now < game.turn.flash.until) return { game, effects: [] };
-        // After flash: if time over → review, else draw next
-        if (cmd.now >= game.turn.endsAt) {
+        // After flash: last word / time over → review; else draw next.
+        if (game.turn.lastWord || cmd.now >= game.turn.endsAt) {
           return endTurnToReview(
             { ...game, turn: { ...game.turn, flash: undefined } },
             deps,
@@ -428,9 +438,35 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
         };
       }
 
+      if (game.phase === "ACTIVE" && game.turn?.lastWord) {
+        return { game, effects: [] };
+      }
+
       if (game.phase === "ACTIVE" && game.turn?.endsAt != null) {
-        // Last 5s ticks are UI-driven sounds; engine only ends the turn.
         if (cmd.now >= game.turn.endsAt) {
+          // Card on screen → last word (keep guessing); otherwise end the turn.
+          if (game.turn.card) {
+            return {
+              game: touch(
+                {
+                  ...game,
+                  turn: {
+                    ...game.turn,
+                    lastWord: true,
+                    endsAt: cmd.now,
+                  },
+                },
+                cmd.now,
+              ),
+              effects: [
+                { kind: "sound", name: "buzzer" },
+                ...(game.settings.vibration
+                  ? [{ kind: "vibrate" as const, ms: [80, 40, 80] }]
+                  : []),
+                { kind: "persist" },
+              ],
+            };
+          }
           return endTurnToReview(game, deps, cmd.now);
         }
         return { game, effects: [] };

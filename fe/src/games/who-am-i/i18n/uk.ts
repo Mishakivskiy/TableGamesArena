@@ -58,6 +58,7 @@ export const whoAmIUk: WhoAmIMessages = {
     skip: "Пропуск",
     guessed: "Вгадав",
     time: "{n}с",
+    lastWord: "Останнє слово — можна вгадувати до кінця",
   },
   review: {
     title: "Час вийшов",
