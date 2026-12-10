@@ -1,3 +1,14 @@
+import {
+  ALL_ROUND_KINDS,
+  DEFAULT_ROUND_REPEAT,
+  DEFAULT_TABOO_FORBIDDEN,
+  defaultRoundCounts,
+  enabledRoundsFromCounts,
+  normalizeRoundCounts,
+  normalizeTabooForbiddenCount,
+} from '../elias/engine/rules.js';
+import type { DifficultyShift, RoundKind } from '../elias/engine/types.js';
+
 export type TeamIndex = 0 | 1;
 
 export type PartySeat = {
@@ -7,11 +18,20 @@ export type PartySeat = {
   ready: boolean;
 };
 
+/** Host-editable party plan — all round kinds including TURKISH. */
+export type PartyOptions = {
+  roundCounts: Record<RoundKind, number>;
+  difficultyShift: DifficultyShift;
+  tabooForbiddenCount: number;
+  teamNames: [string, string];
+};
+
 export type PartyLobby = {
   code: string;
   hostDeviceId: string;
   seats: PartySeat[];
   createdAt: number;
+  options: PartyOptions;
 };
 
 export type PartyLobbyErrorCode =
@@ -24,7 +44,9 @@ export type PartyLobbyErrorCode =
   | 'ROOM_FULL'
   | 'UNKNOWN_SEAT'
   | 'ROOM_EXISTS'
-  | 'ROOM_MISSING';
+  | 'ROOM_MISSING'
+  | 'FORBIDDEN'
+  | 'ROUNDS_REQUIRED';
 
 export class PartyLobbyError extends Error {
   constructor(readonly code: PartyLobbyErrorCode) {
@@ -34,6 +56,46 @@ export class PartyLobbyError extends Error {
 }
 
 export const MAX_SEATS = 12;
+
+/** Standard multi party: every round (incl. Turkish) × DEFAULT_ROUND_REPEAT. */
+export function defaultPartyOptions(): PartyOptions {
+  const roundCounts = defaultRoundCounts(ALL_ROUND_KINDS, DEFAULT_ROUND_REPEAT);
+  return {
+    roundCounts,
+    difficultyShift: 0,
+    tabooForbiddenCount: DEFAULT_TABOO_FORBIDDEN,
+    teamNames: ['Сині', 'Помаранчеві'],
+  };
+}
+
+export function normalizePartyOptions(
+  partial?: Partial<PartyOptions> | null,
+): PartyOptions {
+  const base = defaultPartyOptions();
+  const roundCounts = normalizeRoundCounts(
+    partial?.roundCounts ?? base.roundCounts,
+  );
+  const shift = partial?.difficultyShift;
+  const difficultyShift: DifficultyShift =
+    shift === -1 || shift === 0 || shift === 1 ? shift : 0;
+  const team0 = partial?.teamNames?.[0]?.trim() || base.teamNames[0];
+  const team1 = partial?.teamNames?.[1]?.trim() || base.teamNames[1];
+  return {
+    roundCounts,
+    difficultyShift,
+    tabooForbiddenCount: normalizeTabooForbiddenCount(
+      partial?.tabooForbiddenCount ?? base.tabooForbiddenCount,
+    ),
+    teamNames: [team0.slice(0, 24), team1.slice(0, 24)],
+  };
+}
+
+export function partyPlanTotal(options: PartyOptions): number {
+  return ALL_ROUND_KINDS.reduce(
+    (sum, k) => sum + (options.roundCounts[k] ?? 0),
+    0,
+  );
+}
 
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -98,6 +160,7 @@ export function createPartyLobby(input: {
     code: input.code,
     hostDeviceId: input.deviceId,
     createdAt: input.now ?? Date.now(),
+    options: defaultPartyOptions(),
     seats: [
       {
         deviceId: input.deviceId,
@@ -201,8 +264,27 @@ export function leavePartyLobby(
   return { ...lobby, seats: remaining, hostDeviceId };
 }
 
+/** Host updates party plan; clears ready so everyone re-confirms. */
+export function setPartyOptions(
+  lobby: PartyLobby,
+  hostDeviceId: string,
+  partial: Partial<PartyOptions>,
+): PartyLobby {
+  if (lobby.hostDeviceId !== hostDeviceId) {
+    throw new PartyLobbyError('FORBIDDEN');
+  }
+  const options = normalizePartyOptions({ ...lobby.options, ...partial });
+  if (partyPlanTotal(options) < 1) throw new PartyLobbyError('ROUNDS_REQUIRED');
+  return {
+    ...lobby,
+    options,
+    seats: lobby.seats.map((s) => ({ ...s, ready: false })),
+  };
+}
+
 export function canStartPartyLobby(lobby: PartyLobby): boolean {
   if (lobby.seats.length < 2) return false;
+  if (partyPlanTotal(lobby.options) < 1) return false;
   const teams = [0, 0] as [number, number];
   for (const seat of lobby.seats) {
     if (seat.teamIndex == null || !seat.ready) return false;
@@ -217,5 +299,8 @@ export function partySnapshot(lobby: PartyLobby) {
     code: lobby.code,
     hostDeviceId: lobby.hostDeviceId,
     seats: lobby.seats,
+    options: lobby.options,
+    enabledRounds: enabledRoundsFromCounts(lobby.options.roundCounts),
+    planTotal: partyPlanTotal(lobby.options),
   };
 }

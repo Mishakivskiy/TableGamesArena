@@ -5,6 +5,7 @@ export {
   partyWsBase,
   type PartyClientMessage,
   type PartyDeviceView,
+  type PartyOptions,
   type PartyServerMessage,
   type PartySnapshot,
 } from "./api";

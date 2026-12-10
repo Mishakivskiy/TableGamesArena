@@ -154,6 +154,20 @@ export function MultiPlay({ view, code, onSend, onLeave }: MultiPlayProps) {
         {view.card ? (
           <div className="elias-multi-card stack">
             <strong>{view.card.text}</strong>
+            {view.card.glossUk || view.card.glossEn ? (
+              <p className="muted" style={{ fontSize: "0.95rem" }}>
+                {[view.card.glossUk, view.card.glossEn]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            ) : null}
+            {view.card.firstUk || view.card.lastUk ? (
+              <p className="muted" style={{ fontSize: "0.95rem" }}>
+                {[view.card.firstUk, view.card.lastUk]
+                  .filter(Boolean)
+                  .join(" / ")}
+              </p>
+            ) : null}
             {view.card.forbiddenShown?.length ? (
               <ul className="elias-multi-forbidden">
                 {view.card.forbiddenShown.map((w) => (
@@ -174,7 +188,7 @@ export function MultiPlay({ view, code, onSend, onLeave }: MultiPlayProps) {
                     })
                   }
                 >
-                  First
+                  {t("elias.multi.personFirst")}
                 </button>
                 <button
                   type="button"
@@ -187,7 +201,7 @@ export function MultiPlay({ view, code, onSend, onLeave }: MultiPlayProps) {
                     })
                   }
                 >
-                  Last
+                  {t("elias.multi.personLast")}
                 </button>
               </div>
             ) : null}

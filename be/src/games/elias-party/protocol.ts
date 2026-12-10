@@ -1,4 +1,4 @@
-import type { PartyLobby } from './lobby.js';
+import type { PartyLobby, PartyOptions } from './lobby.js';
 import type { PartyDeviceView, Stroke } from './startGame.js';
 
 export const ELIAS_PARTY_CODE_HEADER = 'x-tga-elias-party-code';
@@ -9,6 +9,7 @@ export type PartyClientMessage =
   | { type: 'setName'; name: string }
   | { type: 'setTeam'; teamIndex: 0 | 1 | null }
   | { type: 'setReady'; ready: boolean }
+  | { type: 'setOptions'; options: Partial<PartyOptions> }
   | { type: 'leave' }
   | { type: 'start' }
   | { type: 'ready' }

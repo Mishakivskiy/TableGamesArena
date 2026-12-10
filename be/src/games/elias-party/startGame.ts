@@ -14,9 +14,11 @@ import { EngineError } from '../elias/engine/types.js';
 import { getAllPacks, getPack } from '../elias/packs/bundle.js';
 import {
   canStartPartyLobby,
+  normalizePartyOptions,
   type PartyLobby,
   type PartySeat,
 } from './lobby.js';
+import { enabledRoundsFromCounts } from '../elias/engine/rules.js';
 
 export type StrokePoint = [number, number];
 export type Stroke = StrokePoint[];
@@ -43,12 +45,19 @@ export function settingsFromLobby(lobby: PartyLobby): Settings {
   const trim0 = team0All.slice(0, n);
   const trim1 = team1All.slice(0, n);
   const base = defaultSettings();
+  const options = normalizePartyOptions(lobby.options);
+  const enabledRounds = enabledRoundsFromCounts(options.roundCounts);
 
   return {
     ...base,
     format: formatForCounts(n),
-    teamNames: ['Сині', 'Помаранчеві'],
+    teamNames: options.teamNames,
     players: [trim0.map((s) => s.name), trim1.map((s) => s.name)],
+    roundCounts: options.roundCounts,
+    enabledRounds,
+    drawingEnabled: enabledRounds.includes('DRAWING'),
+    tabooForbiddenCount: options.tabooForbiddenCount,
+    difficultyShift: options.difficultyShift,
     sound: false,
     vibration: false,
     language: 'uk',
@@ -176,6 +185,10 @@ export type PartyCardView = {
   forbiddenShown?: string[];
   part?: { first: boolean; last: boolean };
   personName?: string;
+  firstUk?: string;
+  lastUk?: string;
+  glossUk?: string;
+  glossEn?: string;
   revealed: boolean;
 } | null;
 
@@ -202,19 +215,37 @@ export type PartyDeviceView = {
 function entryText(
   packs: ReturnType<typeof getAllPacks>,
   entryId: string,
-): { text: string; personName?: string; forbidden?: string[] } {
+): {
+  text: string;
+  personName?: string;
+  firstUk?: string;
+  lastUk?: string;
+  glossUk?: string;
+  glossEn?: string;
+  forbidden?: string[];
+} {
   for (const pack of Object.values(packs)) {
     const entry = pack.entries.find((e) => e.id === entryId);
     if (!entry) continue;
     if ('name_uk' in entry) {
-      return { text: entry.name_uk, personName: entry.name_uk };
+      return {
+        text: entry.name_uk,
+        personName: entry.name_uk,
+        firstUk: entry.first_uk,
+        lastUk: entry.last_uk,
+      };
     }
     if ('text' in entry) {
       const forbidden =
         'forbidden' in entry && Array.isArray(entry.forbidden)
           ? [...entry.forbidden]
           : undefined;
-      return { text: entry.text, forbidden };
+      return {
+        text: entry.text,
+        forbidden,
+        glossUk: 'uk' in entry ? entry.uk : undefined,
+        glossEn: 'en' in entry ? entry.en : undefined,
+      };
     }
   }
   return { text: '…' };
@@ -256,6 +287,10 @@ export function projectPartyView(
       entryId: rawCard.entryId,
       text: game.phase === 'WORD_HIDDEN' ? '•••' : meta.text,
       personName: meta.personName,
+      firstUk: meta.firstUk,
+      lastUk: meta.lastUk,
+      glossUk: meta.glossUk,
+      glossEn: meta.glossEn,
       forbiddenShown: rawCard.forbiddenShown,
       part: rawCard.part,
       revealed: rawCard.revealed,

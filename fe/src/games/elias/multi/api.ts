@@ -1,10 +1,21 @@
 import { API_URL, WS_URL } from "@/shared/api/config";
+import type { DifficultyShift, RoundKind } from "../engine";
 import type { MultiSeat } from "./lobbyTypes";
+
+export type PartyOptions = {
+  roundCounts: Record<RoundKind, number>;
+  difficultyShift: DifficultyShift;
+  tabooForbiddenCount: number;
+  teamNames: [string, string];
+};
 
 export type PartySnapshot = {
   code: string;
   hostDeviceId: string;
   seats: MultiSeat[];
+  options: PartyOptions;
+  enabledRounds: RoundKind[];
+  planTotal: number;
 };
 
 export type PartyCardView = {
@@ -13,6 +24,10 @@ export type PartyCardView = {
   forbiddenShown?: string[];
   part?: { first: boolean; last: boolean };
   personName?: string;
+  firstUk?: string;
+  lastUk?: string;
+  glossUk?: string;
+  glossEn?: string;
   revealed: boolean;
 } | null;
 
@@ -60,6 +75,7 @@ export type PartyClientMessage =
   | { type: "setName"; name: string }
   | { type: "setTeam"; teamIndex: 0 | 1 | null }
   | { type: "setReady"; ready: boolean }
+  | { type: "setOptions"; options: Partial<PartyOptions> }
   | { type: "leave" }
   | { type: "start" }
   | { type: "ready" }

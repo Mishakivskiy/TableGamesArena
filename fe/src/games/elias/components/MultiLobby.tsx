@@ -9,8 +9,10 @@ import {
   normalizeRoomCode,
   saveDisplayName,
   useEliasParty,
+  type PartyOptions,
   type TeamIndex,
 } from "../multi";
+import { MultiPartySettings } from "./MultiPartySettings";
 import { MultiPlay } from "./MultiPlay";
 
 type MultiLobbyProps = {
@@ -38,6 +40,10 @@ function mapError(
       return t("elias.multi.errors.roomMissing");
     case "LOBBY_NOT_READY":
       return t("elias.multi.errors.lobbyNotReady");
+    case "ROUNDS_REQUIRED":
+      return t("elias.lobby.roundsRequired");
+    case "FORBIDDEN":
+      return t("elias.multi.errors.hostOnly");
     case "WS_ERROR":
     case "CREATE_FAILED":
       return t("elias.multi.errors.network");
@@ -197,7 +203,7 @@ export function MultiLobby({ onBack }: MultiLobbyProps) {
                 party.send({ type: "setTeam", teamIndex: 0 as TeamIndex })
               }
             >
-              {t("elias.lobby.defaultTeam0")}
+              {party.lobby?.options.teamNames[0] ?? t("elias.lobby.defaultTeam0")}
             </button>
             <button
               type="button"
@@ -208,10 +214,20 @@ export function MultiLobby({ onBack }: MultiLobbyProps) {
                 party.send({ type: "setTeam", teamIndex: 1 as TeamIndex })
               }
             >
-              {t("elias.lobby.defaultTeam1")}
+              {party.lobby?.options.teamNames[1] ?? t("elias.lobby.defaultTeam1")}
             </button>
           </div>
         </fieldset>
+
+        {party.lobby?.options ? (
+          <MultiPartySettings
+            options={party.lobby.options}
+            editable={isHost && party.status === "open"}
+            onChange={(options: PartyOptions) =>
+              party.send({ type: "setOptions", options })
+            }
+          />
+        ) : null}
 
         <ul className="elias-multi-seats">
           {party.lobby?.seats.map((seat) => (
@@ -254,7 +270,9 @@ export function MultiLobby({ onBack }: MultiLobbyProps) {
             disabled={!party.canStart || party.status !== "open"}
             onClick={() => party.send({ type: "start" })}
           >
-            {t("elias.multi.start")}
+            {t("elias.lobby.startWithCount", {
+              total: party.lobby?.planTotal ?? 0,
+            })}
           </button>
         ) : (
           <p className="muted elias-hint">{t("elias.multi.waitHost")}</p>

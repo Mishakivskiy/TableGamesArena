@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useT } from "@/shared/i18n";
 import {
   ALL_ROUND_KINDS,
@@ -21,83 +21,7 @@ import {
 import type { SavedEnvelope } from "../storage/save";
 import { InstallPrompt } from "./InstallPrompt";
 import { roundI18nPrefix, teamClass } from "./helpers";
-
-/**
- * Range drafts while dragging; commits only on pointer up / keyboard.
- * Uses a ref for “dragging” so the first onChange after pointerdown
- * cannot commit and reflow the party-plan text mid-gesture.
- */
-function RoundCountRange({
-  value,
-  max,
-  disabled,
-  onCommit,
-  label,
-}: {
-  value: number;
-  max: number;
-  disabled?: boolean;
-  onCommit: (value: number) => void;
-  label: string;
-}) {
-  const draggingRef = useRef(false);
-  const [dragging, setDragging] = useState(false);
-  const [draft, setDraft] = useState(value);
-
-  useEffect(() => {
-    if (!draggingRef.current) setDraft(value);
-  }, [value]);
-
-  const shown = dragging ? draft : value;
-
-  return (
-    <div className="elias-round-slider-control">
-      <div className="elias-round-slider-live">
-        <span className="elias-round-slider-value" aria-hidden>
-          {shown}
-        </span>
-      </div>
-      <label>
-        <span className="sr-only">{label}</span>
-        <input
-          type="range"
-          min={0}
-          max={max}
-          step={1}
-          value={shown}
-          disabled={disabled}
-          onPointerDown={() => {
-            draggingRef.current = true;
-            setDragging(true);
-            setDraft(value);
-          }}
-          onChange={(e) => {
-            const n = Number(e.target.value);
-            setDraft(n);
-            // Keyboard / a11y only — never commit during a pointer drag.
-            if (!draggingRef.current) onCommit(n);
-          }}
-          onPointerUp={(e) => {
-            const n = Number((e.target as HTMLInputElement).value);
-            draggingRef.current = false;
-            setDragging(false);
-            onCommit(n);
-          }}
-          onPointerCancel={() => {
-            draggingRef.current = false;
-            setDragging(false);
-            setDraft(value);
-          }}
-        />
-      </label>
-      <span className="elias-round-slider-ticks" aria-hidden>
-        {Array.from({ length: max + 1 }, (_, n) => (
-          <span key={n}>{n}</span>
-        ))}
-      </span>
-    </div>
-  );
-}
+import { RoundCountRange } from "./RoundCountRange";
 
 type LobbyProps = {
   pendingResume: SavedEnvelope | null;

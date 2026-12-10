@@ -4,12 +4,15 @@ import {
   createPartyLobby,
   joinPartyLobby,
   leavePartyLobby,
+  normalizePartyOptions,
   partySnapshot,
   PartyLobbyError,
   setPartyName,
+  setPartyOptions,
   setPartyReady,
   setPartyTeam,
   type PartyLobby,
+  type PartyOptions,
   type TeamIndex,
 } from '../../games/elias-party/lobby.js';
 import {
@@ -196,6 +199,13 @@ export class EliasPartyDurableObject extends DurableObject<Env> {
         break;
       case 'setReady':
         next = setPartyReady(next, deviceId, parsed.ready);
+        break;
+      case 'setOptions':
+        next = setPartyOptions(
+          next,
+          deviceId,
+          parsed.options as Partial<PartyOptions>,
+        );
         break;
       case 'leave': {
         const left = leavePartyLobby(next, deviceId);
@@ -432,7 +442,16 @@ export class EliasPartyDurableObject extends DurableObject<Env> {
   }
 
   private async load(): Promise<Stored | null> {
-    return (await this.ctx.storage.get<Stored>(STORAGE_KEY)) ?? null;
+    const raw = (await this.ctx.storage.get<Stored>(STORAGE_KEY)) ?? null;
+    if (!raw) return null;
+    // Migrate lobbies created before party options existed.
+    const options = normalizePartyOptions(
+      (raw.lobby as PartyLobby & { options?: PartyOptions }).options,
+    );
+    return {
+      ...raw,
+      lobby: { ...raw.lobby, options },
+    };
   }
 
   private async save(stored: Stored): Promise<void> {

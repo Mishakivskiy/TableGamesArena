@@ -8,9 +8,13 @@ import {
 import {
   applyPartyCommand,
   projectPartyView,
+  settingsFromLobby,
   startPartyGame,
 } from '../../../src/games/elias-party/startGame.js';
-import { COUNTDOWN_MS } from '../../../src/games/elias/engine/rules.js';
+import {
+  ALL_ROUND_KINDS,
+  COUNTDOWN_MS,
+} from '../../../src/games/elias/engine/rules.js';
 
 function readyLobby() {
   let lobby = createPartyLobby({
@@ -26,6 +30,14 @@ function readyLobby() {
 }
 
 describe('startPartyGame', () => {
+  it('includes all seven rounds by default', () => {
+    const settings = settingsFromLobby(readyLobby());
+    for (const kind of ALL_ROUND_KINDS) {
+      expect(settings.roundCounts[kind]).toBeGreaterThan(0);
+    }
+    expect(settings.enabledRounds).toEqual(ALL_ROUND_KINDS);
+  });
+
   it('starts on TURN_READY with device ids as players', () => {
     const session = startPartyGame(readyLobby(), 1_000_000);
     expect(session.game.phase).toBe('TURN_READY');
