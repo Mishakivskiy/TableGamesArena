@@ -28,7 +28,7 @@ export const en = {
     goLobby: "Go to lobby",
     playElias: "Play Elias",
     eliasTitle: "Elias",
-    eliasHint: "Pass one phone around — no login required.",
+    eliasHint: "One phone or one each — no login required.",
     whoAmITitle: "Who am I?",
     whoAmIHint: "Phone on your forehead — tilt to guess or skip.",
   },
@@ -77,7 +77,7 @@ export const en = {
     supabaseMissing:
       "Supabase is not configured. Check the root .env.",
     eliasTitle: "Elias",
-    eliasHint: "Local party game — one phone, no account needed.",
+    eliasHint: "One phone or one each — no account needed.",
     eliasPlay: "Play Elias",
   },
   room: {

@@ -40,6 +40,8 @@ import {
   type EliasDispatch,
 } from "./helpers";
 import { Lobby } from "./Lobby";
+import { ModeSelect } from "./ModeSelect";
+import { MultiLobby } from "./MultiLobby";
 import { Result } from "./Result";
 import { RoundIntro } from "./RoundIntro";
 import { RoundSummary } from "./RoundSummary";
@@ -49,13 +51,20 @@ import { TurnReview } from "./TurnReview";
 import { WordTurn } from "./WordTurn";
 
 const HUB_KEY = "tga-hub-game";
-type HubGame = "select" | "elias" | "whoami";
+type HubGame = "select" | "elias-mode" | "elias" | "elias-multi" | "whoami";
 
 function readHub(): HubGame {
   if (typeof window === "undefined") return "select";
   try {
     const v = sessionStorage.getItem(HUB_KEY);
-    if (v === "elias" || v === "whoami") return v;
+    if (
+      v === "elias" ||
+      v === "elias-mode" ||
+      v === "elias-multi" ||
+      v === "whoami"
+    ) {
+      return v;
+    }
   } catch {
     /* private mode */
   }
@@ -173,7 +182,18 @@ export function EliasGame() {
     }
   }, []);
 
-  const enterElias = useCallback(() => setHubGame("elias"), [setHubGame]);
+  const enterEliasModes = useCallback(
+    () => setHubGame("elias-mode"),
+    [setHubGame],
+  );
+  const enterEliasOnePhone = useCallback(
+    () => setHubGame("elias"),
+    [setHubGame],
+  );
+  const enterEliasMulti = useCallback(
+    () => setHubGame("elias-multi"),
+    [setHubGame],
+  );
   const enterWhoAmI = useCallback(() => setHubGame("whoami"), [setHubGame]);
   const leaveToHub = useCallback(() => setHubGame("select"), [setHubGame]);
 
@@ -336,14 +356,33 @@ export function EliasGame() {
     );
   }
 
+  if (hub === "elias-multi") {
+    return (
+      <div className="elias-game">
+        <div className="elias-screen">
+          <MultiLobby onBack={enterEliasModes} />
+        </div>
+      </div>
+    );
+  }
+
   function renderScreen() {
     switch (game.phase) {
       case "LOBBY":
         if (hub === "select" && !pendingResume) {
           return (
             <GameSelect
-              onPlayElias={enterElias}
+              onPlayElias={enterEliasModes}
               onPlayWhoAmI={enterWhoAmI}
+            />
+          );
+        }
+        if (hub === "elias-mode" && !pendingResume) {
+          return (
+            <ModeSelect
+              onOnePhone={enterEliasOnePhone}
+              onMultiPhone={enterEliasMulti}
+              onBack={leaveToHub}
             />
           );
         }
@@ -354,7 +393,7 @@ export function EliasGame() {
             onStart={start}
             onResume={resume}
             onDiscard={discardSaved}
-            onBackToMenu={leaveToHub}
+            onBackToMenu={enterEliasModes}
             starting={starting}
             error={packError ? t("elias.errors.packLoad") : null}
           />

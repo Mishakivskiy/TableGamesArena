@@ -29,7 +29,7 @@ export const uk: Messages = {
     goLobby: "До лобі",
     playElias: "Грати в Еліас",
     eliasTitle: "Еліас",
-    eliasHint: "Один телефон між гравцями — без акаунта.",
+    eliasHint: "Один телефон або кожен зі своїм — без акаунта.",
     whoAmITitle: "Хто я?",
     whoAmIHint: "Телефон на лоб — нахиляй, щоб вгадати чи пропустити.",
   },
@@ -77,7 +77,7 @@ export const uk: Messages = {
     editProfile: "Редагувати профіль",
     supabaseMissing: "Supabase не налаштовано. Перевірте кореневий .env.",
     eliasTitle: "Еліас",
-    eliasHint: "Локальна гра — один телефон, без акаунта.",
+    eliasHint: "Один телефон або кожен зі своїм — без акаунта.",
     eliasPlay: "Грати в Еліас",
   },
   room: {

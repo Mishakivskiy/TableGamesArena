@@ -10,14 +10,23 @@ compatibility_date = "2026-11-01"
 # Add the FE workers.dev origin after first FE deploy, then redeploy BE.
 ALLOWED_ORIGINS = "http://localhost:3000"
 
-# --- Durable Objects: one RoomDurableObject per room/session ---
+# --- Durable Objects: one RoomDurableObject per Tiny Towns room/session ---
 [[durable_objects.bindings]]
 name = "ROOM"
 class_name = "RoomDurableObject"
 
+# Elias multi-phone lobby — one DO per 6-char party code (deviceId seats, no auth).
+[[durable_objects.bindings]]
+name = "ELIAS_PARTY"
+class_name = "EliasPartyDurableObject"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["RoomDurableObject"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["EliasPartyDurableObject"]
 
 # Secrets (never commit):
 #   local  -> be/.dev.vars   (see .dev.vars.example, `npm run dev:vars`)

@@ -1703,6 +1703,62 @@ button.tt-card-info:hover {
   box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 .elias-panel h1 { margin: 0; }
+.elias-multi-code {
+  margin: 0;
+  letter-spacing: 0.28em;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  text-align: center;
+}
+.elias-multi-seats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.elias-multi-seat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.elias-multi-timer {
+  margin: 0;
+  font-size: clamp(2rem, 10vw, 3rem);
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.elias-multi-card {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  text-align: center;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+}
+.elias-multi-forbidden {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  font-size: 0.95rem;
+  color: var(--danger, #ff6b8a);
+}
+.elias-multi-canvas {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #120820;
+  touch-action: none;
+}
 .elias-resume { display: flex; flex-direction: column; gap: 14px; text-align: center; }
 .elias-resume-score { margin: 0; font-size: 1.3rem; font-weight: 800; }
 .elias-fieldset {
