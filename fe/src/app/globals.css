@@ -2273,9 +2273,11 @@ button.elias-review-row { cursor: pointer; touch-action: manipulation; }
   .whoami {
     padding:
       max(10px, env(safe-area-inset-top, 0px))
-      0
-      max(14px, env(safe-area-inset-bottom, 0px));
+      max(18px, env(safe-area-inset-right, 0px))
+      max(14px, env(safe-area-inset-bottom, 0px))
+      max(18px, env(safe-area-inset-left, 0px));
     max-width: none;
+    box-sizing: border-box;
   }
   .whoami-game {
     min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 16px);
@@ -2407,11 +2409,13 @@ html[data-shell="immersive"] main.container:has(.whoami) {
   align-items: center;
   justify-content: center;
   gap: 2vh;
+  /* Extra side inset — phone bezels / landscape clip the card otherwise. */
   padding:
     max(12px, env(safe-area-inset-top, 0px))
-    max(16px, env(safe-area-inset-right, 0px))
+    max(28px, env(safe-area-inset-right, 0px) + 12px)
     max(12px, env(safe-area-inset-bottom, 0px))
-    max(16px, env(safe-area-inset-left, 0px));
+    max(28px, env(safe-area-inset-left, 0px) + 12px);
+  box-sizing: border-box;
   background: var(--bg);
   color: var(--text);
   overflow: hidden;
@@ -2428,19 +2432,25 @@ body:has(.whoami-play) {
   position: relative;
   z-index: 1;
   margin: 0;
+  max-width: 100%;
+  padding: 0 8px;
+  box-sizing: border-box;
   color: var(--muted);
   font-size: clamp(14px, 2.6vw, 22px);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-align: center;
   pointer-events: none;
 }
 .whoami-card-text {
   position: relative;
   z-index: 1;
   margin: 0;
-  max-width: min(100%, 92vw);
+  width: 100%;
+  max-width: min(100%, 36rem);
   max-height: 58vh;
-  padding: 0 12px;
+  padding: 0 8px;
+  box-sizing: border-box;
   font-family: var(--font-display), sans-serif;
   /* vmin so landscape on phones stays readable without overflowing. */
   font-size: clamp(28px, 8.5vmin, 64px);
