@@ -28,6 +28,8 @@ import { useDeadlineTimer } from "../runtime/useDeadlineTimer";
 import { useGame } from "../runtime/useGame";
 import { useVisibilityPause } from "../runtime/useVisibilityPause";
 import { useWakeLock } from "../runtime/useWakeLock";
+import { WhoAmIGame } from "@/games/who-am-i/components/WhoAmIGame";
+import { GameSelect } from "./GameSelect";
 import { HandOff } from "./HandOff";
 import {
   nowMs,
@@ -45,6 +47,20 @@ import { TimedTurn } from "./TimedTurn";
 import { TurnReady } from "./TurnReady";
 import { TurnReview } from "./TurnReview";
 import { WordTurn } from "./WordTurn";
+
+const HUB_KEY = "tga-hub-game";
+type HubGame = "select" | "elias" | "whoami";
+
+function readHub(): HubGame {
+  if (typeof window === "undefined") return "select";
+  try {
+    const v = sessionStorage.getItem(HUB_KEY);
+    if (v === "elias" || v === "whoami") return v;
+  } catch {
+    /* private mode */
+  }
+  return "select";
+}
 
 /** The engine plays a warning cue once the turn clock enters the last 10 s. */
 const WARN_MS = 10_000;
@@ -143,6 +159,39 @@ export function EliasGame() {
 
   const [starting, setStarting] = useState(false);
   const [errorCode, setErrorCode] = useState<EngineErrorCode | null>(null);
+  const [lobbyRestore, setLobbyRestore] = useState<Settings | null>(null);
+  const [hub, setHub] = useState<HubGame>(readHub);
+  const endedGame = useRef(false);
+
+  const setHubGame = useCallback((next: HubGame) => {
+    setHub(next);
+    try {
+      if (next === "select") sessionStorage.removeItem(HUB_KEY);
+      else sessionStorage.setItem(HUB_KEY, next);
+    } catch {
+      /* private mode */
+    }
+  }, []);
+
+  const enterElias = useCallback(() => setHubGame("elias"), [setHubGame]);
+  const enterWhoAmI = useCallback(() => setHubGame("whoami"), [setHubGame]);
+  const leaveToHub = useCallback(() => setHubGame("select"), [setHubGame]);
+
+  useEffect(() => {
+    if (pendingResume) setHubGame("elias");
+  }, [pendingResume, setHubGame]);
+
+  useEffect(() => {
+    if (game.phase === "GAME_END") {
+      endedGame.current = true;
+      return;
+    }
+    // After a finished Elias game returns to lobby, show the game hub again.
+    if (game.phase === "LOBBY" && endedGame.current && hub === "elias") {
+      endedGame.current = false;
+      leaveToHub();
+    }
+  }, [game.phase, hub, leaveToHub]);
 
   const dispatch = useCallback<EliasDispatch>(
     (cmd: Command) => {
@@ -224,6 +273,7 @@ export function EliasGame() {
   const start = useCallback(
     async (settings: Partial<Settings>) => {
       setStarting(true);
+      setLobbyRestore(null);
       try {
         await startNew(settings);
       } catch {
@@ -234,6 +284,11 @@ export function EliasGame() {
     },
     [startNew],
   );
+
+  const backToLobby = useCallback(() => {
+    setLobbyRestore(game.settings);
+    dispatch({ type: "backToLobby" });
+  }, [dispatch, game.settings]);
 
   const resume = useCallback(async () => {
     setStarting(true);
@@ -273,15 +328,33 @@ export function EliasGame() {
       : t("elias.intro.timerTurn", { seconds: round.turnSeconds ?? 0 });
   }
 
+  if (hub === "whoami") {
+    return (
+      <div className="whoami whoami-embedded">
+        <WhoAmIGame onBackToHub={leaveToHub} />
+      </div>
+    );
+  }
+
   function renderScreen() {
     switch (game.phase) {
       case "LOBBY":
+        if (hub === "select" && !pendingResume) {
+          return (
+            <GameSelect
+              onPlayElias={enterElias}
+              onPlayWhoAmI={enterWhoAmI}
+            />
+          );
+        }
         return (
           <Lobby
             pendingResume={pendingResume}
+            restoreSettings={lobbyRestore}
             onStart={start}
             onResume={resume}
             onDiscard={discardSaved}
+            onBackToMenu={leaveToHub}
             starting={starting}
             error={packError ? t("elias.errors.packLoad") : null}
           />
@@ -296,6 +369,8 @@ export function EliasGame() {
             roundPosition={game.roundIndex + 1}
             startTeamName={game.teams[game.startTeam].name}
             startTeamIndex={game.startTeam}
+            tabooForbiddenCount={game.settings.tabooForbiddenCount}
+            onBack={game.roundIndex === 0 ? backToLobby : undefined}
             onContinue={() => dispatch({ type: "continue" })}
           />
         );
@@ -460,7 +535,16 @@ export function EliasGame() {
             {game.teams[0].name} <b>{game.teams[0].score}</b>
           </span>
           <span className="elias-scorebar-round">
-            {sudden ? t("elias.word.sudden") : round ? roundName(round.kind) : ""}
+            {sudden
+              ? t("elias.word.sudden")
+              : round
+                ? t("elias.intro.roundOf", {
+                    n: game.roundIndex + 1,
+                    total: game.rounds.length,
+                  }) +
+                  " · " +
+                  roundName(round.kind)
+                : ""}
           </span>
           <span className={`elias-scorebar-team ${teamClass(1)}`}>
             <b>{game.teams[1].score}</b> {game.teams[1].name}

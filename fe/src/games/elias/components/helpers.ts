@@ -69,7 +69,6 @@ export function reviewableOutcomes(round: RoundRules): CardOutcome[] {
   if (round.mode === "WORD_TIMER") return ["GUESSED", "NOT_GUESSED"];
   const out: CardOutcome[] = ["GUESSED"];
   if (round.canSkip) out.push("SKIPPED");
-  if (round.special === "TABOO_FORBIDDEN") out.push("FORBIDDEN");
   return out;
 }
 

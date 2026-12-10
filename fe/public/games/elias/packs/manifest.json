@@ -30,12 +30,12 @@
   },
   {
    "id": "elias-r4-drawing",
-   "version": "1.0.0",
-   "file": "elias-r4-drawing.v1.0.0.json",
-   "sha256": "28510147b189d6cac542f95a7bb5fa927694a94d09fe050b8abf6d69579b5d2f",
-   "bytes": 21544,
-   "gzipBytes": 4248,
-   "entries": 256
+   "version": "1.1.0",
+   "file": "elias-r4-drawing.v1.1.0.json",
+   "sha256": "fb721200e7663244dc71f4efab0d445ac0fba3f58899682d6b3ff74b9ae069c4",
+   "bytes": 199360,
+   "gzipBytes": 24413,
+   "entries": 2026
   },
   {
    "id": "elias-r5-very-hard",

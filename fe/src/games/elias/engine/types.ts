@@ -123,11 +123,21 @@ export interface Settings {
   players: [string[], string[]];
   /**
    * Which rounds to play (order follows ROUNDS). At least one required.
-   * Replaces the old drawing-only toggle.
+   * Derived from roundCounts (> 0); kept for older call sites / saves.
    */
   enabledRounds: RoundKind[];
+  /**
+   * How many times each round appears in the party plan (0 = off).
+   * Order still follows ROUNDS; repeats are consecutive.
+   */
+  roundCounts: Partial<Record<RoundKind, number>>;
   /** @deprecated Prefer enabledRounds; kept in sync for older call sites. */
   drawingEnabled: boolean;
+  /**
+   * How many of the 4 pack forbidden words to show in Taboo (1–4).
+   * A random subset is chosen per card.
+   */
+  tabooForbiddenCount: number;
   difficultyShift: DifficultyShift;
   oneVsOneScoring: "EXPLAINER" | "GUESSER";
   excludeFlags: string[];
@@ -163,6 +173,8 @@ export interface CurrentCard {
   revealed: boolean;
   part?: { first: boolean; last: boolean };
   burned?: boolean;
+  /** Taboo: random subset of pack forbidden words for this card. */
+  forbiddenShown?: string[];
 }
 
 export interface CardResult {
@@ -264,7 +276,9 @@ export type Command =
   | { type: "confirmReview" }
   | { type: "undo"; now: number }
   | { type: "swapExplainer" }
-  | { type: "endGame" };
+  | { type: "endGame" }
+  /** First-round intro only: return to lobby keeping settings. */
+  | { type: "backToLobby" };
 
 export type Effect =
   | {

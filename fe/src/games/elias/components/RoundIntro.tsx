@@ -10,6 +10,10 @@ type RoundIntroProps = {
   roundPosition: number;
   startTeamName: string;
   startTeamIndex: 0 | 1;
+  /** Taboo: how many forbidden words are shown this game. */
+  tabooForbiddenCount?: number;
+  /** First intro only — return to lobby with settings kept. */
+  onBack?: () => void;
   onContinue: () => void;
 };
 
@@ -19,10 +23,16 @@ export function RoundIntro({
   roundPosition,
   startTeamName,
   startTeamIndex,
+  tabooForbiddenCount = 4,
+  onBack,
   onContinue,
 }: RoundIntroProps) {
   const t = useT();
   const prefix = roundI18nPrefix(round.kind);
+  const rule =
+    round.kind === "TABOO"
+      ? t(`${prefix}.rule`, { count: tabooForbiddenCount })
+      : t(`${prefix}.rule`);
 
   const timerLine = hasSharedTurnClock(round)
     ? t("elias.intro.timerTurnUnlimited", {
@@ -43,13 +53,6 @@ export function RoundIntro({
       t("elias.intro.pointsSkipped", { points: formatSigned(round.points.skipped) }),
     );
   }
-  if (round.points.forbidden !== undefined) {
-    scoring.push(
-      t("elias.intro.pointsForbidden", {
-        points: formatSigned(round.points.forbidden),
-      }),
-    );
-  }
   if (round.mode === "WORD_TIMER") {
     scoring.push(
       t("elias.intro.pointsNotGuessed", {
@@ -64,7 +67,7 @@ export function RoundIntro({
         {t("elias.intro.roundOf", { n: roundPosition, total: roundCount })}
       </p>
       <h1 className="elias-big-title">{t(`${prefix}.name`)}</h1>
-      <p className="elias-rule">{t(`${prefix}.rule`)}</p>
+      <p className="elias-rule">{rule}</p>
 
       <ul className="elias-facts">
         <li>
@@ -85,6 +88,15 @@ export function RoundIntro({
         <button type="button" className="btn elias-btn-big" onClick={onContinue}>
           {t("elias.common.continue")}
         </button>
+        {onBack ? (
+          <button
+            type="button"
+            className="btn secondary elias-btn-big"
+            onClick={onBack}
+          >
+            {t("elias.intro.backToLobby")}
+          </button>
+        ) : null}
       </div>
     </div>
   );

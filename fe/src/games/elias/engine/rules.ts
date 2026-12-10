@@ -107,6 +107,76 @@ export const DEFAULT_ENABLED_ROUNDS: RoundKind[] = ALL_ROUND_KINDS.filter(
   (k) => k !== "TURKISH",
 );
 
+/** Max times a single round kind may appear in one party. */
+export const MAX_ROUND_COUNT = 6;
+
+/** Default repeats per enabled round in a standard party. */
+export const DEFAULT_ROUND_REPEAT = 2;
+
+/** Taboo: how many forbidden words to show (from the pack’s 4). */
+export const MIN_TABOO_FORBIDDEN = 1;
+export const MAX_TABOO_FORBIDDEN = 4;
+export const DEFAULT_TABOO_FORBIDDEN = 4;
+
+export function normalizeTabooForbiddenCount(value: unknown): number {
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return Math.max(
+      MIN_TABOO_FORBIDDEN,
+      Math.min(MAX_TABOO_FORBIDDEN, Math.floor(value)),
+    );
+  }
+  return DEFAULT_TABOO_FORBIDDEN;
+}
+
+export function defaultRoundCounts(
+  enabled: RoundKind[] = DEFAULT_ENABLED_ROUNDS,
+  repeat: number = DEFAULT_ROUND_REPEAT,
+): Record<RoundKind, number> {
+  const n = Math.max(0, Math.min(MAX_ROUND_COUNT, Math.floor(repeat)));
+  const out = {} as Record<RoundKind, number>;
+  for (const kind of ALL_ROUND_KINDS) {
+    out[kind] = enabled.includes(kind) ? n : 0;
+  }
+  return out;
+}
+
+/**
+ * Normalize lobby counts. Clamps to 0…MAX_ROUND_COUNT.
+ * - If `counts` is provided: each kind uses its value, missing → 0.
+ * - If `counts` is omitted: derive 1/0 from enabledRounds (legacy saves).
+ */
+export function normalizeRoundCounts(
+  counts: Partial<Record<RoundKind, number>> | undefined,
+  enabledRounds?: RoundKind[],
+  drawingEnabled?: boolean,
+): Record<RoundKind, number> {
+  const out = {} as Record<RoundKind, number>;
+  if (counts != null) {
+    for (const kind of ALL_ROUND_KINDS) {
+      const raw = counts[kind];
+      if (typeof raw === "number" && Number.isFinite(raw)) {
+        out[kind] = Math.max(0, Math.min(MAX_ROUND_COUNT, Math.floor(raw)));
+      } else {
+        out[kind] = 0;
+      }
+    }
+    return out;
+  }
+  const enabled = new Set(
+    normalizeEnabledRounds(enabledRounds, drawingEnabled),
+  );
+  for (const kind of ALL_ROUND_KINDS) {
+    out[kind] = enabled.has(kind) ? 1 : 0;
+  }
+  return out;
+}
+
+export function enabledRoundsFromCounts(
+  counts: Partial<Record<RoundKind, number>>,
+): RoundKind[] {
+  return ALL_ROUND_KINDS.filter((k) => (counts[k] ?? 0) > 0);
+}
+
 /** Drawing: one turn clock, many words (wordsPerTurn <= 0). */
 export function hasSharedTurnClock(rules: RoundRules): boolean {
   return rules.special === "DRAW_CANVAS" && (rules.turnSeconds ?? 0) > 0;
@@ -143,12 +213,22 @@ export function normalizeEnabledRounds(
 }
 
 export function buildRoundPlan(
-  settings: Pick<Settings, "enabledRounds" | "drawingEnabled">,
+  settings: Pick<
+    Settings,
+    "enabledRounds" | "drawingEnabled" | "roundCounts"
+  >,
 ): RoundRules[] {
-  const enabled = new Set(
-    normalizeEnabledRounds(settings.enabledRounds, settings.drawingEnabled),
+  const counts = normalizeRoundCounts(
+    settings.roundCounts,
+    settings.enabledRounds,
+    settings.drawingEnabled,
   );
-  return ROUNDS.filter((r) => enabled.has(r.kind));
+  const plan: RoundRules[] = [];
+  for (const rules of ROUNDS) {
+    const n = counts[rules.kind] ?? 0;
+    for (let i = 0; i < n; i += 1) plan.push(rules);
+  }
+  return plan;
 }
 
 export function teamSizeForFormat(format: Settings["format"]): number {
@@ -167,18 +247,21 @@ export function validateSettings(settings: Settings): string | null {
   if (a.some((name) => !name.trim()) || b.some((name) => !name.trim())) {
     return "Player names required";
   }
-  const rounds = normalizeEnabledRounds(
+  const counts = normalizeRoundCounts(
+    settings.roundCounts,
     settings.enabledRounds,
     settings.drawingEnabled,
   );
-  if (rounds.length === 0) {
+  const total = ALL_ROUND_KINDS.reduce((sum, k) => sum + (counts[k] ?? 0), 0);
+  if (total === 0) {
     return "Select at least one round";
   }
   return null;
 }
 
 export function defaultSettings(): Settings {
-  const enabledRounds = [...DEFAULT_ENABLED_ROUNDS];
+  const roundCounts = defaultRoundCounts();
+  const enabledRounds = enabledRoundsFromCounts(roundCounts);
   return {
     format: "2v2",
     teamNames: ["Team Blue", "Team Orange"],
@@ -187,7 +270,9 @@ export function defaultSettings(): Settings {
       ["B1", "B2"],
     ],
     enabledRounds,
+    roundCounts,
     drawingEnabled: enabledRounds.includes("DRAWING"),
+    tabooForbiddenCount: DEFAULT_TABOO_FORBIDDEN,
     difficultyShift: 0,
     oneVsOneScoring: "EXPLAINER",
     excludeFlags: [...DEFAULT_EXCLUDE_FLAGS],

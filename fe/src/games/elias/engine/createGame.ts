@@ -1,7 +1,10 @@
 import {
   buildRoundPlan,
   defaultSettings,
+  enabledRoundsFromCounts,
   normalizeEnabledRounds,
+  normalizeRoundCounts,
+  normalizeTabooForbiddenCount,
   validateSettings,
 } from "./rules";
 import { buildPlayers } from "./turns";
@@ -13,13 +16,34 @@ function finalizeSettings(partial?: Partial<Settings>): Settings {
   if (partial?.players) settings.players = partial.players;
   if (partial?.teamNames) settings.teamNames = partial.teamNames;
   if (partial?.excludeFlags) settings.excludeFlags = partial.excludeFlags;
-  // Only honor explicitly passed enabledRounds / drawingEnabled so legacy
-  // `drawingEnabled: false` still drops DRAWING even when defaults list all rounds.
-  settings.enabledRounds = normalizeEnabledRounds(
-    partial?.enabledRounds,
-    partial?.drawingEnabled,
-  );
+
+  const hasCounts =
+    partial?.roundCounts != null &&
+    Object.keys(partial.roundCounts).length > 0;
+
+  if (hasCounts) {
+    settings.roundCounts = normalizeRoundCounts(
+      partial!.roundCounts,
+      partial?.enabledRounds,
+      partial?.drawingEnabled,
+    );
+    settings.enabledRounds = enabledRoundsFromCounts(settings.roundCounts);
+  } else {
+    // Legacy: only honor explicitly passed enabledRounds / drawingEnabled
+    settings.enabledRounds = normalizeEnabledRounds(
+      partial?.enabledRounds,
+      partial?.drawingEnabled,
+    );
+    settings.roundCounts = normalizeRoundCounts(
+      undefined,
+      settings.enabledRounds,
+      settings.drawingEnabled,
+    );
+  }
   settings.drawingEnabled = settings.enabledRounds.includes("DRAWING");
+  settings.tabooForbiddenCount = normalizeTabooForbiddenCount(
+    partial?.tabooForbiddenCount ?? settings.tabooForbiddenCount,
+  );
   return settings;
 }
 

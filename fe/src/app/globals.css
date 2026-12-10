@@ -252,6 +252,143 @@ a { color: var(--accent); }
 
 main.container { padding-top: 36px; padding-bottom: 64px; }
 
+/* Collapse shell padding so the picker owns one viewport (no nested scroll). */
+main.container:has(.arena-home) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.elias:has(.arena-home) {
+  padding: 0;
+}
+.elias-game:has(.arena-home) {
+  min-height: 0;
+  gap: 0;
+}
+
+.arena-home {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  padding:
+    max(10px, env(safe-area-inset-top, 0px))
+    0
+    max(14px, env(safe-area-inset-bottom, 0px));
+}
+.arena-home-top {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+.arena-home-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 4px;
+  flex-shrink: 0;
+}
+.arena-home-brand .brand-mark {
+  width: 44px;
+  height: 44px;
+}
+.arena-home-brand h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 6.5vw, 2.6rem);
+  line-height: 1.05;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.arena-home-brand .muted {
+  margin: 0;
+  font-size: 1rem;
+}
+.arena-game-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+  max-width: 28rem;
+  flex-shrink: 0;
+}
+.arena-game-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  text-decoration: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 45%, var(--border));
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+.arena-game-option.is-live:hover,
+.arena-game-option.is-live:focus-visible {
+  border-color: var(--accent-2);
+  background: color-mix(in srgb, var(--surface) 70%, #1a0f2e);
+  transform: translateY(-1px);
+  outline: none;
+}
+.arena-game-option.is-soon {
+  opacity: 0.55;
+  cursor: default;
+  border-style: dashed;
+}
+.arena-game-option-title {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+}
+.arena-game-option-hint {
+  font-size: 0.92rem;
+}
+
+/* Phone + installed PWA: drop site chrome so games own the viewport. */
+@media (max-width: 900px), (display-mode: standalone), (display-mode: fullscreen) {
+  .site-header {
+    display: none !important;
+  }
+  main.container {
+    padding-top: max(16px, env(safe-area-inset-top, 0px));
+    padding-bottom: max(28px, env(safe-area-inset-bottom, 0px));
+  }
+  main.container:has(.arena-home) {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .elias-game:not(:has(.arena-home)) {
+    min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 16px);
+  }
+}
+html:has(.arena-home),
+body:has(.arena-home) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html[data-shell="immersive"] .site-header {
+  display: none !important;
+}
+html[data-shell="immersive"] main.container {
+  padding-top: max(16px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(28px, env(safe-area-inset-bottom, 0px));
+}
+html[data-shell="immersive"] main.container:has(.arena-home) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+html[data-shell="immersive"] .elias-game:not(:has(.arena-home)) {
+  min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 16px);
+}
+
 h1, h2, .card-title {
   font-family: var(--font-display), sans-serif;
   letter-spacing: 0.01em;
@@ -277,11 +414,13 @@ h1 { margin: 0 0 8px; font-size: 2rem; font-weight: 800; }
 .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 
 label { display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; }
-input, select {
+input, select, textarea {
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   font: inherit;
+  /* iOS Safari/PWA zooms inputs under 16px and often never zooms back out. */
+  font-size: 16px;
   background: var(--bg-elev);
   color: var(--text);
 }
@@ -1473,51 +1612,62 @@ button.tt-card-info:hover {
 .elias-pts { font-size: 0.85rem; font-weight: 600; opacity: 0.8; }
 .elias-undo { align-self: center; }
 
-/* Hold-to-confirm button */
-.elias-hold {
+/* Two-tap confirm button */
+.elias-confirm {
   position: relative;
-  overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-  touch-action: none;
   font: inherit;
 }
-.elias-hold-fill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 0;
-  background: rgba(255, 255, 255, 0.35);
-  pointer-events: none;
-}
-.elias-hold.is-holding .elias-hold-fill {
-  animation: elias-hold-fill var(--elias-hold-ms, 400ms) linear forwards;
-}
-@keyframes elias-hold-fill { from { width: 0; } to { width: 100%; } }
-.elias-hold-label {
+.elias-confirm-label {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
 }
-.elias-hold-label small { font-size: 0.75rem; font-weight: 500; opacity: 0.8; }
+.elias-confirm-label small { font-size: 0.75rem; font-weight: 500; opacity: 0.8; }
+.elias-confirm.is-armed {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+  animation: elias-confirm-pulse 1.2s ease-out forwards;
+}
+@keyframes elias-confirm-pulse {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 45%, transparent); }
+  to { box-shadow: 0 0 0 10px transparent; }
+}
 .elias-forbidden-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
   min-height: 56px;
   padding: 10px 16px;
   border: 1.5px solid var(--danger);
   border-radius: 12px;
   background: color-mix(in srgb, var(--danger) 16%, var(--surface));
   color: #ffd0da;
+  font: inherit;
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 0 18px color-mix(in srgb, var(--danger) 30%, transparent);
 }
+.elias-forbidden-btn small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
 .elias-forbidden-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.elias-forbidden-btn .elias-hold-fill { background: color-mix(in srgb, var(--danger) 55%, transparent); }
 
 /* Lobby */
 .elias-lobby { display: flex; flex-direction: column; gap: 14px; }
+.elias-back-menu {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
 .elias-install {
   display: flex;
   flex-direction: column;
@@ -1606,8 +1756,88 @@ button.tt-card-info:hover {
 }
 .elias-toggle input { width: 22px; height: 22px; accent-color: var(--accent-2); flex-shrink: 0; margin-top: 2px; }
 .elias-toggle small { display: block; font-size: 0.78rem; }
-.elias-round-checks { display: flex; flex-direction: column; gap: 8px; }
+.elias-round-checks,
+.elias-round-sliders { display: flex; flex-direction: column; gap: 12px; }
 .elias-round-check-title { font-weight: 600; }
+.elias-party-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.elias-party-presets .btn {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+.elias-party-plan {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  /* Fixed block so wrapping text never shoves the sliders above. */
+  min-height: 4.5em;
+}
+.elias-party-plan-detail {
+  display: inline;
+}
+.elias-only-this {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+.elias-round-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elev);
+}
+.elias-round-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.elias-round-slider-live {
+  display: flex;
+  justify-content: flex-end;
+}
+.elias-round-slider-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--accent-2);
+  min-width: 1.5rem;
+  text-align: right;
+}
+.elias-round-slider small { display: block; font-size: 0.78rem; }
+.elias-round-slider-control {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 2px;
+}
+.elias-round-slider-control label { margin: 0; }
+.elias-round-slider-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-2);
+  height: 32px;
+  touch-action: none;
+}
+.elias-round-slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--muted);
+  padding: 0 2px;
+  font-variant-numeric: tabular-nums;
+}
 
 /* Round intro */
 .elias-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -1864,7 +2094,6 @@ button.tt-card-info:hover {
 }
 .elias-toolbar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .elias-toolbar .btn { padding: 10px 6px; font-size: 0.9rem; }
-.elias-peek { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .elias-peek.is-peeking { background: color-mix(in srgb, var(--accent-hot) 25%, transparent); }
 
 /* Review / tables */
@@ -1943,4 +2172,360 @@ button.elias-review-row { cursor: pointer; touch-action: manipulation; }
   .elias-timer.is-over .elias-timer-text,
   .elias-timer.is-over .elias-timer-track { animation: none; }
   .elias-timer-fill { transition: none; }
+}
+
+/* ==========================================================================
+   Who Am I — Heads Up–style forehead game
+   Reuses the Elias panel / fieldset / seg / action primitives.
+   ========================================================================== */
+
+.whoami {
+  --elias-cyan: var(--accent-hot);
+  --elias-orange: #ff9f1c;
+  --whoami-good: #22c55e;
+  --whoami-skip: #ff9f1c;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 12px 0 40px;
+}
+/* Embedded in Elias PWA hub — same chrome as Elias, no double shell padding. */
+.whoami-embedded {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+.elias:has(.whoami-embedded) {
+  max-width: none;
+  padding: 0;
+}
+.whoami-embedded .whoami-game {
+  min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+}
+
+.whoami-game {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: calc(100dvh - 140px);
+}
+@media (max-width: 900px), (display-mode: standalone), (display-mode: fullscreen) {
+  main.container:has(.whoami) {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .whoami {
+    padding:
+      max(10px, env(safe-area-inset-top, 0px))
+      0
+      max(14px, env(safe-area-inset-bottom, 0px));
+    max-width: none;
+  }
+  .whoami-game {
+    min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 16px);
+  }
+}
+html:has(.whoami),
+body:has(.whoami) {
+  overflow-x: hidden;
+}
+html[data-shell="immersive"] main.container:has(.whoami) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.whoami-banner .btn { min-height: 36px; padding: 4px 12px; }
+
+/* Lobby */
+.whoami-lobby { display: flex; flex-direction: column; gap: 14px; }
+.whoami-back {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+.whoami-pack-actions { display: flex; gap: 8px; }
+.whoami-pack-actions .btn { min-height: 40px; padding: 8px 14px; }
+.whoami-packs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.whoami-pack {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elev);
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.whoami-pack.is-checked {
+  border-color: var(--accent-2);
+  background: color-mix(in srgb, var(--accent-2) 10%, var(--bg-elev));
+}
+.whoami-pack input {
+  grid-row: 1 / span 2;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  accent-color: var(--accent-2);
+}
+.whoami-pack-name { font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
+.whoami-pack-count { font-size: 0.78rem; }
+.whoami-ffa { display: flex; flex-direction: column; gap: 10px; }
+.whoami-ffa-row { display: flex; align-items: flex-end; gap: 8px; }
+.whoami-ffa-row label { flex: 1; }
+.whoami-ffa-remove { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.3rem; }
+
+/* Hand-off / forehead / review / result */
+.whoami-step,
+.whoami-review,
+.whoami-result { text-align: center; }
+.whoami-step .elias-big-title { color: var(--elias-team, var(--text)); }
+.whoami-step-team { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--elias-team); }
+.whoami-step-hint { margin: 0; }
+.whoami-scoreboard,
+.whoami-result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.whoami-scoreboard li,
+.whoami-result-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--elias-team, var(--border)) 60%, var(--border));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  color: var(--text);
+}
+.whoami-scoreboard-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.whoami-scoreboard b,
+.whoami-result-list b { font-size: 1.2rem; color: var(--elias-team, var(--accent-2)); }
+.whoami-result-list li:first-child { border-width: 2px; }
+
+.whoami-review-score { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--accent-2); }
+.whoami-review-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.whoami-review-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elev);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.whoami-review-word { font-weight: 700; overflow-wrap: anywhere; }
+.whoami-review-outcome { white-space: nowrap; font-size: 0.85rem; font-weight: 700; }
+.whoami-review-row.is-guessed { border-color: var(--whoami-good); }
+.whoami-review-row.is-guessed .whoami-review-outcome { color: var(--whoami-good); }
+.whoami-review-row.is-skipped { border-color: var(--whoami-skip); opacity: 0.85; }
+.whoami-review-row.is-skipped .whoami-review-outcome { color: var(--whoami-skip); }
+
+/* Fullscreen play stage */
+.whoami-play {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2vh;
+  padding:
+    max(12px, env(safe-area-inset-top, 0px))
+    max(16px, env(safe-area-inset-right, 0px))
+    max(12px, env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+html:has(.whoami-play),
+body:has(.whoami-play) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.whoami-card-category {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(14px, 2.6vw, 22px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.whoami-card-text {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: min(100%, 92vw);
+  max-height: 58vh;
+  padding: 0 12px;
+  font-family: var(--font-display), sans-serif;
+  /* vmin so landscape on phones stays readable without overflowing. */
+  font-size: clamp(28px, 8.5vmin, 64px);
+  font-weight: 800;
+  line-height: 1.12;
+  text-align: center;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+  text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 35%, transparent);
+  pointer-events: none;
+}
+.whoami-timer {
+  position: absolute;
+  z-index: 2;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  right: max(14px, env(safe-area-inset-right, 0px));
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(22px, 4vw, 40px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-hot);
+  pointer-events: none;
+}
+.whoami-timer.is-low { color: var(--danger); animation: whoami-pulse 1s ease-in-out infinite; }
+@keyframes whoami-pulse {
+  50% { transform: scale(1.12); }
+}
+.whoami-recalibrate {
+  position: absolute;
+  z-index: 3;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  left: max(14px, env(safe-area-inset-left, 0px));
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.whoami-countdown span {
+  display: block;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(8rem, 40vmin, 18rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: var(--glow), 0 0 60px color-mix(in srgb, var(--accent) 50%, transparent);
+  animation: elias-pop 1s ease-out;
+}
+
+.whoami-flash {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(48px, 12vw, 140px);
+  font-weight: 800;
+  color: #06030f;
+  animation: whoami-flash-in 160ms ease-out;
+}
+.whoami-flash.is-guessed { background: var(--whoami-good); }
+.whoami-flash.is-skipped { background: var(--whoami-skip); }
+@keyframes whoami-flash-in {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+/* Tap zones sit under the card text (text has pointer-events: none). */
+.whoami-tap-zones {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.whoami-tap-zone {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 800;
+  font-size: clamp(14px, 2.4vw, 20px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.whoami-tap-zone.is-skip {
+  color: var(--whoami-skip);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--whoami-skip) 14%, transparent), transparent 70%);
+}
+.whoami-tap-zone.is-guessed {
+  color: var(--whoami-good);
+  background: linear-gradient(270deg, color-mix(in srgb, var(--whoami-good) 14%, transparent), transparent 70%);
+}
+.whoami-tap-zone:active { filter: brightness(1.6); }
+
+/* Portrait gate over the play stage */
+.whoami-rotate-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  background: var(--bg);
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.whoami-rotate-gate p { margin: 0; }
+.whoami-rotate-icon {
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--accent-hot);
+  animation: whoami-rotate 1.6s ease-in-out infinite;
+}
+@keyframes whoami-rotate {
+  0%, 30% { transform: rotate(0deg); }
+  70%, 100% { transform: rotate(90deg); }
+}
+
+@media (min-width: 640px) {
+  .whoami .elias-teams { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whoami-timer.is-low,
+  .whoami-countdown span,
+  .whoami-flash,
+  .whoami-rotate-icon { animation: none; }
 }

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { cookies } from "next/headers";
 import { Manrope, Syne } from "next/font/google";
 import { NeonDecor } from "@/shared/components/NeonDecor";
+import { ShellMode } from "@/shared/components/ShellMode";
 import { SiteHeader } from "@/shared/components/SiteHeader";
 import {
   DEFAULT_LOCALE,
@@ -42,6 +43,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     >
       <body>
         <LocaleProvider initialLocale={initialLocale}>
+          <ShellMode />
           <div className="app-bg" aria-hidden />
           <NeonDecor />
           <SiteHeader />

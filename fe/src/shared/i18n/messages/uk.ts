@@ -1,9 +1,11 @@
 import { eliasUk } from "@/games/elias/i18n/uk";
+import { whoAmIUk } from "@/games/who-am-i/i18n/uk";
 import type { Messages } from "./en";
 
 export const uk: Messages = {
   brand: "Table Games Arena",
   elias: eliasUk as Messages["elias"],
+  whoAmI: whoAmIUk,
   gate: {
     password: "Пароль",
     enter: "Увійти",
@@ -21,11 +23,15 @@ export const uk: Messages = {
   },
   home: {
     title: "Table Games Arena",
-    subtitle: "Грайте в настільні ігри онлайн з друзями. Починаємо з Tiny Towns.",
+    subtitle: "Грайте в настільні ігри онлайн з друзями.",
+    chooseGame: "Виберіть гру",
     continueGoogle: "Продовжити з Google",
     goLobby: "До лобі",
-    playElias: "Грати в Еліас (локально)",
+    playElias: "Грати в Еліас",
+    eliasTitle: "Еліас",
     eliasHint: "Один телефон між гравцями — без акаунта.",
+    whoAmITitle: "Хто я?",
+    whoAmIHint: "Телефон на лоб — нахиляй, щоб вгадати чи пропустити.",
   },
   auth: {
     title: "Увійти",

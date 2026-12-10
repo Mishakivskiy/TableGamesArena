@@ -69,3 +69,5 @@ st = {"raw_rows": len(rows), "unique_candidates_with_uk_label_and_names": len(be
       "clean_default": sum(1 for r in out if not set(r["flags"].split()) & {"controversial", "ru-state", "sensitive"}),
       "excluded_by_reason": dict(collections.Counter(x["reason"].split(" (")[0] for x in excl)), "thresholds": {"ua": SL_UA, "world": SL_WORLD}}
 json.dump(st, open(D / "people_stats.json", "w"), indent=1, ensure_ascii=False); print(json.dumps(st, ensure_ascii=False, indent=1))
+
+# Russians are removed afterwards (v1.1.0): run scripts/filter_russians.py next.

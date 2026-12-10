@@ -1,8 +1,10 @@
 import { eliasEn } from "@/games/elias/i18n/en";
+import { whoAmIEn } from "@/games/who-am-i/i18n/en";
 
 export const en = {
   brand: "Table Games Arena",
   elias: eliasEn,
+  whoAmI: whoAmIEn,
   gate: {
     password: "Password",
     enter: "Enter",
@@ -20,11 +22,15 @@ export const en = {
   },
   home: {
     title: "Table Games Arena",
-    subtitle: "Play table games online with friends. Starting with Tiny Towns.",
+    subtitle: "Play table games online with friends.",
+    chooseGame: "Choose a game",
     continueGoogle: "Continue with Google",
     goLobby: "Go to lobby",
-    playElias: "Play Elias (local)",
+    playElias: "Play Elias",
+    eliasTitle: "Elias",
     eliasHint: "Pass one phone around — no login required.",
+    whoAmITitle: "Who am I?",
+    whoAmIHint: "Phone on your forehead — tilt to guess or skip.",
   },
   auth: {
     title: "Log in",

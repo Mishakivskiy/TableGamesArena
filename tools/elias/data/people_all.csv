@@ -5,15 +5,12 @@ Q692,Вільям Шекспір,Вільям,Шекспір,William Shakespeare
 Q352,Адольф Гітлер,Адольф,Гітлер,Adolf Hitler,329,Holocaust perpetrator|politician,Austria|Cisleithania|German Reich,1889,1945,world,controversial
 Q2831,Майкл Джексон,Майкл,Джексон,Michael Jackson,325,philanthropist|video artist|dancer|music executive,United States,1958,2009,world,
 Q937,Альберт Айнштайн,Альберт,Айнштайн,Albert Einstein,323,philosopher of science|pacifist|theoretical physicist|science writer,Cisleithania|Germany|Kingdom of Württemberg,1879,1955,world,
-Q7747,Володимир Путін,Володимир,Путін,Vladimir Putin,317,politician,Russia,1952,,world,ru-state ru
 Q9061,Карл Маркс,Карл,Маркс,Karl Marx,314,social reformer|revolutionary|philosopher|journalist,Kingdom of Prussia|statelessness,1818,1883,world,controversial
 Q9960,Рональд Рейган,Рональд,Рейган,Ronald Reagan,306,television actor|anti-communist|art collector|game show host,United States,1911,2004,world,
 Q935,Ісаак Ньютон,Ісаак,Ньютон,Isaac Newton,305,philosopher|mathematician,Kingdom of England|Kingdom of Great Britain,1643,1727,world,
 Q8023,Нельсон Мандела,Нельсон,Мандела,Nelson Mandela,298,freedom fighter|autobiographer|political activist|political prisoner,South Africa,1918,2013,world,
 Q91,Авраам Лінкольн,Авраам,Лінкольн,Abraham Lincoln,297,postmaster|statesperson|military officer|farmer,United States,1809,1865,world,
-Q1394,Володимир Ленін,Володимир,Ленін,Vladimir Lenin,297,revolutionary|politician,Russian Empire|Russian Socialist Federative Soviet Republic|Soviet Union,1870,1924,world,controversial ru
 Q1001,Магатма Ганді,Магатма,Ганді,Mahatma Gandhi,287,freedom fighter|humanitarian|autobiographer|political writer,India,1869,1948,world,
-Q7243,Лев Толстой,Лев,Толстой,Leo Tolstoy,283,diarist|novelist|children's writer|philosopher,Russian Empire,1828,1910,world,ru
 Q207,Вокер Буш,Вокер,Буш,George W. Bush,282,autobiographer|motivational speaker|rugby union player|financier,United States,1946,,world,
 Q1035,Чарлз Дарвін,Чарлз,Дарвін,Charles Darwin,281,ethologist|scientific collector|philosopher|explorer,United Kingdom of Great Britain and Ireland,1809,1882,world,
 Q5879,Йоганн Гете,Йоганн,Гете,Johann Wolfgang von Goethe,281,painter|polymath|statesperson|zoologist,Duchy of Saxe-Weimar-Eisenach,1749,1832,world,
@@ -28,7 +25,6 @@ Q882,Чарлі Чаплін,Чарлі,Чаплін,Charlie Chaplin,265,film sc
 Q9554,Мартін Лютер,Мартін,Лютер,Martin Luther,261,Bible translator|reformer|hymnwriter|philosopher,Electorate of Saxony|Holy Roman Empire,1483,1546,world,
 Q5592,Мікеланджело Буонарроті,Мікеланджело,Буонарроті,Michelangelo,260,visual artist|architectural drafter|sculptor|painter,Republic of Florence,1475,1564,world,
 Q1339,Йоганн Бах,Йоганн,Бах,Johann Sebastian Bach,259,music educator|musicologist|harpsichordist|school teacher,Duchy of Saxe-Eisenach|Holy Roman Empire,1685,1750,world,
-Q991,Федір Достоєвський,Федір,Достоєвський,Fyodor Dostoyevsky,258,short story writer|film screenwriter|prose writer|essayist,Russian Empire,1821,1881,world,ru
 Q9191,Рене Декарт,Рене,Декарт,René Descartes,257,mechanical automaton engineer|music theorist|musicologist|philosopher,France,1596,1650,world,
 Q9312,Іммануїл Кант,Іммануїл,Кант,Immanuel Kant,257,philosopher of law|philosopher|anthropologist|university teacher,Kingdom of Prussia,1724,1804,world,
 Q9358,Фрідріх Ніцше,Фрідріх,Ніцше,Friedrich Nietzsche,257,classical philologist|philosopher|music critic|pedagogue,Kingdom of Prussia,1844,1900,world,
@@ -42,7 +38,6 @@ Q7241,Рабіндранат Тагор,Рабіндранат,Тагор,Rabind
 Q5577,Сальвадор Далі,Сальвадор,Далі,Salvador Dalí,248,holographer|theatre designer|draftsperson|film actor,Spain,1904,1989,world,
 Q5284,Білл Гейтс,Білл,Гейтс,Bill Gates,247,programmer|investor|entrepreneur|computer scientist,United States,1955,,world,
 Q5673,Крістіан Андерсен,Крістіан,Андерсен,Hans Christian Andersen,246,fairy tale teller|papercut artist|short story writer|autobiographer,Kingdom of Denmark,1805,1875,world,
-Q7200,Олександр Пушкін,Олександр,Пушкін,Alexander Pushkin,245,translator of William Wordsworth|translator of Adam Mickiewicz|film screenwriter|book collector,Russian Empire,1799,1837,world,ru
 Q4616,Мерилін Монро,Мерилін,Монро,Marilyn Monroe,244,autobiographer|film actor|film producer|fashion model,United States,1926,1962,world,
 Q7322,Христофор Колумб,Христофор,Колумб,Christopher Columbus,244,seafarer|explorer|discoverer|traveler,Republic of Genoa,1451,1506,world,
 Q905,Франц Кафка,Франц,Кафка,Franz Kafka,242,film screenwriter|short story writer|diarist|prose writer,Cisleithania|Czechoslovakia,1883,1924,world,
@@ -78,17 +73,15 @@ Q11256,Фідель Кастро,Фідель,Кастро,Fidel Castro,209,film
 Q1511,Ріхард Вагнер,Ріхард,Вагнер,Richard Wagner,207,diarist|autobiographer|essayist|librettist,Kingdom of Saxony,1813,1883,world,
 Q8768,Генрі Форд,Генрі,Форд,Henry Ford,206,industrialist|racing automobile driver|journalist|editor,United States,1863,1947,world,
 Q36322,Джейн Остін,Джейн,Остін,Jane Austen,206,satirical novelist|short story writer|novelist|writer,United Kingdom of Great Britain and Ireland,1775,1817,world,
-Q7327,Юрій Гагарін,Юрій,Гагарін,Yuri Gagarin,206,explorer|aircraft pilot|military officer|politician,Soviet Union,1934,1968,world,ru-state ru
 Q34670,Альбер Камю,Альбер,Камю,Albert Camus,205,French resistance fighter|essayist|novelist|publicist,France,1913,1960,world,
 Q317521,Ілон Маск,Ілон,Маск,Elon Musk,204,programmer|investor|technology entrepreneur|philanthropist,Canada|South Africa|United States,1971,,world,
 Q4612,Марлен Дітріх,Марлен,Дітріх,Marlene Dietrich,204,autobiographer|film actor|television actor|resistance fighter,German Empire|German Reich|Nazi Germany,1901,1992,world,
 Q3052772,Еммануель Макрон,Еммануель,Макрон,Emmanuel Macron,204,philosopher|investment banker|statesperson|political scientist,France,1977,,world,
 Q17714,Стівен Гокінг,Стівен,Гокінг,Stephen Hawking,204,theoretical physicist|cosmologist|writer,United Kingdom,1942,2018,world,
-Q30487,Михайло Горбачов,Михайло,Горбачов,Mikhail Gorbachev,204,film actor|environmentalist|economist|jurist,Russia|Soviet Union,1931,2022,world,ru-state ru
 Q23685,Джиммі Картер,Джиммі,Картер,Jimmy Carter,202,humanitarian|autobiographer|peace activist|naval officer,United States,1924,2024,world,
 Q23559,Беніто Муссоліні,Беніто,Муссоліні,,202,journalist|playwright|politician|teacher,Italian Social Republic|Kingdom of Italy,1883,1945,world,
 Q34787,Фрідріх Енгельс,Фрідріх,Енгельс,Friedrich Engels,201,social politician|women's rights activist|publicist|philosopher,Kingdom of Prussia|United Kingdom of Great Britain and Ireland,1820,1895,world,controversial
-Q1268,Фридерик Шопен,Фридерик,Шопен,Frédéric Chopin,201,piano teacher|pedagogue|musician|pianist,Congress Poland|Duchy of Warsaw|France,1810,1849,world,ru
+Q1268,Фридерик Шопен,Фридерик,Шопен,Frédéric Chopin,201,piano teacher|pedagogue|musician|pianist,Congress Poland|Duchy of Warsaw|France,1810,1849,world,
 Q5588,Фріда Кало,Фріда,Кало,Frida Kahlo,201,painter,Mexico,1907,1954,world,
 Q11613,Гаррі Трумен,Гаррі,Трумен,Harry S. Truman,200,captain|judge|diarist|military officer,United States,1884,1972,world,
 Q6294,Гілларі Клінтон,Гілларі,Клінтон,Hillary Clinton,200,autobiographer|podcaster|film producer|university teacher,United States,1947,,world,
@@ -104,7 +97,7 @@ Q33866,Теодор Рузвельт,Теодор,Рузвельт,Theodore Roos
 Q1047,Джавахарлал Неру,Джавахарлал,Неру,Jawaharlal Nehru,196,autobiographer|trade unionist|freedom fighter|head of government,British Raj|Dominion of India|India,1889,1964,world,
 Q1290,Блез Паскаль,Блез,Паскаль,Blaise Pascal,196,philosopher|statistician|moralist|theologian,Kingdom of France,1623,1662,world,
 Q4605,Сара Бернар,Сара,Бернар,Sarah Bernhardt,195,film actor|dancer|sculptor|stage actor,France,1844,1923,world,
-Q7231,Роза Люксембург,Роза,Люксембург,Rosa Luxemburg,195,political theorist|philosopher|publicist|revolutionary,Germany|Russian Empire,1871,1919,world,ru
+Q7231,Роза Люксембург,Роза,Люксембург,Rosa Luxemburg,195,political theorist|philosopher|publicist|revolutionary,Germany|Russian Empire,1871,1919,world,
 Q909,Хорхе Борхес,Хорхе,Борхес,Jorge Luis Borges,195,short story writer|librettist|essayist|publicist,Argentina,1899,1986,world,
 Q9588,Річард Ніксон,Річард,Ніксон,Richard Nixon,194,autobiographer|statesperson|military officer|jurist,United States,1913,1994,world,
 Q10853588,Камала Гарріс,Камала,Гарріс,Kamala Harris,194,public prosecutor general|presidential candidate|prosecutor|jurist,United States,1964,,world,
@@ -112,10 +105,9 @@ Q7199,Марсель Пруст,Марсель,Пруст,Marcel Proust,194,pros
 Q23810,Альфред Нобель,Альфред,Нобель,Alfred Nobel,193,weapons manufacturer|pacifist|philanthropist|industrialist,Sweden,1833,1896,world,
 Q329,Ніколя Саркозі,Ніколя,Саркозі,Nicolas Sarkozy,193,statesperson|jurist|politician|lawyer,France,1955,,world,
 Q7251,Алан Тюрінг,Алан,Тюрінг,Alan Turing,193,cryptographer|computer scientist,United Kingdom,1912,1954,world,
-Q7315,Петро Чайковський,Петро,Чайковський,Pyotr Ilyich Tchaikovsky,193,diarist|autobiographer|music educator|librettist,Russian Empire,1840,1893,world,ru
 Q9916,Двайт Ейзенгавер,Двайт,Ейзенгавер,Dwight D. Eisenhower,192,army officer|statesperson|military officer|politician,United States,1890,1969,world,
 Q15031,Сі Цзіньпін,Сі,Цзіньпін,Xi Jinping,192,statesperson|politician,People's Republic of China,1953,,world,
-Q7604,Леонард Ейлер,Леонард,Ейлер,Leonhard Euler,192,music theorist|university teacher|executive|geographer,Kingdom of Prussia|Old Swiss Confederacy|Russian Empire,1707,1783,world,ru
+Q7604,Леонард Ейлер,Леонард,Ейлер,Leonhard Euler,192,music theorist|university teacher|executive|geographer,Kingdom of Prussia|Old Swiss Confederacy|Russian Empire,1707,1783,world,
 Q926,Руал Амундсен,Руал,Амундсен,Roald Amundsen,191,naval aviator|polar explorer|explorer|film director,Norway,1872,1928,world,
 Q9049,Ноам Чомскі,Ноам,Чомскі,Noam Chomsky,191,media critic|linguist|political writer|philologist,United States,1928,,world,
 Q34296,Вудро Вільсон,Вудро,Вільсон,Woodrow Wilson,191,political scientist|university teacher|statesperson|historian,United States,1856,1924,world,
@@ -141,7 +133,6 @@ Q8958,Йоганн Гутенберг,Йоганн,Гутенберг,Johannes G
 Q26876,Тейлор Свіфт,Тейлор,Свіфт,Taylor Swift,183,lyricist|musician|singer-songwriter|singer,United States,1989,,world,
 Q5589,Анрі Матісс,Анрі,Матісс,Henri Matisse,183,art theorist|lithographer|glass painter|draftsperson,France,1869,1954,world,
 Q5683,Джеффрі Чосер,Джеффрі,Чосер,Geoffrey Chaucer,183,linguist|philosopher|lyricist|translator,Kingdom of England,1343,1400,world,
-Q12706,Максим Горький,Максим,Горький,Maxim Gorky,182,autobiographer|diarist|publicist|novelist,Russian Empire|Soviet Union,1868,1936,world,ru
 Q8750,Майкл Фарадей,Майкл,Фарадей,Michael Faraday,182,university teacher|chemist|inventor|physicist,Kingdom of Great Britain|United Kingdom of Great Britain and Ireland,1791,1867,world,
 Q34086,Джастін Бібер,Джастін,Бібер,,181,skateboarder|guitarist|songwriter|musician,Canada,1994,,world,
 Q1779,Луї Армстронг,Луї,Армстронг,Louis Armstrong,181,orchestra leader|jazz trumpeter|recording artist|jazz musician,United States,1901,1971,world,
@@ -209,7 +200,6 @@ Q25973,Герман Гессе,Герман,Гессе,Hermann Hesse,164,pacifis
 Q5105,Селін Діон,Селін,Діон,Céline Dion,163,singer|composer,Canada,1968,,world,
 Q81731,Мурасакі Сікібу,Мурасакі,Сікібу,Murasaki Shikibu,163,novelist|diarist|lady-in-waiting|philosopher,Japan,0970,1100,world,
 Q83338,Робін Вільямс,Робін,Вільямс,Robin Williams,163,audiobook narrator|stand-up comedian|stage actor|film producer,United States,1951,2014,world,
-Q34981,Айзек Азімов,Айзек,Азімов,Isaac Asimov,163,science fiction writer|non-fiction writer|autobiographer|prose writer,Russian Socialist Federative Soviet Republic|United States,1920,1992,world,
 Q41513,Вільям Блейк,Вільям,Блейк,William Blake,163,exlibrist|miniature painter|lithographer|draftsperson,Kingdom of Great Britain|United Kingdom|United Kingdom of Great Britain and Ireland,1757,1827,world,
 Q7294,Йоганнес Брамс,Йоганнес,Брамс,Johannes Brahms,163,pianist|conductor|composer,Germany|Hamburg,1833,1897,world,
 Q7321,Жак Картьє,Жак,Картьє,Jacques Cartier,163,explorer|seafarer|navigator|inventor,Kingdom of France,1492,1557,world,
@@ -237,8 +227,6 @@ Q25089,Вуді Аллен,Вуді,Аллен,Woody Allen,158,producer|film scr
 Q34436,Скарлетт Йоганссон,Скарлетт,Йоганссон,Scarlett Johansson,158,recording artist|film actor|voice actor|film director,United States,1984,,world,
 Q56434717,Ґрета Тунберґ,Ґрета,Тунберґ,Greta Thunberg,158,environmentalist,Sweden,2003,,world,
 Q47737,Халіль Джебран,Халіль,Джебран,Kahlil Gibran,158,short story writer|visual artist|philosopher|painter,Ottoman Empire|State of Greater Lebanon|Syria,1883,1931,world,
-Q43718,Микола Гоголь,Микола,Гоголь,Nikolai Gogol,158,publicist|literary critic|prose writer|librettist,Russian Empire,1809,1852,world,ru
-Q2866,Олександр Лукашенко,Олександр,Лукашенко,Alexander Lukashenka,158,director|economist|political commissar|politician,Belarus,1954,,world,
 Q48226,Ральф Емерсон,Ральф,Емерсон,Ralph Waldo Emerson,157,Unitarian pastor|orator|abolitionist|diarist,United States,1803,1882,world,
 Q10132,Рафаель Надаль,Рафаель,Надаль,Rafael Nadal,157,tennis player|model,Spain,1986,,world,
 Q38757,Бертольт Брехт,Бертольт,Брехт,Bertolt Brecht,157,Theaterintendant|librettist|director|theatre director,Austria|East Germany|German Reich,1898,1956,world,
@@ -252,14 +240,12 @@ Q2685,Арнольд Шварценеггер,Арнольд,Шварценег�
 Q34253,Лінус Торвальдс,Лінус,Торвальдс,Linus Torvalds,155,blogger|programmer|software developer|inventor,Finland|United States,1969,,world,
 Q5812,Новак Джокович,Новак,Джокович,,155,tennis player,Federal Republic of Yugoslavia|Serbia|Serbia and Montenegro,1987,,world,
 Q34211,Ясір Арафат,Ясір,Арафат,Yasser Arafat,155,freedom fighter|civil engineer|politician|engineer,Palestine,1929,2004,world,
-Q36591,Володимир Набоков,Володимир,Набоков,Vladimir Nabokov,154,science fiction writer|literary scholar|autobiographer|chess player,Russian Empire|United States,1899,1977,world,ru
 Q42786,Одрі Гепберн,Одрі,Гепберн,Audrey Hepburn,154,humanitarian|model|stage actor|dancer,United Kingdom,1929,1993,world,
 Q41532,Карл Юнг,Карл,Юнг,Carl Jung,154,essayist|university teacher|psychotherapist|painter,Switzerland,1875,1961,world,
 Q192,Девід Камерон,Девід,Камерон,David Cameron,154,politician,United Kingdom,1966,,world,
 Q7304,Ґустав Малер,Ґустав,Малер,Gustav Mahler,154,classical composer|opera director|theatre manager|bandleader,Austrian Empire|Cisleithania,1860,1911,world,
 Q11637,Джуді Ґарленд,Джуді,Ґарленд,Judy Garland,153,film actor|television actor|radio personality|voice actor,United States,1922,1969,world,
 Q36268,Бріжіт Бардо,Бріжіт,Бардо,Brigitte Bardot,153,autobiographer|activist|recording artist|animal rights advocate,France,1934,2025,world,
-Q42831,Іван Тургенєв,Іван,Тургенєв,Ivan Turgenev,153,short story writer|prose writer|novelist|publicist,Russian Empire,1818,1883,world,ru
 Q7298,Леопольд Дворжак,Леопольд,Дворжак,Antonín Dvořák,153,classical composer|music educator|musicologist|violinist,Cisleithania|Kingdom of Bohemia,1841,1904,world,
 Q37103,Флоренс Найтінгейл,Флоренс,Найтінгейл,Florence Nightingale,153,statistician|sociologist|nurse|politician,United Kingdom of Great Britain and Ireland,1820,1910,world,
 Q83396,Елеонора Рузвельт,Елеонора,Рузвельт,Eleanor Roosevelt,151,women's rights activist|autobiographer|peace activist|journalist,United States,1884,1962,world,
@@ -282,7 +268,6 @@ Q37175,Джонні Депп,Джонні,Депп,Johnny Depp,149,film producer
 Q38392,Вільям Фолкнер,Вільям,Фолкнер,William Faulkner,149,short story writer|novelist|children's writer|playwright,United States,1897,1962,world,
 Q1362169,Агнеса Моніка,Агнеса,Моніка,Agnez Mo,149,dancer|songwriter|singer|actor,Indonesia,1986,,world,
 Q2599,Пол Маккартні,Пол,Маккартні,Paul McCartney,149,pop musician|recording artist|bass guitarist|children's writer,United Kingdom,1942,,world,
-Q8003,Сергій Ейзенштейн,Сергій,Ейзенштейн,Sergei Eisenstein,149,draftsperson|theatre designer|film editor|director,Russian Empire|Soviet Union,1898,1948,world,ru
 Q19526,Майя Енджелоу,Майя,Енджелоу,Maya Angelou,148,autobiographer|essayist|novelist|television actor,United States,1928,2014,world,
 Q34851,Елізабет Тейлор,Елізабет,Тейлор,Elizabeth Taylor,148,HIV/AIDS activist|autobiographer|philanthropist|film actor,United Kingdom|United States,1932,2011,world,
 Q39829,Стівен Кінг,Стівен,Кінг,Stephen King,148,English teacher|science fiction writer|novelist|director,United States,1947,,world,
@@ -320,14 +305,13 @@ Q40912,Френк Сінатра,Френк,Сінатра,Frank Sinatra,141,jaz
 Q47162,Ромен Роллан,Ромен,Роллан,Romain Rolland,141,animal protectionist|pacifist|musicologist|prose writer,France,1866,1944,world,
 Q58132,Ніколас Мадуро,Ніколас,Мадуро,Nicolás Maduro,141,trade unionist|foreign minister|bus driver|member of parliament,Venezuela,1962,,world,
 Q40904,Вернер Гейзенберг,Вернер,Гейзенберг,Werner Heisenberg,141,theoretical physicist,German Empire|Nazi Germany|Weimar Republic,1901,1976,world,
-Q11758,Людвік Заменгоф,Людвік,Заменгоф,L. L. Zamenhof,141,Bible translator|linguist|esperantologist|philologist,Kingdom of Poland|Russian Empire,1859,1917,world,ru
+Q11758,Людвік Заменгоф,Людвік,Заменгоф,L. L. Zamenhof,141,Bible translator|linguist|esperantologist|philologist,Kingdom of Poland|Russian Empire,1859,1917,world,
 Q45546,Вільям Вордсворт,Вільям,Вордсворт,William Wordsworth,141,lyricist|poet|writer,Kingdom of Great Britain|United Kingdom of Great Britain and Ireland,1770,1850,world,
 Q37327,Семюел Беккет,Семюел,Беккет,Samuel Beckett,140,French resistance fighter|video artist|draftsperson|linguist,France|Ireland,1906,1989,world,
 Q7439,Річард Столмен,Річард,Столмен,,140,activist|blogger|programmer|inventor,United States,1953,,world,
 Q35686,Резерфорд Гейз,Резерфорд,Гейз,Rutherford B. Hayes,140,statesperson|military officer|major general|governor,United States,1822,1893,world,
 Q40715,Дженніфер Лопес,Дженніфер,Лопес,Jennifer Lopez,140,pop musician|autobiographer|film actor|television actor,United States,1969,,world,
 Q106529,Ален Делон,Ален,Делон,Alain Delon,140,producer|art collector|television actor|film actor,France|Switzerland,1935,2024,world,
-Q765165,Леонід Брежнєв,Леонід,Брежнєв,Leonid Brezhnev,140,film actor|surveyor|engineer|politician,Soviet Union,1906,1982,world,ru-state ru
 Q131333,Джордж Еліот,Джордж,Еліот,George Eliot,140,essayist|novelist|philosopher|journalist,United Kingdom of Great Britain and Ireland,1819,1880,world,
 Q41502,Генрик Сенкевич,Генрик,Сенкевич,Henryk Sienkiewicz,140,short story writer|novelist|journalist|writer,Poland,1846,1916,world,
 Q10520,Девід Бекхем,Девід,Бекхем,David Beckham,140,sports executive|blogger|model|association football player,United Kingdom,1975,,world,
@@ -337,7 +321,7 @@ Q37876,Наталі Портман,Наталі,Портман,Natalie Portman,1
 Q42493,Кеті Перрі,Кеті,Перрі,Katy Perry,139,shoe designer|pop singer|dancer|voice actor,United States,1984,,world,
 Q241248,Орхан Памук,Орхан,Памук,Orhan Pamuk,139,essayist|novelist|academic|journalist,Turkey,1952,,world,
 Q79025,Вальтер Скотт,Вальтер,Скотт,Walter Scott,139,linguist|short story writer|musicologist|novelist,Kingdom of Great Britain|United Kingdom,1771,1832,world,
-Q134958,Тарас Шевченко,Тарас,Шевченко,Taras Shevchenko,139,ethnographer|prose writer|film screenwriter|anthropologist,Russian Empire,1814,1861,world,ru
+Q134958,Тарас Шевченко,Тарас,Шевченко,Taras Shevchenko,139,ethnographer|prose writer|film screenwriter|anthropologist,Russian Empire,1814,1861,world,
 Q42156,Анрі Бергсон,Анрі,Бергсон,Henri Bergson,139,philosopher|sociologist|university teacher|professor,France,1859,1941,world,
 Q42992,Голда Меїр,Голда,Меїр,Golda Meir,139,librarian|politician|teacher,Israel|Mandatory Palestine,1898,1978,world,
 Q16574,Чан Кайші,Чан,Кайші,Chiang Kai-shek,139,politician|military personnel,Qing dynasty|Taiwan,1887,1975,world,
@@ -399,12 +383,10 @@ Q42,Дуглас Адамс,Дуглас,Адамс,,134,science fiction writer|
 Q12881,Пауло Коельйо,Пауло,Коельйо,Paulo Coelho,134,science fiction writer|novelist|journalist|poet lawyer,Brazil,1947,,world,
 Q4985,Герман Мелвілл,Герман,Мелвілл,Herman Melville,133,essayist|art collector|novelist|librettist,United States,1819,1891,world,
 Q40523,Джулія Робертс,Джулія,Робертс,Julia Roberts,133,film actor|television actor|model|film producer,United States,1967,,world,
-Q82925,Джозеф Конрад,Джозеф,Конрад,Joseph Conrad,133,science fiction writer|autobiographer|essayist|slave driver,Russian Empire|Second Polish Republic|United Kingdom,1857,1924,world,ru
-Q155979,Олексій Навальний,Олексій,Навальний,,133,activist|politician|lawyer,Russia|Soviet Union,1976,2024,world,ru-state ru
+Q82925,Джозеф Конрад,Джозеф,Конрад,Joseph Conrad,133,science fiction writer|autobiographer|essayist|slave driver,Russian Empire|Second Polish Republic|United Kingdom,1857,1924,world,
 Q56016,Кетрін Гепберн,Кетрін,Гепберн,Katharine Hepburn,133,autobiographer|television actor|film actor|stage actor,United States,1907,2003,world,
 Q43252,Софі Лорен,Софі,Лорен,Sophia Loren,133,autobiographer|beauty pageant contestant|film actor|model,France|Italy,1934,,world,
 Q44197,Максиміліан Робесп'єр,Максиміліан,Робесп'єр,Maximilien Robespierre,133,revolutionary|journalist|politician|lawyer,France,1758,1794,world,
-Q44371,Валентина Терешкова,Валентина,Терешкова,Valentina Tereshkova,133,aircraft pilot|university teacher|military officer|engineer,Russia|Soviet Union,1937,,world,ru-state ru
 Q42544,Томас Мор,Томас,Мор,Thomas More,133,novelist|philosopher|poet lawyer|theologian,Kingdom of England,1478,1535,world,
 Q10390,Джон Маккейн,Джон,Маккейн,John McCain,132,autobiographer|naval officer|soldier|aircraft pilot,United States,1936,2018,world,
 Q34460,Гвінет Пелтроу,Гвінет,Пелтроу,Gwyneth Paltrow,132,wellness guru|film actor|television actor|stage actor,United States,1972,,world,
@@ -421,7 +403,7 @@ Q25328,Антоніо Ґауді,Антоніо,Ґауді,Antoni Gaudí,131,des
 Q311440,Антоніу Гутерреш,Антоніу,Гутерреш,António Guterres,131,politician,Portugal|Timor-Leste,1949,,world,
 Q81244,Карл Поппер,Карл,Поппер,,131,philosopher of science|philosopher|sociologist|university teacher,Austria|Cisleithania|United Kingdom,1902,1994,world,
 Q234679,Шарлотта Ремплінг,Шарлотта,Ремплінг,Charlotte Rampling,131,film actor|television actor|model|stage actor,France|United Kingdom,1946,,world,
-Q79822,Адам Міцкевич,Адам,Міцкевич,,131,poet,Poland|Russian Empire,1798,1855,world,ru
+Q79822,Адам Міцкевич,Адам,Міцкевич,,131,poet,Poland|Russian Empire,1798,1855,world,
 Q81082,Анрі Пуанкаре,Анрі,Пуанкаре,Henri Poincaré,131,philosopher of science|topologist|philosopher|university teacher,France,1854,1912,world,
 Q46795,Вангарі Маатаї,Вангарі,Маатаї,Wangari Muta Maathai,131,philanthropist|environmentalist|biologist|politician,Kenya|Kenya Colony,1940,2011,world,
 Q30755,Оґюст Роден,Оґюст,Роден,Auguste Rodin,131,draftsperson|printmaker|painter|sculptor,France,1840,1917,world,
@@ -442,11 +424,10 @@ Q44272,Мішель Фуко,Мішель,Фуко,,129,philosopher,France,1926,
 Q10648,Ґордон Браун,Ґордон,Браун,,129,autobiographer|journalist|university teacher|biographer,United Kingdom,1951,,world,
 Q2518,Гельмут Коль,Гельмут,Коль,Helmut Kohl,129,political scientist|historian|politician|Chancellor of Germany,Germany|Nazi Germany|Weimar Republic,1930,2017,world,
 Q47619,Надін Гордімер,Надін,Гордімер,Nadine Gordimer,129,prose writer|short story writer|novelist|scientific editor,South Africa,1923,2014,world,
-Q79969,Емма Ґолдман,Емма,Ґолдман,Emma Goldman,128,political philosopher|women's rights activist|pacifist|feminist,France|Lithuania|Russian Empire,1869,1940,world,ru
+Q79969,Емма Ґолдман,Емма,Ґолдман,Emma Goldman,128,political philosopher|women's rights activist|pacifist|feminist,France|Lithuania|Russian Empire,1869,1940,world,
 Q3355,Амелія Ергарт,Амелія,Ергарт,,128,women's rights activist|memoirist|aviation writer|travel writer,United States,1897,1937,world,
 Q11459,Серена Вільямс,Серена,Вільямс,Serena Williams,128,autobiographer|tennis player|designer|athlete,United States,1981,,world,
 Q32522,Дженніфер Еністон,Дженніфер,Еністон,Jennifer Aniston,128,film actor|television actor|film producer|stage actor,United States,1969,,world,
-Q32927,Валерій Леонтьєв,Валерій,Леонтьєв,Valery Leontiev,128,film actor|dancer|television actor|singer,Russia|Soviet Union|United States,1949,,world,ru
 Q48337,Морґан Фрімен,Морґан,Фрімен,Morgan Freeman,128,producer|television actor|film actor|film producer,United States,1937,,world,
 Q60025,Ганна Арендт,Ганна,Арендт,Hannah Arendt,128,political theorist|essayist|publicist|sociologist,Prussia|United States|statelessness,1906,1975,world,
 Q451791,Джорджа Мелоні,Джорджа,Мелоні,Giorgia Meloni,128,journalist|politician,Italy,1977,,world,
@@ -458,8 +439,6 @@ Q61053,Олаф Шольц,Олаф,Шольц,Olaf Scholz,128,politician|lawyer
 Q57410,Шимон Перес,Шимон,Перес,Shimon Peres,128,minister|politician|poet|writer,Israel|Mandatory Palestine|Second Polish Republic,1923,2016,world,
 Q17163,Йоган Кройф,Йоган,Кройф,Johan Cruyff,128,association football player|association football coach|coach,Kingdom of the Netherlands,1947,2016,world,
 Q29564107,Біллі Айліш,Біллі,Айліш,Billie Eillish,127,singer-songwriter|dancer|director|singer,United States,2001,,world,
-Q82110,Стівен Сіґал,Стівен,Сіґал,Steven Seagal,127,martial artist|deputy sheriff|karateka|judoka,Russia|Serbia|United States,1952,,world,ru
-Q132524,Айн Ренд,Айн,Ренд,Ayn Rand,127,essayist|science fiction writer|journalist|novelist,Russian Empire|Russian Republic|Russian Soviet Federative Socialist Republic,1905,1982,world,ru
 Q503706,Кріс Пратт,Кріс,Пратт,Chris Pratt,127,film actor|television actor|voice actor|actor,United States,1979,,world,
 Q23844,Джордж Клуні,Джордж,Клуні,George Clooney,127,producer|manufacturer|film actor|television actor,France|United States,1961,,world,
 Q41076,Мерая Кері,Мерая,Кері,Mariah Carey,127,pop musician|musician|songwriter|singer,United States,1969,,world,
@@ -480,13 +459,11 @@ Q25351,Теодор Моммзен,Теодор,Моммзен,Theodor Mommsen,1
 Q37001,Тошіро Міфуне,Тошіро,Міфуне,Toshirō Mifune,125,film actor|television actor|director|film producer,Japan,1920,1997,world,
 Q184746,Джейн Гудолл,Джейн,Гудолл,Jane Goodall,125,ethologist|primatologist|activist,United Kingdom,1934,2025,world,
 Q129817,Расселл Кроу,Расселл,Кроу,Russell Crowe,125,producer|film actor|television actor|director,Australia|New Zealand,1964,,world,
-Q132964,Володимир Маяковський,Володимир,Маяковський,Vladimir Mayakovsky,125,printmaker|film actor|publicist|director,Russian Empire|Russian Republic|Russian Socialist Federative Soviet Republic,1893,1930,world,ru
 Q1267,Даґ Гаммаршельд,Даґ,Гаммаршельд,Dag Hammarskjöld,125,philosopher|diplomat|economist|politician,Sweden,1905,1961,world,
 Q15948,Еміль Дюркгайм,Еміль,Дюркгайм,Émile Durkheim,125,historian of religion|philosopher|anthropologist|sociologist,France,1858,1917,world,
 Q47480,Поль Дірак,Поль,Дірак,Paul Dirac,125,theoretical physicist|academic|educator|physicist,United Kingdom,1902,1984,world,
 Q2643,Джордж Гаррісон,Джордж,Гаррісон,George Harrison,125,recording artist|autobiographer|bass guitarist|film actor,United Kingdom,1943,2001,world,
 Q11998,Кайлі Міноуг,Кайлі,Міноуг,Kylie Minogue,125,film producer|singer-songwriter|entrepreneur|singer,Australia|United Kingdom,1968,,world,
-Q42985,Іван Павлов,Іван,Павлов,Ivan Pavlov,125,physiologist|neurologist|chemist,Soviet Union,1849,1936,world,ru
 Q37193,Роберт Кох,Роберт,Кох,Robert Koch,125,Member of the Government Council|bacteriologist|military physician|biologist,German Empire|Kingdom of Hanover,1843,1910,world,
 Q44279,Олівер Кромвель,Олівер,Кромвель,Oliver Cromwell,125,army officer|military leader|farmer|politician,Commonwealth of England|Kingdom of England,1599,1658,world,
 Q43416,Кіану Рівз,Кіану,Рівз,Keanu Reeves,124,television actor|film actor|film producer|film director,Canada,1964,,world,
@@ -506,7 +483,7 @@ Q41142,Джейн Фонда,Джейн,Фонда,Jane Fonda,123,autobiographer
 Q49074,Курт Воннеґут,Курт,Воннеґут,Kurt Vonnegut,123,writer,United States,1922,2007,world,
 Q83158,Жан Кокто,Жан,Кокто,Jean Cocteau,123,exlibrist|pastellist|lithographer|draftsperson,France,1889,1963,world,
 Q45970,Чеслав Мілош,Чеслав,Мілош,Czesław Miłosz,123,essayist|literary historian|university teacher|pedagogue,Lithuania|Poland|United States,1911,2004,world,
-Q274334,Світлана Алексієвич,Світлана,Алексієвич,Svetlana Alexievich,123,oral historian|journalist|historian|writer,Belarus|Soviet Union,1948,,world,ru
+Q274334,Світлана Алексієвич,Світлана,Алексієвич,Svetlana Alexievich,123,oral historian|journalist|historian|writer,Belarus|Soviet Union,1948,,world,
 Q348144,Хассан Рухані,Хассан,Рухані,Hassan Rouhani,123,legal scholar|cleric|diplomat|jurist,Iran,1948,,world,
 Q164047,Александер Поуп,Александер,Поуп,Alexander Pope,123,literary historian|satirist|philosopher|translator,Kingdom of England|Kingdom of Great Britain,1688,1744,world,
 Q42552,Віслава Шимборська,Віслава,Шимборська,Wisława Szymborska,123,essayist|literary critic|critic|translator,Poland,1923,2012,world,
@@ -532,7 +509,6 @@ Q42869,Ніколас Кейдж,Ніколас,Кейдж,Nicolas Cage,121,film
 Q82248,Джон Голсуорсі,Джон,Голсуорсі,John Galsworthy,121,prose writer|novelist|playwright|writer,United Kingdom|United Kingdom of Great Britain and Ireland,1867,1933,world,
 Q10664,Невілл Чемберлен,Невілл,Чемберлен,Neville Chamberlain,121,politician|businessperson,United Kingdom|United Kingdom of Great Britain and Ireland,1869,1940,world,
 Q23760,Ровен Аткінсон,Ровен,Аткінсон,Rowan Atkinson,121,manufacturer|film actor|television actor|voice actor,United Kingdom,1955,,world,
-Q28614,Гаррі Каспаров,Гаррі,Каспаров,Garry Kasparov,121,chess player|critic|athlete|journalist,Croatia|Russia,1963,,world,ru-state ru
 Q43033,Десмонд Туту,Десмонд,Туту,Desmond Tutu,121,protestant clergyman|anti-apartheid activist|Protestant theologian|non-fiction writer,South Africa,1931,2021,world,
 Q43067,Генріх Гіммлер,Генріх,Гіммлер,Heinrich Himmler,121,Holocaust perpetrator,German Empire|Nazi Germany|Weimar Republic,1900,1945,world,controversial
 Q7728,Грація Деледда,Грація,Деледда,Grazia Deledda,121,prose writer|short story writer|novelist|playwright,Kingdom of Italy,1871,1936,world,
@@ -549,12 +525,10 @@ Q132805,Томас Гарді,Томас,Гарді,Thomas Hardy,120,novelist|po
 Q47285,Джон Томсон,Джон,Томсон,Joseph John Thomson,120,university teacher|mathematician|physicist,United Kingdom,1856,1940,world,
 Q58978,Макс Борн,Макс,Борн,Max Born,120,theoretical physicist|university teacher|mathematician|physicist,German Reich|United Kingdom|United Kingdom of Great Britain and Ireland,1882,1970,world,
 Q320,Мішель Бачелет,Мішель,Бачелет,Michelle Bachelet,120,epidemiologist|pediatrician|surgeon|politician,Chile,1951,,world,
-Q835,Михайло Булгаков,Михайло,Булгаков,Mikhail Bulgakov,120,science fiction writer|short story writer|prose writer|librettist,Russian Empire|Russian Soviet Federative Socialist Republic|Soviet Union,1891,1940,world,ru
 Q742,Жан Расін,Жан,Расін,Jean Racine,120,librettist|translator|playwright|historian,Kingdom of France,1639,1699,world,
 Q47561,Іво Андрич,Іво,Андрич,Ivo Andrić,120,short story writer|essayist|novelist|diplomat,"Cisleithania|Kingdom of Serbs, Croats and Slovenes|Kingdom of Yugoslavia",1892,1975,world,
 Q151403,Томас Карлайл,Томас,Карлайл,Thomas Carlyle,120,linguist|essayist|literary historian|novelist,Kingdom of Great Britain|United Kingdom of Great Britain and Ireland,1795,1881,world,
 Q144535,Герберт Спенсер,Герберт,Спенсер,Herbert Spencer,120,anthropologist|philosopher|botanist|sociologist,United Kingdom of Great Britain and Ireland,1820,1903,world,
-Q1459658,Віктор Янукович,Віктор,Янукович,Viktor Yanukovych,119,lecturer|diplomat|jurist|economist,Russia|Soviet Union|Ukraine,1950,,ua,ru-state ru
 Q272855,Кадзуо Ішіґуро,Кадзуо,Ішіґуро,Kazuo Ishiguro,119,science fiction writer|lyricist|songwriter|novelist,Japan|United Kingdom,1954,,world,
 Q42229,Мел Ґібсон,Мел,Ґібсон,Mel Gibson,119,film screenwriter|film actor|television actor|film producer,Ireland|United States,1956,,world,
 Q80046,Шарліз Терон,Шарліз,Терон,Charlize Theron,119,film actor|television actor|film producer|voice actor,South Africa|United States,1975,,world,
@@ -566,7 +540,6 @@ Q46373,Едґар Деґа,Едґар,Деґа,Edgar Degas,119,lithographer|draf
 Q2808,Елтон Джон,Елтон,Джон,Elton John,119,HIV/AIDS activist|recording artist|film actor|lyricist,United Kingdom,1947,,world,
 Q44183,Вільям Ґолдінґ,Вільям,Ґолдінґ,William Golding,119,science fiction writer|novelist|poet|writer,United Kingdom,1911,1993,world,
 Q60206,Аріель Шарон,Аріель,Шарон,Ariel Sharon,119,army officer|politician,Israel|Mandatory Palestine,1928,2014,world,
-Q42398,Михайло Шолохов,Михайло,Шолохов,Mikhail Sholokhov,119,prose writer|short story writer|novelist|journalist,Russian Empire|Soviet Union,1905,1984,world,ru-state ru
 Q80504,Ніколае Чаушеску,Ніколае,Чаушеску,Nicolae Ceaușescu,119,military leader|president of Romania|politician,Kingdom of Romania|Romanian People's Republic|Socialist Republic of Romania,1918,1989,world,controversial
 Q169566,Говард Лавкрафт,Говард,Лавкрафт,H. P. Lovecraft,118,science fiction writer|essayist|novelist|journalist,United States,1890,1937,world,
 Q312556,Джеффрі Безос,Джеффрі,Безос,Jeff Bezos,118,commercial astronaut|business oligarch|programmer|entrepreneur,United States,1964,,world,
@@ -579,11 +552,9 @@ Q41351,Джоді Фостер,Джоді,Фостер,Jodie Foster,118,televisi
 Q173869,Альфред Теннісон,Альфред,Теннісон,Alfred Tennyson,118,politician|poet|writer,United Kingdom of Great Britain and Ireland,1809,1892,world,
 Q81685,Франсуа Моріак,Франсуа,Моріак,François Mauriac,118,novelist|literary critic|journalist|biographer,France,1885,1970,world,
 Q40599,Едуар Мане,Едуар,Мане,Édouard Manet,118,lithographer|draftsperson|visual artist|architectural drafter,France,1832,1883,world,
-Q512,Володимир Висоцький,Володимир,Висоцький,Vladimir Vysotsky,118,prose writer|film actor|stage actor|guitarist,Soviet Union,1938,1980,world,ru
 Q680,Алессандро Вольта,Алессандро,Вольта,Alessandro Volta,118,university teacher|chemist|inventor|physicist,Cisalpine Republic|Duchy of Milan|Kingdom of Lombardy–Venetia,1745,1827,world,
 Q498019,Річард Сіммонс,Річард,Сіммонс,Richard Simmons,117,professional fitness coach|dancer|restaurateur|radio personality,United States,1948,2024,world,
 Q152513,Генрі Лонґфелло,Генрі,Лонґфелло,,117,novelist|translator|professor|poet,United States,1807,1882,world,
-Q13424289,Едвард Сноуден,Едвард,Сноуден,Edward Snowden,117,intelligence analyst|dissident|security guard|intelligence officer,Russia|United States,1983,,world,ru-state ru
 Q57641,Віктор Орбан,Віктор,Орбан,Viktor Orbán,117,head of government|sociologist|association football player|jurist,Hungary,1963,,world,
 Q10514,Фернандо Алонсо,Фернандо,Алонсо,Fernando Alonso,117,vegetarian|Formula One driver|actor,Spain,1981,,world,
 Q69339,Натаніель Готорн,Натаніель,Готорн,Nathaniel Hawthorne,117,science fiction writer|short story writer|novelist|children's writer,United States,1804,1864,world,
@@ -673,7 +644,6 @@ Q47899,Періс Гілтон,Періс,Гілтон,,112,disc jockey|business
 Q202878,Мей Вест,Мей,Вест,Mae West,112,film screenwriter|autobiographer|film actor|television actor,United States,1893,1980,world,
 Q123351,Майкл Кейн,Майкл,Кейн,,112,film actor,United Kingdom,1933,2026,world,
 Q46809,Рауль Кастро,Рауль,Кастро,Raúl Castro,112,revolutionary|politician|military personnel,Cuba,1931,,world,
-Q31628,Сергій Єсенін,Сергій,Єсенін,Sergei Yesenin,112,poet,Russian Empire|Russian Republic|Russian Soviet Federative Socialist Republic,1895,1925,world,ru
 Q206,Стівен Гарпер,Стівен,Гарпер,Stephen Harper,111,lecturer|pianist|economist|politician,Canada,1959,,world,
 Q55400,Хаяо Міядзакі,Хаяо,Міядзакі,Hayao Miyazaki,111,mechanical designer|comics writer|director|environmentalist,Japan,1941,,world,
 Q174438,Мадлен Олбрайт,Мадлен,Олбрайт,Madeleine Albright,111,political scientist|autobiographer|foreign minister|publicist,Czech Republic|Czechoslovakia|United States,1937,2022,world,
@@ -686,7 +656,7 @@ Q51552,Роман Полянський,Роман,Полянський,Roman Pol
 Q152393,Альфред Адлер,Альфред,Адлер,Alfred Adler,111,ophthalmologist|psychotherapist|neurologist|psychologist,Austria|Cisleithania,1870,1937,world,
 Q128560,Ґрем Ґрін,Ґрем,Ґрін,Graham Greene,111,autobiographer|novelist|spy|children's writer,United Kingdom,1904,1991,world,
 Q8998,Мо Янь,Мо,Янь,Mo Yan,111,novelist|teacher|writer|screenwriter,People's Republic of China,1955,,world,
-Q75823,Клара Цеткін,Клара,Цеткін,Clara Zetkin,111,feminist|women's rights activist|peace activist|journalist,German Empire|Germany|Kingdom of Saxony,1857,1933,world,ru
+Q75823,Клара Цеткін,Клара,Цеткін,Clara Zetkin,111,feminist|women's rights activist|peace activist|journalist,German Empire|Germany|Kingdom of Saxony,1857,1933,world,
 Q2516,Гельмут Шмідт,Гельмут,Шмідт,Helmut Schmidt,111,non-fiction writer|publisher|musician|statesperson,Germany,1918,2015,world,
 Q47906,Герман Герінг,Герман,Герінг,Hermann Göring,111,war criminal|Holocaust perpetrator|aircraft pilot|politician,German Empire|Germany|Nazi Germany,1893,1946,world,controversial sensitive
 Q131412,Марія Стюарт,Марія,Стюарт,"Mary, Queen of Scots",111,aristocrat|sovereign|queen consort|politician,Kingdom of Scotland,1542,1587,world,
@@ -714,13 +684,12 @@ Q41871,Пол Ньюман,Пол,Ньюман,Paul Newman,109,producer|film scr
 Q44380,Камерон Діас,Камерон,Діас,Cameron Diaz,109,model|non-fiction writer|film actor|fashion model,United States,1972,,world,
 Q181667,Вашингтон Ірвінґ,Вашингтон,Ірвінґ,Washington Irving,109,journalist|playwright|essayist|biographer,United States,1783,1859,world,
 Q182658,Гарпер Лі,Гарпер,Лі,Harper Lee,109,poet lawyer|prose writer|novelist|musician,United States,1926,2016,world,
-Q483512,Айседора Дункан,Айседора,Дункан,Isadora Duncana,109,autobiographer|choreographer|dancer|writer,Soviet Union|United States,1877,1927,world,ru
+Q483512,Айседора Дункан,Айседора,Дункан,Isadora Duncana,109,autobiographer|choreographer|dancer|writer,Soviet Union|United States,1877,1927,world,
 Q131117,Марія Монтессорі,Марія,Монтессорі,Maria Montessori,109,essayist|philosopher|biologist|pedagogue,Italy|Kingdom of Italy,1870,1952,world,
 Q765,Даріо Фо,Даріо,Фо,Dario Fo,109,satirist|Nobel Prize winner|Theaterintendant|film actor,Italy|Kingdom of Italy,1926,2016,world,
 Q9094,Хосе Мухіка,Хосе,Мухіка,José Mujica,109,draftsperson|political prisoner|partisan|politician,Uruguay,1935,2025,world,
 Q129429,Вівʼєн Лі,Вівʼєн,Лі,Vivien Leigh,109,film actor|stage actor|actor,United Kingdom,1913,1967,world,
 Q10490,Айртон Сенна,Айртон,Сенна,Ayrton Senna,109,Formula One driver|philanthropist|racing automobile driver|businessperson,Brazil,1960,1994,world,
-Q80510,Алла Пугачова,Алла,Пугачова,Alla Pugacheva,109,recording artist|principal director|pop singer|presenter,Russia,1949,,world,ru
 Q4593,Раджив Ганді,Раджив,Ганді,Rajiv Gandhi,109,politician,British Raj|Dominion of India|India,1944,1991,world,
 Q43944,Хамід Карзай,Хамід,Карзай,Hamid Karzai,109,politician,Afghanistan|Democratic Republic of Afghanistan|Islamic Republic of Afghanistan,1957,,world,
 Q1064,Алессандро Мандзоні,Алессандро,Мандзоні,Alessandro Manzoni,109,novelist|playwright|politician|poet,Austrian Empire|Holy Roman Empire|Kingdom of Italy,1785,1873,world,
@@ -736,31 +705,24 @@ Q31919,Віталій Кличко,Віталій,Кличко,Vitali Klitschko,
 Q164730,Ольга Куриленко,Ольга,Куриленко,Olga Kurylenko,69,voice actor|film actor|model|actor,France|Ukraine,1979,,ua,
 Q186691,Олег Блохін,Олег,Блохін,Oleh Blokhin,66,association football coach|association football player|politician,Soviet Union|Ukraine,1952,,ua,
 Q59321885,Олена Зеленська,Олена,Зеленська,Olena Zelenska,66,film actor|architect|screenwriter,Ukraine,1978,,ua,
-Q217198,Сергій Карякін,Сергій,Карякін,Sergey Karjakin,64,chess player,Russia|Ukraine,1990,,ua,ru
 Q24025631,Дмитро Кулеба,Дмитро,Кулеба,Dmytro Kuleba,61,blogger|foreign minister|diplomat|politician,Ukraine,1981,,ua,
 Q274302,Ліна Костенко,Ліна,Костенко,Lina Kostenko,60,children's writer|prose writer|writer|poet,Soviet Union|Ukraine,1930,,ua,
-Q57590,Микола Азаров,Микола,Азаров,Mykola Azarov,60,university teacher|geologist|statesperson|economist,Soviet Union|Ukraine,1947,,ua,
 Q21573827,Юлія Саніна,Юлія,Саніна,Julia Sanina,58,singer|composer|actor,Soviet Union|Ukraine,1990,,ua,
 Q54964679,Валерій Залужний,Валерій,Залужний,Valerii Zaluzhnyi,58,military commander|author|military officer|diplomat,Soviet Union|Ukraine,1973,,ua,
 Q18797,Володимир Кличко,Володимир,Кличко,Wladimir Klitschko,57,sports scientist|boxer|athlete|actor,Ukraine,1976,,ua,
-Q237081,Ані Лорак,Ані,Лорак,Ani Lorak,56,presenter|fashion model|model|restaurateur,Russia|Soviet Union|Ukraine,1978,,ua,ru
 Q435805,Кіра Муратова,Кіра,Муратова,Kira Muratova,55,film screenwriter|film actor|film director|screenwriter,Kingdom of Romania|Soviet Union|Ukraine,1934,2018,ua,
 Q270249,Еліна Світоліна,Еліна,Світоліна,Elina Svitolina,54,tennis player,Ukraine,1994,,ua,
 Q4150130,Володимир Гройсман,Володимир,Гройсман,Volodymyr Hroisman,54,economist|politician|lawyer,Soviet Union|Ukraine,1978,,ua,
 Q19636859,Олександр Зінченко,Олександр,Зінченко,Oleksandr Zinchenko,53,association football player,Ukraine,1996,,ua,
 Q310328,Андрій Ярмоленко,Андрій,Ярмоленко,Andriy Yarmolenko,53,association football player,Ukraine,1989,,ua,
 Q44181,Анатолій Тимощук,Анатолій,Тимощук,Anatolii Tymoshchuk,52,association football player|association football coach,Ukraine,1979,,ua,
-Q17488307,Олександр Захарченко,Олександр,Захарченко,Aleksandr Zakharchenko,51,politician|military personnel,Donetsk People's Republic|Soviet Union|Ukraine,1976,2018,ua,
 Q208229,Василь Іванчук,Василь,Іванчук,Vasyl Ivanchuk,51,mind gamer|draughts player|chess player,Soviet Union|Ukraine,1969,,ua,
 Q241258,Анна Музичук,Анна,Музичук,Anna Muzychuk,51,chess player,Ukraine,1990,,ua,
 Q2662849,Ірина Білик,Ірина,Білик,Iryna Bilyk,50,lyricist|recording artist|pianist|television presenter,Soviet Union|Ukraine,1970,,ua,
 Q275875,Андрій Данилко,Андрій,Данилко,Verka Serduchka,49,recording artist|presenter|humorist|director,Ukraine,1973,,ua,
-Q44496,Андрій Чикатило,Андрій,Чикатило,Andréi Chikatilo,49,serial rapist|philologist|school teacher|serial killer,Russia|Soviet Union|Ukraine,1936,1994,ua,ru-state ru sensitive
 Q938027,Олександр Усик,Олександр,Усик,Oleksandr Usyk,49,professional boxer|film actor|boxer,Ukraine,1987,,ua,
 Q229065,Тіна Кароль,Тіна,Кароль,Tina Karol,48,recording artist|film screenwriter|presenter|film director,Ukraine,1985,,ua,
-Q295746,Олег Саленко,Олег,Саленко,Oleg Salenko,48,association football coach|association football player,Russia|Soviet Union|Ukraine,1969,,ua,ru
 Q27342447,Андрій Лунін,Андрій,Лунін,Andriy Lunin,47,association football player,Ukraine,1999,,ua,
-Q459392,Юрій Никифоров,Юрій,Никифоров,Yuriy Nikiforov,47,beach soccer player|association football player|association football coach,Russia|Soviet Union|Ukraine,1970,,ua,ru
 Q58494476,Михайло Мудрик,Михайло,Мудрик,Mykhailo Mudryk,47,association football player,Ukraine,2001,,ua,
 Q108128555,Олександра Матвійчук,Олександра,Матвійчук,Oleksandra Matviichuk,46,human rights defender|jurist|lawyer,Ukraine,1983,,ua,
 Q296992,Сергій Ребров,Сергій,Ребров,Serhii Rebrov,46,association football coach|association football player,Soviet Union|Ukraine,1974,,ua,
@@ -768,8 +730,6 @@ Q356965,Андрій Курков,Андрій,Курков,Andrey Kurkov,46,fil
 Q458209,Сергій Жадан,Сергій,Жадан,Serhiy Zhadan,45,film screenwriter|science fiction writer|performance artist|linguist,Soviet Union|Ukraine,1974,,ua,
 Q2622781,Святослав Вакарчук,Святослав,Вакарчук,Sviatoslav Vakarchuk,44,rock singer|activist|lyricist|singer,Ukraine,1975,,ua,
 Q64737357,Олександр Сирський,Олександр,Сирський,Oleksandr Syrskyi,44,army officer,Soviet Union|Ukraine,1965,,ua,
-Q118490,Павло Попович,Павло,Попович,Pavel Popovich,43,aircraft pilot|astronaut,Russia|Soviet Union|Ukraine,1930,2009,ua,ru
-Q15838823,Сергій Аксьонов,Сергій,Аксьонов,Sergei Aksyonov,43,politician,Russia|Soviet Union|Ukraine,1972,,ua,ru-state ru
 Q17318904,Надія Савченко,Надія,Савченко,Nadiya Savchenko,43,soldier|aircraft pilot|air force member|politician,Soviet Union|Ukraine,1981,,ua,
 Q215425,Андрій Воронін,Андрій,Воронін,Andriy Voronin,43,association football player|association football coach,Soviet Union|Ukraine,1979,,ua,
 Q109336893,Кирило Буданов,Кирило,Буданов,Kyrylo Budanov,42,major general|film actor|intelligence officer|military officer,Ukraine,1986,,ua,
@@ -779,10 +739,8 @@ Q3487185,Софія Андрухович,Софія,Андрухович,Sofia A
 Q4525785,Марія Яремчук,Марія,Яремчук,Mariya Yaremchuk,41,film actor|singer,Ukraine,1993,,ua,
 Q439881,Марія Музичук,Марія,Музичук,Mariya Muzychuk,41,chess player,Ukraine,1992,,ua,
 Q16724213,Роман Яремчук,Роман,Яремчук,Roman Yaremchuk,40,association football player,Ukraine,1995,,ua,
-Q2329850,Віра Брежнєва,Віра,Брежнєва,Vera Brezhneva,40,presenter|film actor|erotic photography model|television presenter,Ukraine,1982,,ua,
 Q65198777,Денис Монастирський,Денис,Монастирський,Denys Monastyrskyi,40,politician|lawyer,Ukraine,1980,2023,ua,
 Q452371,Юрій Андрухович,Юрій,Андрухович,Yurii Andrukhovych,39,German–Ukrainian translator|essayist|translator|poet,Soviet Union|Ukraine,1960,,ua,
-Q200408,Катерина Лагно,Катерина,Лагно,Kateryna Lahno,38,chess player,Russia|Ukraine,1989,,ua,ru
 Q29512070,Дарія Білодід,Дарія,Білодід,Daria Bilodid,38,judoka,Ukraine,2000,,ua,
 Q108389921,Михайло Подоляк,Михайло,Подоляк,Mykhailo Podolyak,37,campaign manager|editing staff|adviser|journalist,Soviet Union|Ukraine,1972,,ua,
 Q15813153,Ігор Костенко,Ігор,Костенко,Ihor Kostenko,37,Wikimedian|activist|journalist,Ukraine,1991,2014,ua,
@@ -818,13 +776,10 @@ Q502891,В'ячеслав Шевчук,В'ячеслав,Шевчук,Vyacheslav
 Q61741633,Анатолій Трубін,Анатолій,Трубін,Anatoliy Trubin,32,association football player,Ukraine,2001,,ua,
 Q11801418,Олександр Абраменко,Олександр,Абраменко,Oleksandr Abramenko,31,freestyle skier,Ukraine,1988,,ua,
 Q1442391,Сергій Сидорчук,Сергій,Сидорчук,Serhiy Sydorchuk,31,association football player,Ukraine,1991,,ua,
-Q168119,Анастасія Бабурова,Анастасія,Бабурова,Anastasia Baburova,31,activist|anarchist|journalist,Russia|Soviet Union|Ukraine,1983,2009,ua,ru
 Q2034898,Ірина Фаріон,Ірина,Фаріон,Iryna Farion,31,language activist|philologist|linguist|university teacher,Soviet Union|Ukraine,1964,2024,ua,
 Q20978907,Левченко Юлія,Левченко,Юлія,Yuliia Levchenko,31,athletics competitor,Ukraine,1997,,ua,
 Q25050824,Василь Сліпак,Василь,Сліпак,Vasyl Slipak,31,volunteer|opera singer|military volunteer,Ukraine,1974,2016,ua,
-Q313476,Олександр Алієв,Олександр,Алієв,Oleksandr Aliyev,31,association football coach|association football player,Russia|Soviet Union|Ukraine,1985,,ua,ru
 Q278813,Мирослав Скорик,Мирослав,Скорик,Myroslav Skoryk,31,music educator|musicologist|composer,Soviet Union|Ukraine,1938,2020,ua,
-Q58709,Людмила Журавльова,Людмила,Журавльова,Lyudmila Zhuravlyova,31,discoverer of asteroids|astronomer,Russia|Soviet Union|Ukraine,1946,,ua,ru
 Q57518,Олена Савченко,Олена,Савченко,Aljona Savchenko,31,figure skating coach|figure skater,Germany|Soviet Union|Ukraine,1984,,ua,
 Q19972577,Микола Шапаренко,Микола,Шапаренко,Mykola Shaparenko,30,association football coach|association football player,Ukraine,1998,,ua,
 Q211636,Сергій Стаховський,Сергій,Стаховський,Serhiy Stakhovsky,30,tennis player,Ukraine,1986,,ua,

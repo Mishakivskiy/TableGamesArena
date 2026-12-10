@@ -1,0 +1,26 @@
+qid,pack,text,reason
+Q737878,animals,Gorilla beringei beringei,latin scientific name (uk: Гірська горила)
+Q367643,animals,Scutigera coleoptrata,latin scientific name (uk: Мухоловка звичайна)
+Q29564928,animals,Cygnus,latin scientific name (uk: Лебідь)
+Q25345384,animals,Coloeus monedula,latin scientific name (uk: Галка звичайна)
+Q369034,animals,Macroglossum stellatarum,latin scientific name (uk: Язикан звичайний)
+Q131009,animals,Titanoboa,latin scientific name (uk: Титанобоа)
+Q28521,animals,Mustela,latin scientific name
+Q183330,animals,Cryptoprocta ferox,latin scientific name (uk: Фоса)
+Q124378,animals,Lumbricina,latin scientific name (uk: Дощові черви)
+Q2274076,animals,Folivora,latin scientific name (uk: Лінивці)
+Q3914,films,школа,wrong entity: 'school' (institution) routed into films
+Q501874,films,О,truncated title ('О, де ж ти, брате?')
+Q34981,people-world,Айзек Азімов,Russian-born; removed earlier from Elias R3 by Ivan's 'remove Russians' request
+Q8028,brands,фея,wrong entity: 'fairy' in brands
+Q81513,brands,цитрус,wrong entity: plant genus in brands
+Q1011303,brands,Обухів,wrong entity: city in brands
+Q23384,brands,приплив,wrong entity: tide in brands
+Q18127,brands,лейбл звукозапису,generic concept 'record label'
+Q131508,brands,планування ресурсів підприємства,generic concept ERP
+Q34201,places,Зевс,wrong entity: Greek god in places
+Q695087,food,"Mars, Incorporated",company in food
+Q128738,food,Anheuser-Busch InBev,company in food
+Q1029178,food,Річард і Моріс Макдональди,people (founders) in food
+Q474,food,акведук,not food
+Q43483,food,криниця,not food

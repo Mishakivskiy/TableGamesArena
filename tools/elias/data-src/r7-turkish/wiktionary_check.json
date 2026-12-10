@@ -1,0 +1,1560 @@
+{
+ "kedi": {
+  "tr_noun": true,
+  "tr_senses": [
+   "cat",
+   "a {{w|Volkswagen Caddy}} automobile"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": []
+ },
+ "köpek": {
+  "tr_noun": true,
+  "tr_senses": [
+   "dog",
+   "{{l|en|scoundrel}}, detestable person"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": []
+ },
+ "kuş": {
+  "tr_noun": true,
+  "tr_senses": [
+   "bird, fowl",
+   "A triangular piece of fabric added to the underarm area of t"
+  ],
+  "en_table_tr": [
+   "kuş"
+  ],
+  "en_table_uk": [
+   "птах",
+   "птиця"
+  ]
+ },
+ "balık": {
+  "tr_noun": true,
+  "tr_senses": [
+   "fish",
+   "any fishlike animal"
+  ],
+  "en_table_tr": [
+   "balık tutmak"
+  ],
+  "en_table_uk": [
+   "[[ловити]] [[риба",
+   "рибалити"
+  ]
+ },
+ "at": {
+  "tr_noun": true,
+  "tr_senses": [
+   "horse",
+   "knight"
+  ],
+  "en_table_tr": [
+   "at",
+   "atlı",
+   "beygir",
+   "deh deh",
+   "kasa",
+   "süvari"
+  ],
+  "en_table_uk": [
+   "кінь"
+  ]
+ },
+ "inek": {
+  "tr_noun": true,
+  "tr_senses": [
+   "cow",
+   "nerd, geek"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": [
+   "залякати",
+   "залякувати"
+  ]
+ },
+ "boğa": {
+  "tr_noun": true,
+  "tr_senses": [
+   "bull, a domesticated adult male of the species {{taxfmt|Bos "
+  ],
+  "en_table_tr": [
+   "aynasız",
+   "boğa",
+   "öküz"
+  ],
+  "en_table_uk": [
+   "бик",
+   "бугай"
+  ]
+ },
+ "koyun": {
+  "tr_noun": true,
+  "tr_senses": [
+   "sheep",
+   "A person who tends to be led by others easily."
+  ],
+  "en_table_tr": [
+   "koyun"
+  ],
+  "en_table_uk": [
+   "вівця"
+  ]
+ },
+ "keçi": {
+  "tr_noun": true,
+  "tr_senses": [
+   "goat, any ruminant of the genus {{taxfmt|Capra|genus}}, most",
+   "goat, cad, a lecherous, creep, and repulsive man"
+  ],
+  "en_table_tr": [
+   "keçi"
+  ],
+  "en_table_uk": [
+   "коза",
+   "козел",
+   "цап"
+  ]
+ },
+ "tavuk": {
+  "tr_noun": true,
+  "tr_senses": [
+   "hen",
+   "chicken"
+  ],
+  "en_table_tr": [
+   "piliç",
+   "tavuk"
+  ],
+  "en_table_uk": [
+   "курка",
+   "курча",
+   "курятина"
+  ]
+ },
+ "horoz": {
+  "tr_noun": true,
+  "tr_senses": [
+   "rooster, cock, chanticleer, an adult male of the species {{t",
+   "cock, hammer, the moving part of a firearm that strikes the "
+  ],
+  "en_table_tr": [
+   "horoz"
+  ],
+  "en_table_uk": [
+   "когут",
+   "кокош",
+   "півень"
+  ]
+ },
+ "ördek": {
+  "tr_noun": true,
+  "tr_senses": [
+   "duck",
+   "bed urinal"
+  ],
+  "en_table_tr": [
+   "eğilmek",
+   "ördek"
+  ],
+  "en_table_uk": [
+   "грубе полотно",
+   "заглиблювати",
+   "занурювати",
+   "качка",
+   "качур",
+   "парусина",
+   "поринати",
+   "ухиляти"
+  ]
+ },
+ "kaz": {
+  "tr_noun": true,
+  "tr_senses": [
+   "goose",
+   "silk, but especially raw silk"
+  ],
+  "en_table_tr": [
+   "kaz"
+  ],
+  "en_table_uk": [
+   "гусак",
+   "гуси",
+   "гуска",
+   "гусятина"
+  ]
+ },
+ "fare": {
+  "tr_noun": true,
+  "tr_senses": [
+   "mouse",
+   "mouse"
+  ],
+  "en_table_tr": [
+   "fare",
+   "sıçan"
+  ],
+  "en_table_uk": [
+   "миш",
+   "миша",
+   "мишак",
+   "мишка"
+  ]
+ },
+ "tavşan": {
+  "tr_noun": true,
+  "tr_senses": [
+   "rabbit, bunny, a mammal with long ears and a short, fluffy t",
+   "hare, any of several plant-eating mammals of the genus {{tax"
+  ],
+  "en_table_tr": [
+   "ada tavşanı",
+   "kuyan",
+   "tavşan",
+   "tavşan atlet"
+  ],
+  "en_table_uk": [
+   "кролик",
+   "кріль",
+   "трусь"
+  ]
+ },
+ "eşek": {
+  "tr_noun": true,
+  "tr_senses": [
+   "donkey, ass a domesticated animal of the species {{taxlink|E",
+   "donkey, ass, mule, jackass, jackaninny, a person considered "
+  ],
+  "en_table_tr": [
+   "eşek",
+   "himar",
+   "karakaçan",
+   "merkep"
+  ],
+  "en_table_uk": [
+   "віслюк",
+   "осел",
+   "ішак"
+  ]
+ },
+ "aslan": {
+  "tr_noun": true,
+  "tr_senses": [
+   "lion, any large felid of the species {{taxfmt|Panthera leo|s",
+   "lion, a strong, brave and valiant man"
+  ],
+  "en_table_tr": [
+   "arslan",
+   "aslan"
+  ],
+  "en_table_uk": [
+   "лев"
+  ]
+ },
+ "kaplan": {
+  "tr_noun": true,
+  "tr_senses": [
+   "tiger, a large, predatory mammal of the species {{taxfmt|Pan"
+  ],
+  "en_table_tr": [
+   "kaplan"
+  ],
+  "en_table_uk": [
+   "тигр"
+  ]
+ },
+ "fil": {
+  "tr_noun": true,
+  "tr_senses": [
+   "elephant, a mammal of the order Proboscidea, having a large ",
+   "bishop, the chess piece which moves along diagonal lines"
+  ],
+  "en_table_tr": [
+   "fil"
+  ],
+  "en_table_uk": [
+   "слон",
+   "слониха",
+   "слонь"
+  ]
+ },
+ "maymun": {
+  "tr_noun": true,
+  "tr_senses": [
+   "monkey, ape, primate, simian, any mammal in the order {{taxf",
+   "monkeyish, resembling or characteristic of a monkey, especia"
+  ],
+  "en_table_tr": [
+   "maymun"
+  ],
+  "en_table_uk": [
+   "мавпа"
+  ]
+ },
+ "ayı": {
+  "tr_noun": true,
+  "tr_senses": [
+   "bear",
+   "a rude primitive person"
+  ],
+  "en_table_tr": [
+   "götürmek",
+   "katlanmak"
+  ],
+  "en_table_uk": [
+   "виносити",
+   "витримувати",
+   "народжувати",
+   "нести",
+   "носити",
+   "терпіти"
+  ]
+ },
+ "kurt": {
+  "tr_noun": true,
+  "tr_senses": [
+   "A wolf; {{taxfmt|Canis lupus|species}} or any of several rel",
+   "larva, maggot."
+  ],
+  "en_table_tr": [
+   "börü",
+   "kurt"
+  ],
+  "en_table_uk": [
+   "вовк",
+   "вовчиха",
+   "вовчиця"
+  ]
+ },
+ "tilki": {
+  "tr_noun": true,
+  "tr_senses": [
+   "fox ({{taxfmt|Vulpes vulpes|species}})"
+  ],
+  "en_table_tr": [
+   "tilki"
+  ],
+  "en_table_uk": [
+   "лис",
+   "лисиця"
+  ]
+ },
+ "yılan": {
+  "tr_noun": true,
+  "tr_senses": [
+   "snake, any legless reptile of the suborder {{taxfmt|Serpente",
+   "snake, a socially deceitful and treacherous person"
+  ],
+  "en_table_tr": [
+   "yılan"
+  ],
+  "en_table_uk": [
+   "змія"
+  ]
+ },
+ "kurbağa": {
+  "tr_noun": true,
+  "tr_senses": [
+   "frog; toad"
+  ],
+  "en_table_tr": [
+   "kurbağa"
+  ],
+  "en_table_uk": [
+   "жаба"
+  ]
+ },
+ "kaplumbağa": {
+  "tr_noun": true,
+  "tr_senses": [
+   "turtle, tortoise, {{taxfmt|Testudines|order}}"
+  ],
+  "en_table_tr": [
+   "kaplumbağa",
+   "tosbağa"
+  ],
+  "en_table_uk": [
+   "черепаха"
+  ]
+ },
+ "arı": {
+  "tr_noun": true,
+  "tr_senses": [
+   "bee",
+   "clean, pure"
+  ],
+  "en_table_tr": [
+   "arı",
+   "be"
+  ],
+  "en_table_uk": [
+   "бджола",
+   "клака",
+   "толока"
+  ]
+ },
+ "karınca": {
+  "tr_noun": true,
+  "tr_senses": [
+   "ant, any of various insects in the family {{taxfmt|Formicida"
+  ],
+  "en_table_tr": [
+   "karınca",
+   "karışka"
+  ],
+  "en_table_uk": [
+   "мураха",
+   "мурашка"
+  ]
+ },
+ "kelebek": {
+  "tr_noun": true,
+  "tr_senses": [
+   "butterfly, any diurnal, bright-colored, flying insect of the",
+   "liver fluke, any of several parasitic worms that infect the "
+  ],
+  "en_table_tr": [
+   "kelebek"
+  ],
+  "en_table_uk": [
+   "метелик",
+   "мотиль"
+  ]
+ },
+ "deve": {
+  "tr_noun": true,
+  "tr_senses": [
+   "camel",
+   "{{inflection of|tr|dev||dat|s|t=giant}}"
+  ],
+  "en_table_tr": [
+   "deve",
+   "hecin"
+  ],
+  "en_table_uk": [
+   "верблюд"
+  ]
+ },
+ "zürafa": {
+  "tr_noun": true,
+  "tr_senses": [
+   "giraffe",
+   "a kind of needle lace in Turkey"
+  ],
+  "en_table_tr": [
+   "zürafa"
+  ],
+  "en_table_uk": [
+   "жираф",
+   "жирафа"
+  ]
+ },
+ "zebra": {
+  "tr_noun": true,
+  "tr_senses": [
+   "zebra"
+  ],
+  "en_table_tr": [
+   "zebra"
+  ],
+  "en_table_uk": [
+   "зебра"
+  ]
+ },
+ "penguen": {
+  "tr_noun": true,
+  "tr_senses": [
+   "penguin"
+  ],
+  "en_table_tr": [
+   "karabat",
+   "penguen"
+  ],
+  "en_table_uk": [
+   "пінгвін"
+  ]
+ },
+ "papağan": {
+  "tr_noun": true,
+  "tr_senses": [
+   "parrot, popinjay, any kind of colorful bird of the order {{t",
+   "parrot, parroter; a person who repeats the words or ideas of"
+  ],
+  "en_table_tr": [
+   "dudu",
+   "papağan",
+   "papağanlamak"
+  ],
+  "en_table_uk": [
+   "мавпувати",
+   "наслідувати",
+   "папуга"
+  ]
+ },
+ "yengeç": {
+  "tr_noun": true,
+  "tr_senses": [
+   "crab, any crustacean of the infraorder ''{{taxfmt|Brachyura|"
+  ],
+  "en_table_tr": [
+   "yengeç"
+  ],
+  "en_table_uk": [
+   "краб"
+  ]
+ },
+ "ahtapot": {
+  "tr_noun": true,
+  "tr_senses": [
+   "octopus"
+  ],
+  "en_table_tr": [
+   "ahtapot"
+  ],
+  "en_table_uk": [
+   "восьминіг",
+   "спрут"
+  ]
+ },
+ "domuz": {
+  "tr_noun": true,
+  "tr_senses": [
+   "pig, swine",
+   "a pig, swine, a contemptible, mean, extremely disagreeable p"
+  ],
+  "en_table_tr": [
+   "domuz",
+   "hınzır",
+   "obur",
+   "pasaklı",
+   "tiksindirici"
+  ],
+  "en_table_uk": [
+   "свиня"
+  ]
+ },
+ "sincap": {
+  "tr_noun": true,
+  "tr_senses": [
+   "squirrel (rodent)"
+  ],
+  "en_table_tr": [
+   "değin",
+   "sincap",
+   "tirik",
+   "çekelez"
+  ],
+  "en_table_uk": [
+   "білиця",
+   "білка",
+   "вивірка",
+   "вискічка"
+  ]
+ },
+ "kirpi": {
+  "tr_noun": true,
+  "tr_senses": [
+   "hedgehog"
+  ],
+  "en_table_tr": [
+   "kirpi"
+  ],
+  "en_table_uk": [
+   "їж",
+   "їжак"
+  ]
+ },
+ "yunus": {
+  "tr_noun": true,
+  "tr_senses": [
+   "dolphin"
+  ],
+  "en_table_tr": [
+   "delfin",
+   "yunus",
+   "ırgay"
+  ],
+  "en_table_uk": [
+   "дельфін"
+  ]
+ },
+ "köpekbalığı": {
+  "tr_noun": false,
+  "tr_senses": [],
+  "en_table_tr": [
+   "köpek balığı"
+  ],
+  "en_table_uk": [
+   "акула"
+  ]
+ },
+ "timsah": {
+  "tr_noun": true,
+  "tr_senses": [
+   "crocodile",
+   "alligator (a large amphibious reptile with sharp teeth and v"
+  ],
+  "en_table_tr": [
+   "timsah"
+  ],
+  "en_table_uk": [
+   "крокодил"
+  ]
+ },
+ "geyik": {
+  "tr_noun": true,
+  "tr_senses": [
+   "deer",
+   "chatter"
+  ],
+  "en_table_tr": [
+   "geyik"
+  ],
+  "en_table_uk": [
+   "олень"
+  ]
+ },
+ "güvercin": {
+  "tr_noun": true,
+  "tr_senses": [
+   "dove, pigeon"
+  ],
+  "en_table_tr": [
+   "güvercin"
+  ],
+  "en_table_uk": [
+   "голуб"
+  ]
+ },
+ "leylek": {
+  "tr_noun": true,
+  "tr_senses": [
+   "stork, any large wading bird with long legs and a long beak "
+  ],
+  "en_table_tr": [
+   "leylek"
+  ],
+  "en_table_uk": [
+   "бусел",
+   "лелека",
+   "чорногуз"
+  ]
+ },
+ "kartal": {
+  "tr_noun": true,
+  "tr_senses": [
+   "eagle, any of several large carnivorous and carrion-eating b"
+  ],
+  "en_table_tr": [
+   "baz",
+   "kartal",
+   "şahbaz",
+   "şehbaz"
+  ],
+  "en_table_uk": [
+   "орел"
+  ]
+ },
+ "elma": {
+  "tr_noun": true,
+  "tr_senses": [
+   "apple tree",
+   "apple (fruit)"
+  ],
+  "en_table_tr": [
+   "elma",
+   "tüffah"
+  ],
+  "en_table_uk": [
+   "яблуко"
+  ]
+ },
+ "armut": {
+  "tr_noun": true,
+  "tr_senses": [
+   "pear",
+   "pear tree"
+  ],
+  "en_table_tr": [
+   "ahlat",
+   "armut",
+   "kertme"
+  ],
+  "en_table_uk": [
+   "груша"
+  ]
+ },
+ "muz": {
+  "tr_noun": true,
+  "tr_senses": [
+   "banana"
+  ],
+  "en_table_tr": [
+   "muz"
+  ],
+  "en_table_uk": [
+   "банан"
+  ]
+ },
+ "portakal": {
+  "tr_noun": true,
+  "tr_senses": [
+   "orange (tree and fruit)"
+  ],
+  "en_table_tr": [
+   "portakal",
+   "portakal rengi",
+   "turuncu"
+  ],
+  "en_table_uk": [
+   "апельсин",
+   "жовтогарячий",
+   "оранжевий",
+   "помаранч",
+   "помаранча",
+   "помаранчевий"
+  ]
+ },
+ "limon": {
+  "tr_noun": true,
+  "tr_senses": [
+   "lemon"
+  ],
+  "en_table_tr": [
+   "cıcık",
+   "dandik",
+   "limon",
+   "limon ağacı",
+   "limon rengi",
+   "limoni",
+   "sulu zırtlak",
+   "suluzırtlak",
+   "zıvrak"
+  ],
+  "en_table_uk": [
+   "лимон",
+   "цитрина"
+  ]
+ },
+ "mandalina": {
+  "tr_noun": true,
+  "tr_senses": [
+   "mandarin orange"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": []
+ },
+ "üzüm": {
+  "tr_noun": true,
+  "tr_senses": [
+   "grape, a small, round, smooth-skinned edible fruit of the ge"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": []
+ },
+ "çilek": {
+  "tr_noun": true,
+  "tr_senses": [
+   "strawberry, any plant in the genus {{taxfmt|Fragaria|genus}}"
+  ],
+  "en_table_tr": [
+   "çilek",
+   "çilekli"
+  ],
+  "en_table_uk": [
+   "полуниця",
+   "полуничний",
+   "суниця",
+   "суничний",
+   "трускавка"
+  ]
+ },
+ "kiraz": {
+  "tr_noun": true,
+  "tr_senses": [
+   "cherry, any tree or shrub of the species {{taxfmt|Prunus sub"
+  ],
+  "en_table_tr": [
+   "albalı",
+   "kiraz",
+   "kiraz ağacı",
+   "kiraz kerestesi",
+   "kiraz rengi",
+   "vişne",
+   "vişne rengi"
+  ],
+  "en_table_uk": [
+   "вишневий",
+   "вишня",
+   "целка",
+   "черешня"
+  ]
+ },
+ "karpuz": {
+  "tr_noun": true,
+  "tr_senses": [
+   "watermelon (plant and fruit)",
+   "chandelier ball"
+  ],
+  "en_table_tr": [
+   "alakavun",
+   "alkavun",
+   "karpuz"
+  ],
+  "en_table_uk": [
+   "кавун"
+  ]
+ },
+ "kavun": {
+  "tr_noun": true,
+  "tr_senses": [
+   "melon"
+  ],
+  "en_table_tr": [
+   "karpuzlar",
+   "kavun",
+   "kavuniçi"
+  ],
+  "en_table_uk": [
+   "диня"
+  ]
+ },
+ "şeftali": {
+  "tr_noun": true,
+  "tr_senses": [
+   "peach {{swp|tr:}}",
+   "sheftalia"
+  ],
+  "en_table_tr": [
+   "alıç",
+   "şeftali"
+  ],
+  "en_table_uk": [
+   "[[персиковий",
+   "персик",
+   "персиковий"
+  ]
+ },
+ "kayısı": {
+  "tr_noun": true,
+  "tr_senses": [
+   "apricot"
+  ],
+  "en_table_tr": [
+   "kayısı",
+   "zerdali"
+  ],
+  "en_table_uk": [
+   "абрикос",
+   "абрикоса"
+  ]
+ },
+ "erik": {
+  "tr_noun": true,
+  "tr_senses": [
+   "plum"
+  ],
+  "en_table_tr": [
+   "erik",
+   "erik ağacı"
+  ],
+  "en_table_uk": [
+   "слива"
+  ]
+ },
+ "incir": {
+  "tr_noun": true,
+  "tr_senses": [
+   "fig, the pear-shaped, edible fruit of the tree {{taxfmt|Ficu",
+   "fig, a fruit-bearing tree or shrub of the species {{taxfmt|F"
+  ],
+  "en_table_tr": [
+   "incir"
+  ],
+  "en_table_uk": [
+   "смоква",
+   "смоківниця",
+   "фіга",
+   "фігове дерево",
+   "інжир",
+   "інижирне дерево"
+  ]
+ },
+ "nar": {
+  "tr_noun": true,
+  "tr_senses": [
+   "pomegranate",
+   "{{misspelling of|tr|nâr|tr=fire}}"
+  ],
+  "en_table_tr": [
+   "nar"
+  ],
+  "en_table_uk": [
+   "гранат",
+   "гранатове дерево"
+  ]
+ },
+ "ananas": {
+  "tr_noun": true,
+  "tr_senses": [
+   "pineapple"
+  ],
+  "en_table_tr": [
+   "ananas"
+  ],
+  "en_table_uk": [
+   "ананас"
+  ]
+ },
+ "domates": {
+  "tr_noun": true,
+  "tr_senses": [
+   "tomato"
+  ],
+  "en_table_tr": [
+   "banadura",
+   "domat",
+   "domates",
+   "pamidor"
+  ],
+  "en_table_uk": [
+   "помідор",
+   "томат"
+  ]
+ },
+ "patates": {
+  "tr_noun": true,
+  "tr_senses": [
+   "potato"
+  ],
+  "en_table_tr": [
+   "kartof",
+   "patates",
+   "yerelması",
+   "çisil"
+  ],
+  "en_table_uk": [
+   "бараболя",
+   "бульба",
+   "картоплина",
+   "картопля"
+  ]
+ },
+ "soğan": {
+  "tr_noun": true,
+  "tr_senses": [
+   "onion; the bulbs of the  plant {{taxfmt|Allium cepa|species}",
+   "scallion, spring onion"
+  ],
+  "en_table_tr": [
+   "soğan"
+  ],
+  "en_table_uk": [
+   "лук",
+   "луковиця",
+   "цибулина",
+   "цибуля"
+  ]
+ },
+ "sarımsak": {
+  "tr_noun": true,
+  "tr_senses": [
+   "garlic"
+  ],
+  "en_table_tr": [
+   "sarımsak"
+  ],
+  "en_table_uk": [
+   "часник",
+   "чосник"
+  ]
+ },
+ "havuç": {
+  "tr_noun": true,
+  "tr_senses": [
+   "carrot, a root vegetable of the species {{taxfmt|Daucus caro"
+  ],
+  "en_table_tr": [
+   "havuç",
+   "zerdek"
+  ],
+  "en_table_uk": [
+   "морква",
+   "пряник"
+  ]
+ },
+ "salatalık": {
+  "tr_noun": true,
+  "tr_senses": [
+   "cucumber (plant)"
+  ],
+  "en_table_tr": [
+   "hıyar",
+   "salatalık"
+  ],
+  "en_table_uk": [
+   "огірок"
+  ]
+ },
+ "biber": {
+  "tr_noun": true,
+  "tr_senses": [
+   "pepper"
+  ],
+  "en_table_tr": [
+   "biber",
+   "biberlemek",
+   "karabiber",
+   "paprika"
+  ],
+  "en_table_uk": [
+   "перець"
+  ]
+ },
+ "lahana": {
+  "tr_noun": true,
+  "tr_senses": [
+   "cabbage, an edible plant of the species {{taxfmt|Brassica ol"
+  ],
+  "en_table_tr": [
+   "başlahana",
+   "dürme",
+   "kelem",
+   "lahana"
+  ],
+  "en_table_uk": [
+   "капуста"
+  ]
+ },
+ "patlıcan": {
+  "tr_noun": true,
+  "tr_senses": [
+   "eggplant, aubergine"
+  ],
+  "en_table_tr": [
+   "badincan",
+   "patlıcan"
+  ],
+  "en_table_uk": [
+   "баклажан"
+  ]
+ },
+ "fasulye": {
+  "tr_noun": true,
+  "tr_senses": [
+   "bean, any herbaceous plant of the genus {{taxfmt|Phaseolus|g"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": []
+ },
+ "bezelye": {
+  "tr_noun": true,
+  "tr_senses": [
+   "pea"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": []
+ },
+ "mısır": {
+  "tr_noun": true,
+  "tr_senses": [
+   "maize, corn"
+  ],
+  "en_table_tr": [
+   "darı",
+   "nasır",
+   "tahıl"
+  ],
+  "en_table_uk": [
+   "мозоль"
+  ]
+ },
+ "ıspanak": {
+  "tr_noun": true,
+  "tr_senses": [
+   "spinach, any flowering plant of the species {{taxfmt|Spinaci"
+  ],
+  "en_table_tr": [
+   "ısmalak",
+   "ıspanak"
+  ],
+  "en_table_uk": [
+   "шпинат"
+  ]
+ },
+ "ekmek": {
+  "tr_noun": true,
+  "tr_senses": [
+   "bread",
+   "one's source of money"
+  ],
+  "en_table_tr": [
+   "banak",
+   "ekmek",
+   "ekmek parası",
+   "nan"
+  ],
+  "en_table_uk": [
+   "панірувати",
+   "хліб"
+  ]
+ },
+ "peynir": {
+  "tr_noun": true,
+  "tr_senses": [
+   "cheese, a dairy product made from curdled milk"
+  ],
+  "en_table_tr": [
+   "peynir"
+  ],
+  "en_table_uk": [
+   "сир"
+  ]
+ },
+ "süt": {
+  "tr_noun": true,
+  "tr_senses": [
+   "milk"
+  ],
+  "en_table_tr": [
+   "sağmak"
+  ],
+  "en_table_uk": [
+   "доїти",
+   "подоїти"
+  ]
+ },
+ "yumurta": {
+  "tr_noun": true,
+  "tr_senses": [
+   "egg"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": []
+ },
+ "tereyağı": {
+  "tr_noun": true,
+  "tr_senses": [
+   "butter"
+  ],
+  "en_table_tr": [
+   "tereyağı",
+   "yağ"
+  ],
+  "en_table_uk": [
+   "[[змастити]] [[масло",
+   "[[змащувати]] [[масло",
+   "масло"
+  ]
+ },
+ "yoğurt": {
+  "tr_noun": true,
+  "tr_senses": [
+   "yogurt, a milk-based product stiffened by a bacterium-aided "
+  ],
+  "en_table_tr": [],
+  "en_table_uk": []
+ },
+ "bal": {
+  "tr_noun": true,
+  "tr_senses": [
+   "honey"
+  ],
+  "en_table_tr": [
+   "bal",
+   "bal rengi",
+   "balım",
+   "canım",
+   "tatlım"
+  ],
+  "en_table_uk": [
+   "мед",
+   "мід"
+  ]
+ },
+ "şeker": {
+  "tr_noun": true,
+  "tr_senses": [
+   "amiable, cute",
+   "sugar"
+  ],
+  "en_table_tr": [
+   "şekerlemek"
+  ],
+  "en_table_uk": []
+ },
+ "tuz": {
+  "tr_noun": true,
+  "tr_senses": [
+   "salt"
+  ],
+  "en_table_tr": [
+   "tuzlamak"
+  ],
+  "en_table_uk": []
+ },
+ "et": {
+  "tr_noun": true,
+  "tr_senses": [
+   "The muscle and fat tissue in humans and animals; meat, flesh",
+   "The muscle tissue in animals used as food."
+  ],
+  "en_table_tr": [
+   "et"
+  ],
+  "en_table_uk": [
+   "м'ясо"
+  ]
+ },
+ "pilav": {
+  "tr_noun": true,
+  "tr_senses": [
+   "cooked rice or bulgur, pilaf"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": []
+ },
+ "çorba": {
+  "tr_noun": true,
+  "tr_senses": [
+   "soup"
+  ],
+  "en_table_tr": [
+   "çorba"
+  ],
+  "en_table_uk": [
+   "зупа",
+   "суп",
+   "юшка"
+  ]
+ },
+ "makarna": {
+  "tr_noun": true,
+  "tr_senses": [
+   "pasta",
+   "Italian lira"
+  ],
+  "en_table_tr": [
+   "makarna"
+  ],
+  "en_table_uk": [
+   "макарони",
+   "макаронні вироби"
+  ]
+ },
+ "börek": {
+  "tr_noun": true,
+  "tr_senses": [
+   "{{l|en|burek}}"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": []
+ },
+ "simit": {
+  "tr_noun": true,
+  "tr_senses": [
+   "A bagel or ring doughnut shaped bread roll covered with sesa",
+   "life buoy, life preserver"
+  ],
+  "en_table_tr": [
+   "gevrek",
+   "simet",
+   "simit"
+  ],
+  "en_table_uk": []
+ },
+ "dondurma": {
+  "tr_noun": true,
+  "tr_senses": [
+   "{{verbal noun of|tr|dondurmak}}",
+   "ice cream"
+  ],
+  "en_table_tr": [
+   "ambarbuz",
+   "buzkaymak",
+   "dondurma"
+  ],
+  "en_table_uk": [
+   "морожене",
+   "морозиво"
+  ]
+ },
+ "pasta": {
+  "tr_noun": true,
+  "tr_senses": [
+   "cake"
+  ],
+  "en_table_tr": [
+   "kek"
+  ],
+  "en_table_uk": [
+   "кекс",
+   "пирожне",
+   "торт",
+   "тістечко"
+  ]
+ },
+ "kek": {
+  "tr_noun": true,
+  "tr_senses": [
+   "cake"
+  ],
+  "en_table_tr": [
+   "kek"
+  ],
+  "en_table_uk": [
+   "кекс",
+   "пирожне",
+   "торт",
+   "тістечко"
+  ]
+ },
+ "çikolata": {
+  "tr_noun": true,
+  "tr_senses": [
+   "chocolate"
+  ],
+  "en_table_tr": [
+   "çikolata",
+   "çikolatalı"
+  ],
+  "en_table_uk": [
+   "шоколад"
+  ]
+ },
+ "reçel": {
+  "tr_noun": true,
+  "tr_senses": [
+   "jam"
+  ],
+  "en_table_tr": [
+   "murabba",
+   "reçel"
+  ],
+  "en_table_uk": [
+   "варення",
+   "джем",
+   "затор",
+   "мармелад",
+   "повидло"
+  ]
+ },
+ "zeytin": {
+  "tr_noun": true,
+  "tr_senses": [
+   "olive"
+  ],
+  "en_table_tr": [
+   "zeytin"
+  ],
+  "en_table_uk": [
+   "маслина",
+   "олива",
+   "оливка",
+   "оливковий"
+  ]
+ },
+ "ceviz": {
+  "tr_noun": true,
+  "tr_senses": [
+   "walnut"
+  ],
+  "en_table_tr": [
+   "ceviz",
+   "koz"
+  ],
+  "en_table_uk": [
+   "волоський горіх",
+   "горіх",
+   "грецький горіх"
+  ]
+ },
+ "fındık": {
+  "tr_noun": true,
+  "tr_senses": [
+   "hazelnut, filbert, the nutlike fruit of the tree {{taxfmt|Co"
+  ],
+  "en_table_tr": [
+   "fındık"
+  ],
+  "en_table_uk": []
+ },
+ "çay": {
+  "tr_noun": true,
+  "tr_senses": [
+   "tea",
+   "tea"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": []
+ },
+ "kahve": {
+  "tr_noun": true,
+  "tr_senses": [
+   "coffee"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": []
+ },
+ "su": {
+  "tr_noun": true,
+  "tr_senses": [
+   "water; H₂O",
+   "a body of water such as a lake or an ocean"
+  ],
+  "en_table_tr": [
+   "işemek",
+   "su vermek",
+   "sulamak",
+   "sulandırmak",
+   "sulanmak",
+   "çiş yapmak"
+  ],
+  "en_table_uk": [
+   "поливати",
+   "сльозитися"
+  ]
+ },
+ "ayran": {
+  "tr_noun": true,
+  "tr_senses": [
+   "buttermilk, the liquid left over after producing butter from",
+   "airan, a Turkish cold drink made from yoghurt and water with"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": []
+ },
+ "meyve suyu": {
+  "tr_noun": true,
+  "tr_senses": [
+   "fruit juice"
+  ],
+  "en_table_tr": [
+   "meyve suyu",
+   "suyu"
+  ],
+  "en_table_uk": [
+   "сік"
+  ]
+ },
+ "un": {
+  "tr_noun": true,
+  "tr_senses": [
+   "flour, powder obtained by grinding or milling cereal grains "
+  ],
+  "en_table_tr": [
+   "un",
+   "unlamak"
+  ],
+  "en_table_uk": [
+   "борошно",
+   "мука"
+  ]
+ },
+ "pirinç": {
+  "tr_noun": true,
+  "tr_senses": [
+   "rice",
+   "brass"
+  ],
+  "en_table_tr": [
+   "düğü",
+   "pilav",
+   "pirinç"
+  ],
+  "en_table_uk": [
+   "риж",
+   "рис"
+  ]
+ },
+ "mantı": {
+  "tr_noun": true,
+  "tr_senses": [
+   "manti"
+  ],
+  "en_table_tr": [
+   "mantı"
+  ],
+  "en_table_uk": []
+ },
+ "köfte": {
+  "tr_noun": true,
+  "tr_senses": [
+   "kofta, meatball"
+  ],
+  "en_table_tr": [
+   "köfte"
+  ],
+  "en_table_uk": [
+   "тюфтельки"
+  ]
+ },
+ "salata": {
+  "tr_noun": true,
+  "tr_senses": [
+   "salad",
+   "{{syn of|tr|salatalık}}: cucumber"
+  ],
+  "en_table_tr": [
+   "salata"
+  ],
+  "en_table_uk": [
+   "салат",
+   "салата"
+  ]
+ },
+ "meyve": {
+  "tr_noun": true,
+  "tr_senses": [
+   "fruit",
+   "fruit"
+  ],
+  "en_table_tr": [
+   "ibne",
+   "meyve",
+   "puşt",
+   "yemiş"
+  ],
+  "en_table_uk": [
+   "плід",
+   "фрукт"
+  ]
+ },
+ "sebze": {
+  "tr_noun": true,
+  "tr_senses": [
+   "vegetable (a plant raised for some edible part of it)"
+  ],
+  "en_table_tr": [],
+  "en_table_uk": [
+   "рослинний"
+  ]
+ },
+ "bisküvi": {
+  "tr_noun": true,
+  "tr_senses": [
+   "biscuit"
+  ],
+  "en_table_tr": [
+   "bisküvi"
+  ],
+  "en_table_uk": [
+   "бісквіт",
+   "печиво"
+  ]
+ },
+ "kurabiye": {
+  "tr_noun": true,
+  "tr_senses": [
+   "biscuit, cookie"
+  ],
+  "en_table_tr": [
+   "kurabiye"
+  ],
+  "en_table_uk": [
+   "печиво"
+  ]
+ }
+}

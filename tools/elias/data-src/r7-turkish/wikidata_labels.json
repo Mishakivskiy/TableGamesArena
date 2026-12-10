@@ -1,0 +1,654 @@
+{
+ "Ant": {
+  "qid": "Q7386",
+  "en": "Formicidae",
+  "tr": "Karınca",
+  "uk": "мурахи"
+ },
+ "Apple": {
+  "qid": "Q89",
+  "en": "apple",
+  "tr": "elma",
+  "uk": "яблуко"
+ },
+ "Apricot": {
+  "qid": "Q3733836",
+  "en": "apricot",
+  "tr": "kayısı",
+  "uk": "абрикос"
+ },
+ "Ayran": {
+  "qid": "Q192892",
+  "en": "ayran",
+  "tr": "ayran",
+  "uk": "айран"
+ },
+ "Banana": {
+  "qid": "Q503",
+  "en": "banana",
+  "tr": "muz",
+  "uk": "банан"
+ },
+ "Bean": {
+  "qid": "Q379813",
+  "uk": "біб",
+  "en": "bean",
+  "tr": "fasulye"
+ },
+ "Bear": {
+  "qid": "Q11788",
+  "en": "Ursidae",
+  "tr": "ayıgiller",
+  "uk": "ведмедеві"
+ },
+ "Bee": {
+  "qid": "Q7391",
+  "tr": "arı",
+  "uk": "бджоли",
+  "en": "bee"
+ },
+ "Bird": {
+  "qid": "Q5113",
+  "uk": "птахи",
+  "tr": "kuş",
+  "en": "bird"
+ },
+ "Biscuit": {
+  "qid": "Q13270",
+  "en": "biscuit",
+  "tr": "bisküvi",
+  "uk": "бісквіт"
+ },
+ "Bread": {
+  "qid": "Q7802",
+  "en": "bread",
+  "tr": "ekmek",
+  "uk": "хліб"
+ },
+ "Bull": {
+  "qid": "Q693690",
+  "en": "bull",
+  "uk": "бугай",
+  "tr": "Boğa"
+ },
+ "Butter": {
+  "qid": "Q34172",
+  "tr": "tereyağı",
+  "uk": "масло вершкове",
+  "en": "butter"
+ },
+ "Butterfly": {
+  "qid": "Q11946202",
+  "uk": "Rhopalocera",
+  "en": "butterfly",
+  "tr": "kelebek"
+ },
+ "Börek": {
+  "qid": "Q8196212",
+  "en": "börek",
+  "tr": "börek",
+  "uk": "бурек"
+ },
+ "Cabbage": {
+  "qid": "Q35051",
+  "tr": "Lahana",
+  "uk": "капуста білоголова",
+  "en": "Brassica oleracea var. capitata"
+ },
+ "Cake": {
+  "qid": "Q13276",
+  "en": "cake",
+  "tr": "kek",
+  "uk": "кейк"
+ },
+ "Camel": {
+  "qid": "Q7375",
+  "tr": "deve",
+  "uk": "верблюд"
+ },
+ "Carrot": {
+  "qid": "Q81",
+  "en": "carrot",
+  "tr": "havuç",
+  "uk": "морква"
+ },
+ "Cat": {
+  "qid": "Q146",
+  "uk": "кіт свійський",
+  "tr": "kedi",
+  "en": "cat"
+ },
+ "Cheese": {
+  "qid": "Q10943",
+  "en": "cheese",
+  "tr": "peynir",
+  "uk": "сир"
+ },
+ "Cherry": {
+  "qid": "Q196",
+  "en": "cherry",
+  "uk": "вишня",
+  "tr": "kiraz"
+ },
+ "Chicken": {
+  "qid": "Q780",
+  "en": "chicken",
+  "tr": "Tavuk",
+  "uk": "курка"
+ },
+ "Chocolate": {
+  "qid": "Q195",
+  "en": "chocolate",
+  "tr": "çikolata",
+  "uk": "шоколад"
+ },
+ "Coffee": {
+  "qid": "Q8486",
+  "en": "coffee",
+  "tr": "kahve",
+  "uk": "кава"
+ },
+ "Cookie": {
+  "qid": "Q13266",
+  "en": "cookie",
+  "tr": "kurabiye",
+  "uk": "печиво"
+ },
+ "Cow": {
+  "qid": "Q11748378",
+  "en": "cow",
+  "uk": "корова",
+  "tr": "İnek"
+ },
+ "Crab": {
+  "qid": "Q16033394",
+  "en": "crab"
+ },
+ "Crocodile": {
+  "qid": "Q43169",
+  "tr": "Timsahgiller",
+  "uk": "Справжні крокодили",
+  "en": "Crocodile"
+ },
+ "Cucumber": {
+  "qid": "Q23425",
+  "uk": "огірок звичайний",
+  "tr": "salatalık",
+  "en": "Cucumis sativus"
+ },
+ "Deer": {
+  "qid": "Q23390",
+  "uk": "оленеві",
+  "tr": "geyik",
+  "en": "Cervidae"
+ },
+ "Dog": {
+  "qid": "Q144",
+  "en": "dog",
+  "tr": "köpek",
+  "uk": "пес свійський"
+ },
+ "Dolphin": {
+  "qid": "Q7369",
+  "en": "dolphin",
+  "tr": "Yunus",
+  "uk": "дельфіни"
+ },
+ "Donkey": {
+  "qid": "Q19707",
+  "uk": "віслюк",
+  "tr": "eşek",
+  "en": "donkey"
+ },
+ "Duck": {
+  "qid": "Q3736439",
+  "en": "duck",
+  "tr": "ördek",
+  "uk": "качки"
+ },
+ "Eagle": {
+  "qid": "Q2092297",
+  "en": "eagle",
+  "tr": "kartal",
+  "uk": "Справжні орли"
+ },
+ "Egg": {
+  "qid": "Q17147",
+  "en": "egg",
+  "tr": "Yumurta",
+  "uk": "яйце"
+ },
+ "Eggplant": {
+  "qid": "Q7540",
+  "tr": "patlıcan",
+  "uk": "баклажан"
+ },
+ "Elephant": {
+  "qid": "Q7378",
+  "tr": "fil",
+  "uk": "слон",
+  "en": "elephant"
+ },
+ "Fig": {
+  "qid": "Q36146",
+  "tr": "incir",
+  "uk": "Інжир",
+  "en": "Ficus carica"
+ },
+ "Fish": {
+  "qid": "Q152",
+  "en": "fish",
+  "tr": "balık",
+  "uk": "риби"
+ },
+ "Flour": {
+  "qid": "Q36465",
+  "tr": "un",
+  "uk": "борошно",
+  "en": "flour"
+ },
+ "Fox": {
+  "qid": "Q8331",
+  "en": "fox",
+  "tr": "tilki",
+  "uk": "лисиця"
+ },
+ "Frog": {
+  "qid": "Q53636",
+  "en": "Anura",
+  "tr": "Kuyruksuz kurbağalar",
+  "uk": "безхвості"
+ },
+ "Fruit": {
+  "qid": "Q3314483",
+  "uk": "фрукт",
+  "en": "fruit",
+  "tr": "meyve"
+ },
+ "Garlic": {
+  "qid": "Q23400",
+  "uk": "часник",
+  "tr": "Sarımsak",
+  "en": "Allium sativum"
+ },
+ "Giraffe": {
+  "qid": "Q862089",
+  "en": "giraffe",
+  "uk": "жирафа",
+  "tr": "zürafa"
+ },
+ "Goat": {
+  "qid": "Q2934",
+  "en": "goat",
+  "tr": "Keçi",
+  "uk": "козел свійський"
+ },
+ "Goose": {
+  "qid": "Q16529344",
+  "en": "goose",
+  "tr": "kaz",
+  "uk": "гуска"
+ },
+ "Grape": {
+  "qid": "Q10978",
+  "en": "grape",
+  "tr": "üzüm",
+  "uk": "виноград"
+ },
+ "Hazelnut": {
+  "qid": "Q578307",
+  "uk": "ліщинні горіхи",
+  "en": "hazelnut",
+  "tr": "orman fındığı"
+ },
+ "Hedgehog": {
+  "qid": "Q6120",
+  "en": "hedgehog",
+  "uk": "Erinaceinae",
+  "tr": "kirpi"
+ },
+ "Honey": {
+  "qid": "Q10987",
+  "en": "honey",
+  "tr": "bal",
+  "uk": "мед"
+ },
+ "Horse": {
+  "qid": "Q726",
+  "en": "horse",
+  "tr": "At",
+  "uk": "кінь свійський"
+ },
+ "Ice cream": {
+  "qid": "Q13233",
+  "en": "ice cream",
+  "tr": "dondurma",
+  "uk": "морозиво"
+ },
+ "Jam": {
+  "qid": "Q1269",
+  "en": "jam",
+  "tr": "reçel",
+  "uk": "джем"
+ },
+ "Juice": {
+  "qid": "Q8492",
+  "en": "juice",
+  "tr": "meyve/sebze suyu",
+  "uk": "сік"
+ },
+ "Lemon": {
+  "qid": "Q500",
+  "en": "Citrus × limon",
+  "tr": "limon",
+  "uk": "лимон"
+ },
+ "Lion": {
+  "qid": "Q140",
+  "tr": "aslan",
+  "uk": "лев",
+  "en": "lion"
+ },
+ "Mandarin orange": {
+  "qid": "Q125337",
+  "tr": "mandalina",
+  "uk": "мандарин",
+  "en": "Citrus reticulata"
+ },
+ "Manti": {
+  "qid": "Q237946",
+  "en": "Manti"
+ },
+ "Meat": {
+  "qid": "Q10990",
+  "en": "meat",
+  "tr": "et",
+  "uk": "м’ясо"
+ },
+ "Meatball": {
+  "qid": "Q4831844",
+  "en": "meatball",
+  "uk": "коттбуллар",
+  "tr": "köfte"
+ },
+ "Melon": {
+  "qid": "Q5881191",
+  "en": "melon",
+  "tr": "kavun",
+  "uk": "баштанні культури"
+ },
+ "Milk": {
+  "qid": "Q8495",
+  "en": "milk",
+  "tr": "süt",
+  "uk": "молоко"
+ },
+ "Monkey": {
+  "qid": "Q1367",
+  "en": "monkey",
+  "uk": "мавпи",
+  "tr": "maymun"
+ },
+ "Mouse": {
+  "qid": "Q2751034",
+  "en": "mouse",
+  "uk": "миша"
+ },
+ "Octopus": {
+  "qid": "Q40152",
+  "tr": "ahtapot",
+  "uk": "восьминіг",
+  "en": "Octopoda"
+ },
+ "Olive": {
+  "qid": "Q1621080",
+  "en": "olive",
+  "uk": "маслина (плід)",
+  "tr": "zeytin"
+ },
+ "Onion": {
+  "qid": "Q23485",
+  "uk": "цибуля ріпчаста",
+  "tr": "soğan",
+  "en": "onion"
+ },
+ "Orange": {
+  "qid": "Q2028096",
+  "en": "Orange",
+  "tr": "Orange",
+  "uk": "Orange"
+ },
+ "Parrot": {
+  "qid": "Q31431",
+  "en": "parrot",
+  "uk": "папугоподібні",
+  "tr": "papağan"
+ },
+ "Pasta": {
+  "qid": "Q178",
+  "en": "pasta",
+  "tr": "makarna",
+  "uk": "макаронні вироби"
+ },
+ "Pea": {
+  "qid": "Q25237",
+  "tr": "bezelye",
+  "uk": "горох посівний",
+  "en": "Pisum sativum"
+ },
+ "Peach": {
+  "qid": "Q13189",
+  "en": "Prunus persica",
+  "tr": "şeftali",
+  "uk": "персик"
+ },
+ "Pear": {
+  "qid": "Q434",
+  "en": "Pyrus",
+  "tr": "Armut",
+  "uk": "груша"
+ },
+ "Penguin": {
+  "qid": "Q9147",
+  "en": "penguin",
+  "uk": "пінгвіни",
+  "tr": "Penguen"
+ },
+ "Pepper": {
+  "qid": "Q980700",
+  "en": "Pepper",
+  "uk": "Перець"
+ },
+ "Pig": {
+  "qid": "Q787",
+  "en": "pig",
+  "tr": "Evcil domuz",
+  "uk": "свиня свійська"
+ },
+ "Pilaf": {
+  "qid": "Q485796",
+  "en": "pilaf",
+  "tr": "pilav",
+  "uk": "плов"
+ },
+ "Pineapple": {
+  "qid": "Q1493",
+  "en": "Ananas comosus",
+  "tr": "ananas",
+  "uk": "ананас"
+ },
+ "Plum": {
+  "qid": "Q12372598",
+  "en": "plum",
+  "tr": "erik",
+  "uk": "слива"
+ },
+ "Pomegranate": {
+  "qid": "Q13188",
+  "en": "pomegranate",
+  "tr": "Nar",
+  "uk": "гранат звичайний"
+ },
+ "Potato": {
+  "qid": "Q10998",
+  "en": "potato",
+  "tr": "patates",
+  "uk": "картопля"
+ },
+ "Rabbit": {
+  "qid": "Q9394",
+  "en": "rabbit",
+  "tr": "Ada tavşanı",
+  "uk": "кролі"
+ },
+ "Rice": {
+  "qid": "Q5090",
+  "en": "rice",
+  "tr": "pirinç",
+  "uk": "рис"
+ },
+ "Rooster": {
+  "qid": "Q2216236",
+  "en": "rooster",
+  "uk": "півень",
+  "tr": "horoz"
+ },
+ "Salad": {
+  "qid": "Q9266",
+  "en": "salad",
+  "tr": "Salata",
+  "uk": "салат"
+ },
+ "Salt": {
+  "qid": "Q11254",
+  "en": "table salt",
+  "tr": "yemek tuzu",
+  "uk": "кухонна сіль"
+ },
+ "Shark": {
+  "qid": "Q7372",
+  "en": "shark",
+  "tr": "Köpekbalığı",
+  "uk": "акули"
+ },
+ "Sheep": {
+  "qid": "Q7368",
+  "en": "sheep",
+  "tr": "Ovis aries",
+  "uk": "вівця"
+ },
+ "Simit": {
+  "qid": "Q903997",
+  "en": "simit",
+  "tr": "simit",
+  "uk": "Симіт"
+ },
+ "Snake": {
+  "qid": "Q2102",
+  "en": "snake",
+  "tr": "yılan",
+  "uk": "змії"
+ },
+ "Soup": {
+  "qid": "Q41415",
+  "tr": "çorba",
+  "uk": "суп",
+  "en": "soup"
+ },
+ "Spinach": {
+  "qid": "Q81464",
+  "tr": "Ispanak",
+  "uk": "шпинат городній",
+  "en": "Spinacia oleracea"
+ },
+ "Squirrel": {
+  "qid": "Q9482",
+  "en": "squirrel",
+  "tr": "Sincap",
+  "uk": "вивіркові"
+ },
+ "Stork": {
+  "qid": "Q28507",
+  "tr": "Ciconia",
+  "en": "stork",
+  "uk": "лелекові"
+ },
+ "Strawberry": {
+  "qid": "Q13158",
+  "en": "strawberry",
+  "uk": "полуниці садові",
+  "tr": "çilek"
+ },
+ "Sugar": {
+  "qid": "Q11002",
+  "en": "sugar",
+  "tr": "şeker",
+  "uk": "цукор"
+ },
+ "Tea": {
+  "qid": "Q6097",
+  "en": "tea",
+  "tr": "çay",
+  "uk": "чай"
+ },
+ "Tiger": {
+  "qid": "Q19939",
+  "en": "tiger",
+  "tr": "Kaplan",
+  "uk": "тигр"
+ },
+ "Tomato": {
+  "qid": "Q23501",
+  "uk": "помідор",
+  "tr": "Domates",
+  "en": "tomato"
+ },
+ "Turtle": {
+  "qid": "Q223044",
+  "en": "Testudines",
+  "tr": "Kaplumbağa",
+  "uk": "черепахи"
+ },
+ "Vegetable": {
+  "qid": "Q11004",
+  "en": "vegetable",
+  "tr": "sebze",
+  "uk": "овочі"
+ },
+ "Walnut": {
+  "qid": "Q208021",
+  "tr": "ceviz",
+  "uk": "горіх волоський",
+  "en": "walnut"
+ },
+ "Water": {
+  "qid": "Q283",
+  "en": "water",
+  "tr": "su",
+  "uk": "вода"
+ },
+ "Watermelon": {
+  "qid": "Q17507129",
+  "tr": "karpuz",
+  "uk": "Кавун",
+  "en": "watermelon"
+ },
+ "Wolf": {
+  "qid": "Q18498",
+  "tr": "kurt",
+  "uk": "вовк",
+  "en": "grey wolf"
+ },
+ "Yogurt": {
+  "qid": "Q13317",
+  "en": "yogurt",
+  "tr": "yoğurt",
+  "uk": "йогурт"
+ },
+ "Zebra": {
+  "qid": "Q32789",
+  "uk": "зебра",
+  "tr": "zebra",
+  "en": "zebra"
+ }
+}

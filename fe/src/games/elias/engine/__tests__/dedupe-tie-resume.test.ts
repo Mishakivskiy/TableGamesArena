@@ -32,8 +32,8 @@ describe("no duplicate words within a game", () => {
   });
 });
 
-describe("tie-break sudden death", () => {
-  it("enters sudden death when totals tie after last round", () => {
+describe("tie after last round", () => {
+  it("goes to RESULT as a draw (no sudden death)", () => {
     const packs = testPacks();
     const started = startWith(
       { format: "1v1", players: [["A"], ["B"]], drawingEnabled: false },
@@ -42,7 +42,6 @@ describe("tie-break sudden death", () => {
     );
     let game = started.game;
     const d = started.deps;
-    // Jump to last round summary with equal scores
     game = {
       ...game,
       roundIndex: game.rounds.length - 1,
@@ -61,49 +60,9 @@ describe("tie-break sudden death", () => {
       packs,
     });
     game = result.game;
-    expect(game.sudden).toBeTruthy();
-    // beginSuddenDeath starts a hand-off for first team
-    expect(game.phase).toBe("HAND_OFF");
-    expect(game.turn?.card?.revealed).toBe(false);
-  });
-
-  it("resolves when exactly one team guesses", () => {
-    const packs = testPacks();
-    let { game, deps: d } = startWith(
-      { format: "1v1", players: [["A"], ["B"]], drawingEnabled: false },
-      packs,
-      "tie2",
-    );
-    game = {
-      ...game,
-      roundIndex: game.rounds.length - 1,
-      phase: "ROUND_SUMMARY",
-      scoreLog: [],
-      teams: [
-        { ...game.teams[0], score: 5 },
-        { ...game.teams[1], score: 5 },
-      ],
-    };
-    d = { ...d, random: createSeededRandom(game.seed, game.rngCounter), packs };
-    game = run(game, { type: "continue" }, d);
-    d = { ...d, random: createSeededRandom(game.seed, game.rngCounter) };
-
-    // Team 0 word
-    game = run(game, { type: "handOffAck" }, d);
-    game = run(game, { type: "ready", now: 50_000_000 }, d);
-    game = run(game, { type: "reveal", now: 50_000_000 }, d);
-    game = run(game, { type: "guessed", now: 50_000_100 }, d);
-    d = { ...d, random: createSeededRandom(game.seed, game.rngCounter) };
-
-    // Team 1 word — miss
-    expect(game.phase).toBe("HAND_OFF");
-    game = run(game, { type: "handOffAck" }, d);
-    game = run(game, { type: "ready", now: 50_001_000 }, d);
-    game = run(game, { type: "reveal", now: 50_001_000 }, d);
-    game = run(game, { type: "notGuessed", now: 50_001_100 }, d);
-
+    expect(game.sudden).toBeUndefined();
     expect(game.phase).toBe("RESULT");
-    expect(game.teams[0].score).toBeGreaterThan(game.teams[1].score);
+    expect(totals(game)).toEqual([0, 0]);
   });
 });
 

@@ -45,22 +45,19 @@ describe("R5 twenty-two flow", () => {
 
     const team = game.turn!.teamIndex;
     game = run(game, { type: "guessed", now: t0 + 1000 }, deps);
-    expect(game.phase).toBe("WORD_DONE");
-    expect(game.teams[team].score).toBe(1);
-
-    game = run(game, { type: "nextWord" }, deps);
+    // Auto-advances to the next WORD_HIDDEN (no WORD_DONE / next tap).
     expect(game.phase).toBe("WORD_HIDDEN");
     expect(game.turn?.wordIndex).toBe(1);
+    expect(game.teams[team].score).toBe(1);
 
     game = run(game, { type: "reveal", now: t0 + 2000 }, deps);
     game = run(game, { type: "tick", now: t0 + 2000 + 22_000 }, deps);
-    expect(game.phase).toBe("WORD_DONE");
+    expect(game.phase).toBe("WORD_HIDDEN");
+    expect(game.turn?.wordIndex).toBe(2);
     expect(game.turn?.results.at(-1)?.outcome).toBe("NOT_GUESSED");
 
-    game = run(game, { type: "nextWord" }, deps);
     game = run(game, { type: "reveal", now: t0 + 3000 }, deps);
     game = run(game, { type: "guessed", now: t0 + 3100 }, deps);
-    game = run(game, { type: "nextWord" }, deps);
     expect(game.phase).toBe("TURN_REVIEW");
     expect(game.turn?.results).toHaveLength(3);
     expect(game.teams[team].score).toBe(2);
@@ -84,7 +81,7 @@ describe("R5 twenty-two flow", () => {
 });
 
 describe("drawing round — shared 111s clock", () => {
-  it("one turn timer; many words; hold-next keeps the clock", () => {
+  it("one turn timer; guessed → WORD_HIDDEN → reveal (like R5)", () => {
     const packs = testPacks();
     let { game, deps } = startWith(
       { format: "1v1", players: [["A"], ["B"]], drawingEnabled: true },
@@ -117,19 +114,27 @@ describe("drawing round — shared 111s clock", () => {
     expect(game.turn?.endsAt).toBe(endsAt);
 
     const team = game.turn!.teamIndex;
-    game = run(game, { type: "guessed", now: t0 + 5000 }, deps);
-    expect(game.phase).toBe("WORD_DONE");
+    const afterGuess = applyAndSyncCounter(
+      game,
+      { type: "guessed", now: t0 + 5000 },
+      deps,
+    );
+    expect(afterGuess.effects.some((e) => e.kind === "clearCanvas")).toBe(true);
+    game = afterGuess.game;
+    expect(game.phase).toBe("WORD_HIDDEN");
+    expect(game.turn?.wordIndex).toBe(1);
+    expect(game.turn?.endsAt).toBe(endsAt);
+    expect(game.turn?.card).toBeNull();
     expect(game.teams[team].score).toBe(2);
 
-    const next = applyAndSyncCounter(game, { type: "nextWord" }, deps);
-    expect(next.effects.some((e) => e.kind === "clearCanvas")).toBe(true);
-    expect(next.game.phase).toBe("WORD_HIDDEN");
-    expect(next.game.turn?.wordIndex).toBe(1);
-    expect(next.game.turn?.endsAt).toBe(endsAt);
-
-    game = next.game;
     game = run(game, { type: "reveal", now: t0 + 6000 }, deps);
+    expect(game.phase).toBe("WORD_ACTIVE");
+    expect(game.turn?.card).toBeTruthy();
+    expect(game.turn?.endsAt).toBe(endsAt);
+
     game = run(game, { type: "guessed", now: t0 + 7000 }, deps);
+    expect(game.phase).toBe("WORD_HIDDEN");
+    expect(game.turn?.wordIndex).toBe(2);
     expect(game.teams[team].score).toBe(4);
     expect(game.turn?.results).toHaveLength(2);
   });

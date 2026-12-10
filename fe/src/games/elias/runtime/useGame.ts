@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   applyAndSyncCounter,
+  buildRoundPlan,
   createLobbyGame,
   createSeededRandom,
   reconcileGameWithPacks,
@@ -181,6 +182,16 @@ export function useGame(): UseGameResult {
           { type: "configure", settings },
           { now: performance.now(), random, packs: {} },
         ).game;
+      }
+      // Belt-and-suspenders: plan must match settings.roundCounts after configure.
+      {
+        const plan = buildRoundPlan(lobby.settings);
+        if (
+          plan.length !== lobby.rounds.length ||
+          plan.some((r, i) => r.kind !== lobby.rounds[i]?.kind)
+        ) {
+          lobby = { ...lobby, rounds: plan };
+        }
       }
 
       const firstPackId = lobby.rounds[0]?.packId;

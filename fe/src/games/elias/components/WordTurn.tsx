@@ -4,12 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useT } from "@/shared/i18n";
 import type { Entry, RoundKind, Turn } from "../engine";
 import { DrawingCanvas, type DrawingCanvasHandle } from "./DrawingCanvas";
-import { HoldButton } from "./HoldButton";
 import { entryLabel, formatSigned, nowMs, type EliasDispatch } from "./helpers";
 import { TimerBar } from "./TimerBar";
-
-const REVEAL_HOLD_MS = 300;
-const NEXT_HOLD_MS = 300;
 /** Drawing round: the word is shown to the drawer for this long, then the canvas takes over. */
 const DRAWER_WORD_MS = 4000;
 
@@ -74,6 +70,10 @@ export function WordTurn({
     return () => clearTimeout(id);
   }, [introActive, activeEntryId]);
 
+  useEffect(() => {
+    setPeeking(false);
+  }, [activeEntryId, phase]);
+
   // Drawing hides the word behind the canvas except for the intro and while peeking.
   const wordOverlay = introActive || (isDrawing && phase === "WORD_ACTIVE" && peeking);
   const showWord =
@@ -116,14 +116,13 @@ export function WordTurn({
           <p className="notice">{t("elias.word.drawerOnly")}</p>
         ) : null}
         <div className="elias-actions">
-          <HoldButton
+          <button
+            type="button"
             className="btn elias-btn-big"
-            holdMs={REVEAL_HOLD_MS}
-            onHold={() => dispatch({ type: "reveal", now: nowMs() })}
+            onClick={() => dispatch({ type: "reveal", now: nowMs() })}
           >
             {isDrawing ? t("elias.word.showWord") : t("elias.word.reveal")}
-            <small>{t("elias.word.revealHold")}</small>
-          </HoldButton>
+          </button>
         </div>
       </div>
     );
@@ -215,16 +214,10 @@ export function WordTurn({
           <button
             type="button"
             className={`btn secondary elias-peek ${peeking ? "is-peeking" : ""}`}
-            onPointerDown={(e) => {
-              e.preventDefault();
-              setPeeking(true);
-            }}
-            onPointerUp={() => setPeeking(false)}
-            onPointerLeave={() => setPeeking(false)}
-            onPointerCancel={() => setPeeking(false)}
-            onContextMenu={(e) => e.preventDefault()}
+            aria-pressed={peeking}
+            onClick={() => setPeeking((v) => !v)}
           >
-            {t("elias.word.peek")}
+            {peeking ? t("elias.word.peekHide") : t("elias.word.peek")}
           </button>
         </div>
       ) : null}
@@ -247,22 +240,15 @@ export function WordTurn({
               {guessedLabel}
             </button>
           </>
-        ) : isDrawing && unlimitedWords ? (
-          <HoldButton
-            className="btn elias-btn-big"
-            holdMs={NEXT_HOLD_MS}
-            onHold={() => dispatch({ type: "nextWord" })}
-          >
-            {t("elias.word.nextHold")}
-            <small>{t("elias.word.revealHold")}</small>
-          </HoldButton>
         ) : (
           <button
             type="button"
             className="btn elias-btn-big"
             onClick={() => dispatch({ type: "nextWord" })}
           >
-            {isLastWord ? t("elias.word.finishTurn") : t("elias.word.next")}
+            {isLastWord || (isDrawing && unlimitedWords)
+              ? t("elias.word.finishTurn")
+              : t("elias.word.next")}
           </button>
         )}
       </div>

@@ -8,6 +8,8 @@ import {
   sitePasswordConfigured,
 } from "@/shared/auth/siteGate";
 
+const PUBLIC_GAME_PATHS = ["/games/elias", "/games/who-am-i"] as const;
+
 export async function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
@@ -18,16 +20,17 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Elias is a public single-device PWA: gate must not wrap /games/elias, or
-  // iOS "Add to Home Screen" scrapes the password page (wrong title/icon).
+  // Single-device PWAs (Elias, Who Am I) are public: the gate must not wrap
+  // them, or iOS "Add to Home Screen" scrapes the password page (wrong title/icon).
   const gateExempt =
     pathname === SITE_GATE_PATH ||
     pathname.startsWith("/api/gate") ||
     pathname.startsWith("/auth/callback") ||
     pathname.startsWith("/_next") ||
     pathname === "/favicon.ico" ||
-    pathname === "/games/elias" ||
-    pathname.startsWith("/games/elias/");
+    PUBLIC_GAME_PATHS.some(
+      (base) => pathname === base || pathname.startsWith(`${base}/`),
+    );
 
   if (sitePasswordConfigured() && !gateExempt) {
     const cookie = request.cookies.get(SITE_GATE_COOKIE)?.value;
@@ -44,6 +47,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|icons/|images/|sounds/|games/elias(?:/|$)).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icons/|images/|sounds/|games/elias(?:/|$)|games/who-am-i(?:/|$)).*)",
   ],
 };

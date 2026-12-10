@@ -16,8 +16,8 @@ UK_ATTR = ["PULS CEFR profile of Ukrainian vocabulary (Synchak et al., 2025), CC
            "Borodin & Turkevych A1/A2 lexical minimum, CC BY 4.0 (as published on uavocab.org)"]
 used = {}          # lemma -> round (build-time disjointness for UK nouns)
 report = collections.OrderedDict()
-def pack(rid, round_no, lang, name, entries, **extra):
-    d = {"id": rid, "version": VERSION, "lang": lang, "round": round_no, "name": name, "generatedAt": TODAY, "entries": entries, **extra}
+def pack(rid, round_no, lang, name, entries, version=None, **extra):
+    d = {"id": rid, "version": version or VERSION, "lang": lang, "round": round_no, "name": name, "generatedAt": TODAY, "entries": entries, **extra}
     json.dump(d, open(P / f"{rid}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     report[rid] = {"entries": len(entries), "bytes": (P / f"{rid}.json").stat().st_size}
     return d
@@ -97,7 +97,7 @@ if pf.exists():
     ent = [{"id": f"wd:{r['qid']}", "name_uk": r["name_uk"], "first_uk": r["first_uk"], "last_uk": r["last_uk"], "name_en": r["name_en"], "wikidata": r["qid"], "sitelinks": int(r["sitelinks"]),
             "occupation": r["occupation"].split("|") if r["occupation"] else [], "country": r["country"].split("|") if r["country"] else [], "born": r["born"], "died": r["died"],
             "scope": r["scope"], "flags": [f for f in r["flags"].split() if f]} for r in ppl]
-    pack("elias-r3-people", 3, "uk", "Famous people", ent, license="Wikidata: CC0 (data); selection signal: English Wikipedia Vital Articles lists (names only)",
+    pack("elias-r3-people", 3, "uk", "Famous people", ent, version="1.1.0", license="Wikidata: CC0 (data); selection signal: English Wikipedia Vital Articles lists (names only)",
          attribution=["Wikidata (CC0 1.0)"], needsReview=True, rule="Both first name and surname must be guessed.")
     report["elias-r3-people"]["without_flags"] = sum(1 for e in ent if not e["flags"])
     report["elias-r3-people"]["by_scope"] = dict(collections.Counter(e["scope"] for e in ent))

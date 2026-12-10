@@ -2,7 +2,6 @@
 
 import { useT } from "@/shared/i18n";
 import type { Entry, RoundRules, Turn } from "../engine";
-import { HoldButton } from "./HoldButton";
 import {
   formatSigned,
   isPersonEntry,
@@ -11,8 +10,6 @@ import {
   type EliasDispatch,
 } from "./helpers";
 import { TimerBar } from "./TimerBar";
-
-const FORBIDDEN_HOLD_MS = 400;
 
 type TimedTurnProps = {
   round: RoundRules;
@@ -39,7 +36,6 @@ export function TimedTurn({
   const lastOutcome = turn.results[turn.results.length - 1]?.outcome;
   const part = turn.card?.part;
   const isPeople = round.special === "PEOPLE_BOTH_PARTS";
-  const isTaboo = round.special === "TABOO_FORBIDDEN";
   const disabled = !turn.card;
 
   const togglePart = (which: "first" | "last") => {
@@ -117,7 +113,7 @@ export function TimedTurn({
 
         {entry && isTabooEntry(entry) ? (
           <ul className="elias-taboo-forbidden" aria-label={t("elias.turn.forbiddenWords")}>
-            {entry.forbidden.map((word) => (
+            {(turn.card?.forbiddenShown ?? entry.forbidden).map((word) => (
               <li key={word}>{word}</li>
             ))}
           </ul>
@@ -148,20 +144,6 @@ export function TimedTurn({
           </button>
         )}
       </div>
-
-      {isTaboo ? (
-        <HoldButton
-          className="elias-forbidden-btn"
-          holdMs={FORBIDDEN_HOLD_MS}
-          disabled={disabled}
-          onHold={() => dispatch({ type: "forbidden", now: nowMs() })}
-        >
-          {t("elias.turn.forbidden", {
-            points: formatSigned(round.points.forbidden ?? -1),
-          })}
-          <small>{t("elias.turn.forbiddenHold")}</small>
-        </HoldButton>
-      ) : null}
 
       {canUndo ? (
         <button

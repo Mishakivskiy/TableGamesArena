@@ -1,10 +1,18 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useT } from "@/shared/i18n";
 import {
   ALL_ROUND_KINDS,
-  DEFAULT_ENABLED_ROUNDS,
+  DEFAULT_ROUND_REPEAT,
+  DEFAULT_TABOO_FORBIDDEN,
+  MAX_ROUND_COUNT,
+  MAX_TABOO_FORBIDDEN,
+  MIN_TABOO_FORBIDDEN,
+  buildRoundPlan,
+  defaultRoundCounts,
+  enabledRoundsFromCounts,
+  normalizeRoundCounts,
   type DifficultyShift,
   type RoundKind,
   type Settings,
@@ -14,11 +22,91 @@ import type { SavedEnvelope } from "../storage/save";
 import { InstallPrompt } from "./InstallPrompt";
 import { roundI18nPrefix, teamClass } from "./helpers";
 
+/**
+ * Range drafts while dragging; commits only on pointer up / keyboard.
+ * Uses a ref for “dragging” so the first onChange after pointerdown
+ * cannot commit and reflow the party-plan text mid-gesture.
+ */
+function RoundCountRange({
+  value,
+  max,
+  disabled,
+  onCommit,
+  label,
+}: {
+  value: number;
+  max: number;
+  disabled?: boolean;
+  onCommit: (value: number) => void;
+  label: string;
+}) {
+  const draggingRef = useRef(false);
+  const [dragging, setDragging] = useState(false);
+  const [draft, setDraft] = useState(value);
+
+  useEffect(() => {
+    if (!draggingRef.current) setDraft(value);
+  }, [value]);
+
+  const shown = dragging ? draft : value;
+
+  return (
+    <div className="elias-round-slider-control">
+      <div className="elias-round-slider-live">
+        <span className="elias-round-slider-value" aria-hidden>
+          {shown}
+        </span>
+      </div>
+      <label>
+        <span className="sr-only">{label}</span>
+        <input
+          type="range"
+          min={0}
+          max={max}
+          step={1}
+          value={shown}
+          disabled={disabled}
+          onPointerDown={() => {
+            draggingRef.current = true;
+            setDragging(true);
+            setDraft(value);
+          }}
+          onChange={(e) => {
+            const n = Number(e.target.value);
+            setDraft(n);
+            // Keyboard / a11y only — never commit during a pointer drag.
+            if (!draggingRef.current) onCommit(n);
+          }}
+          onPointerUp={(e) => {
+            const n = Number((e.target as HTMLInputElement).value);
+            draggingRef.current = false;
+            setDragging(false);
+            onCommit(n);
+          }}
+          onPointerCancel={() => {
+            draggingRef.current = false;
+            setDragging(false);
+            setDraft(value);
+          }}
+        />
+      </label>
+      <span className="elias-round-slider-ticks" aria-hidden>
+        {Array.from({ length: max + 1 }, (_, n) => (
+          <span key={n}>{n}</span>
+        ))}
+      </span>
+    </div>
+  );
+}
+
 type LobbyProps = {
   pendingResume: SavedEnvelope | null;
+  /** When set (after back from intro), hydrate the form from these settings. */
+  restoreSettings?: Settings | null;
   onStart: (settings: Partial<Settings>) => void | Promise<void>;
   onResume: () => void | Promise<void>;
   onDiscard: () => void;
+  onBackToMenu: () => void;
   starting?: boolean;
   error?: string | null;
 };
@@ -43,38 +131,85 @@ function resize(names: string[], size: number): string[] {
   return Array.from({ length: size }, (_, i) => names[i] ?? "");
 }
 
+function playersFromSettings(
+  settings: Settings,
+  format: TeamFormat,
+): [string[], string[]] {
+  const size = sizeOf(format);
+  const a = (settings.players[0] ?? []).slice(0, size);
+  const b = (settings.players[1] ?? []).slice(0, size);
+  return [resize(a, size), resize(b, size)];
+}
+
 export function Lobby({
   pendingResume,
+  restoreSettings = null,
   onStart,
   onResume,
   onDiscard,
+  onBackToMenu,
   starting = false,
   error,
 }: LobbyProps) {
   const t = useT();
-  const [format, setFormat] = useState<TeamFormat>("2v2");
-  const [teamNames, setTeamNames] = useState<[string, string]>([
-    t("elias.lobby.defaultTeam0"),
-    t("elias.lobby.defaultTeam1"),
+  const [format, setFormat] = useState<TeamFormat>(
+    () => restoreSettings?.format ?? "2v2",
+  );
+  const [teamNames, setTeamNames] = useState<[string, string]>(() => [
+    restoreSettings?.teamNames[0] || t("elias.lobby.defaultTeam0"),
+    restoreSettings?.teamNames[1] || t("elias.lobby.defaultTeam1"),
   ]);
-  const [players, setPlayers] = useState<[string[], string[]]>([
-    ["", ""],
-    ["", ""],
-  ]);
-  const [enabledRounds, setEnabledRounds] = useState<RoundKind[]>([
-    ...DEFAULT_ENABLED_ROUNDS,
-  ]);
-  const [difficulty, setDifficulty] = useState<DifficultyShift>(0);
-  const [muted, setMuted] = useState(false);
+  const [players, setPlayers] = useState<[string[], string[]]>(() =>
+    restoreSettings
+      ? playersFromSettings(restoreSettings, restoreSettings.format ?? "2v2")
+      : [
+          ["", ""],
+          ["", ""],
+        ],
+  );
+  const [roundCounts, setRoundCounts] = useState<Record<RoundKind, number>>(
+    () =>
+      restoreSettings
+        ? normalizeRoundCounts(
+            restoreSettings.roundCounts,
+            restoreSettings.enabledRounds,
+            restoreSettings.drawingEnabled,
+          )
+        : defaultRoundCounts(),
+  );
+  const [difficulty, setDifficulty] = useState<DifficultyShift>(
+    () => restoreSettings?.difficultyShift ?? 0,
+  );
+  const [tabooForbiddenCount, setTabooForbiddenCount] = useState(
+    () => restoreSettings?.tabooForbiddenCount ?? DEFAULT_TABOO_FORBIDDEN,
+  );
+  const [muted, setMuted] = useState(
+    () => !(restoreSettings?.sound ?? true),
+  );
 
-  function toggleRound(kind: RoundKind) {
-    setEnabledRounds((prev) => {
-      if (prev.includes(kind)) {
-        if (prev.length <= 1) return prev;
-        return ALL_ROUND_KINDS.filter((k) => prev.includes(k) && k !== kind);
-      }
-      return ALL_ROUND_KINDS.filter((k) => prev.includes(k) || k === kind);
+  function setRoundCount(kind: RoundKind, value: number) {
+    const next = Math.max(0, Math.min(MAX_ROUND_COUNT, Math.floor(value)));
+    setRoundCounts((prev) => {
+      const totalOthers = ALL_ROUND_KINDS.reduce(
+        (sum, k) => sum + (k === kind ? 0 : prev[k] ?? 0),
+        0,
+      );
+      // Keep at least one round in the party — ×1 alone is allowed.
+      if (next === 0 && totalOthers === 0) return prev;
+      return { ...prev, [kind]: next };
     });
+  }
+
+  function onlyThisRound(kind: RoundKind) {
+    setRoundCounts(() => {
+      const next = { ...defaultRoundCounts([]) };
+      next[kind] = 1;
+      return next;
+    });
+  }
+
+  function applyStandardParty() {
+    setRoundCounts(defaultRoundCounts());
   }
 
   function changeFormat(next: TeamFormat) {
@@ -100,12 +235,27 @@ export function Lobby({
     players[0].length === size &&
     players[1].length === size &&
     players.every((team) => team.every((name) => name.trim().length > 0));
-  const roundsValid = enabledRounds.length > 0;
+  const enabledRounds = enabledRoundsFromCounts(roundCounts);
+  const partyPlan = buildRoundPlan({
+    roundCounts,
+    enabledRounds,
+    drawingEnabled: enabledRounds.includes("DRAWING"),
+  });
+  const roundsValid = partyPlan.length > 0;
   const canStart = namesValid && roundsValid && !starting;
+  // One-line summary under the sliders (not above) so text changes don't shove the ranges.
+  const partyPlanLabel =
+    partyPlan.length === 0
+      ? t("elias.lobby.partyPlanEmpty")
+      : ALL_ROUND_KINDS.filter((k) => (roundCounts[k] ?? 0) > 0)
+          .map((k) => `${t(`${roundI18nPrefix(k)}.name`)} ×${roundCounts[k]}`)
+          .join(" · ");
 
   function submit(e: FormEvent) {
     e.preventDefault();
     if (!canStart) return;
+    // Plain copy so start always gets explicit 0/N per kind (no sparse partials).
+    const countsPayload = { ...roundCounts };
     void onStart({
       format,
       teamNames: [
@@ -116,8 +266,10 @@ export function Lobby({
         players[0].map((n) => n.trim()),
         players[1].map((n) => n.trim()),
       ],
-      enabledRounds,
-      drawingEnabled: enabledRounds.includes("DRAWING"),
+      roundCounts: countsPayload,
+      enabledRounds: enabledRoundsFromCounts(countsPayload),
+      drawingEnabled: (countsPayload.DRAWING ?? 0) > 0,
+      tabooForbiddenCount,
       difficultyShift: difficulty,
       sound: !muted,
       vibration: !muted,
@@ -128,6 +280,13 @@ export function Lobby({
     const saved = pendingResume.game;
     return (
       <div className="elias-lobby">
+        <button
+          type="button"
+          className="btn secondary elias-back-menu"
+          onClick={onBackToMenu}
+        >
+          {t("elias.lobby.backToMenu")}
+        </button>
         <div className="elias-panel elias-resume">
           <h1>{t("elias.lobby.resumeTitle")}</h1>
           <p className="muted">
@@ -173,6 +332,13 @@ export function Lobby({
 
   return (
     <form className="elias-lobby" onSubmit={submit}>
+      <button
+        type="button"
+        className="btn secondary elias-back-menu"
+        onClick={onBackToMenu}
+      >
+        {t("elias.lobby.backToMenu")}
+      </button>
       <InstallPrompt />
       <div className="elias-panel stack">
         <h1>{t("elias.lobby.title")}</h1>
@@ -257,40 +423,104 @@ export function Lobby({
         <fieldset className="elias-fieldset">
           <legend>{t("elias.lobby.rounds")}</legend>
           <p className="muted elias-hint">{t("elias.lobby.roundsHint")}</p>
-          <div className="elias-round-checks">
+          <div className="elias-party-presets">
+            <button
+              type="button"
+              className="btn secondary"
+              onClick={applyStandardParty}
+            >
+              {t("elias.lobby.presetStandard", { n: DEFAULT_ROUND_REPEAT })}
+            </button>
+          </div>
+          <div className="elias-round-sliders">
             {ALL_ROUND_KINDS.map((kind, index) => {
-              const checked = enabledRounds.includes(kind);
+              const count = roundCounts[kind] ?? 0;
               return (
-                <label key={kind} className="elias-toggle">
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    disabled={checked && enabledRounds.length === 1}
-                    onChange={() => toggleRound(kind)}
-                  />
-                  <span>
+                <div key={kind} className="elias-round-slider">
+                  <div className="elias-round-slider-head">
                     <span className="elias-round-check-title">
                       {t("elias.lobby.roundN", { n: index + 1 })}{" "}
                       {t(`${roundI18nPrefix(kind)}.name`)}
                     </span>
-                    {kind === "DRAWING" ? (
-                      <small className="muted">
-                        {" "}
-                        {t("elias.lobby.drawingHint")}
-                      </small>
-                    ) : null}
-                    {kind === "TURKISH" ? (
-                      <small className="muted">
-                        {" "}
-                        {t("elias.lobby.turkishHint")}
-                      </small>
-                    ) : null}
-                  </span>
-                </label>
+                    <button
+                      type="button"
+                      className="btn secondary elias-only-this"
+                      onClick={() => onlyThisRound(kind)}
+                    >
+                      {t("elias.lobby.onlyThis")}
+                    </button>
+                  </div>
+                  {kind === "DRAWING" ? (
+                    <small className="muted">{t("elias.lobby.drawingHint")}</small>
+                  ) : null}
+                  {kind === "TURKISH" ? (
+                    <small className="muted">{t("elias.lobby.turkishHint")}</small>
+                  ) : null}
+                  <RoundCountRange
+                    value={count}
+                    max={MAX_ROUND_COUNT}
+                    label={t("elias.lobby.roundCountLabel", {
+                      n: index + 1,
+                      name: t(`${roundI18nPrefix(kind)}.name`),
+                    })}
+                    onCommit={(n) => setRoundCount(kind, n)}
+                  />
+                </div>
               );
             })}
           </div>
+          <p className="elias-party-plan" aria-live="polite">
+            <strong>
+              {t("elias.lobby.partyPlan", { total: partyPlan.length })}
+            </strong>
+            <span className="elias-party-plan-detail muted">
+              {" "}
+              · {partyPlanLabel}
+            </span>
+          </p>
         </fieldset>
+
+        {(roundCounts.TABOO ?? 0) > 0 ? (
+          <fieldset className="elias-fieldset">
+            <legend>{t("elias.lobby.tabooWords")}</legend>
+            <p className="muted elias-hint">{t("elias.lobby.tabooWordsHint")}</p>
+            <div className="elias-round-slider">
+              <div className="elias-round-slider-head">
+                <span className="elias-round-check-title">
+                  {t("elias.lobby.tabooWordsLabel")}
+                </span>
+                <span className="elias-round-slider-value" aria-hidden>
+                  {tabooForbiddenCount}
+                </span>
+              </div>
+              <label className="elias-round-slider-control">
+                <span className="sr-only">
+                  {t("elias.lobby.tabooWordsLabel")}
+                </span>
+                <input
+                  type="range"
+                  min={MIN_TABOO_FORBIDDEN}
+                  max={MAX_TABOO_FORBIDDEN}
+                  step={1}
+                  value={tabooForbiddenCount}
+                  onChange={(e) =>
+                    setTabooForbiddenCount(Number(e.target.value))
+                  }
+                />
+                <span className="elias-round-slider-ticks" aria-hidden>
+                  {Array.from(
+                    {
+                      length: MAX_TABOO_FORBIDDEN - MIN_TABOO_FORBIDDEN + 1,
+                    },
+                    (_, i) => (
+                      <span key={i}>{MIN_TABOO_FORBIDDEN + i}</span>
+                    ),
+                  )}
+                </span>
+              </label>
+            </div>
+          </fieldset>
+        ) : null}
 
         <label className="elias-toggle">
           <input
@@ -317,7 +547,9 @@ export function Lobby({
           className="btn elias-btn-big"
           disabled={!canStart}
         >
-          {starting ? t("elias.lobby.starting") : t("elias.lobby.start")}
+          {starting
+            ? t("elias.lobby.starting")
+            : t("elias.lobby.startWithCount", { total: partyPlan.length })}
         </button>
       </div>
     </form>

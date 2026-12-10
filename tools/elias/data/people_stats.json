@@ -1,26 +1,26 @@
 {
  "raw_rows": 2519,
  "unique_candidates_with_uk_label_and_names": 1595,
- "kept": 835,
+ "kept": 790,
  "by_scope": {
-  "world": 724,
-  "ua": 111
+  "world": 694,
+  "ua": 96
  },
- "with_flags": 67,
+ "with_flags": 16,
  "flag_counts": {
-  "controversial": 16,
-  "ru-state": 12,
-  "ru": 51,
-  "sensitive": 5
+  "controversial": 15,
+  "sensitive": 4
  },
- "clean_default": 806,
+ "clean_default": 774,
  "excluded_by_reason": {
   "sitelinks < 30": 334,
   "name is not exactly two Cyrillic words": 425,
-  "duplicate name": 1
+  "duplicate name": 1,
+  "russian": 45
  },
  "thresholds": {
   "ua": 30,
   "world": 70
- }
+ },
+ "russians_removed": 45
 }

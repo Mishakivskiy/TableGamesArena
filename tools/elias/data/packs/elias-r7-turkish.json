@@ -1,0 +1,889 @@
+{
+ "id": "elias-r7-turkish",
+ "version": "1.0.0",
+ "lang": "tr",
+ "round": 7,
+ "name": "Для Юлі: Turkish A1 nouns (animals, food)",
+ "generatedAt": "2026-12-07",
+ "entries": [
+  {
+   "id": "tr:kedi",
+   "text": "kedi",
+   "uk": "кіт",
+   "en": "cat",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "wikidata"
+   ],
+   "wikidata": "Q146"
+  },
+  {
+   "id": "tr:köpek",
+   "text": "köpek",
+   "uk": "собака",
+   "en": "dog",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "wikidata"
+   ],
+   "wikidata": "Q144"
+  },
+  {
+   "id": "tr:kuş",
+   "text": "kuş",
+   "uk": "птах",
+   "en": "bird",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q5113"
+  },
+  {
+   "id": "tr:balık",
+   "text": "balık",
+   "uk": "риба",
+   "en": "fish",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "wikidata"
+   ],
+   "wikidata": "Q152"
+  },
+  {
+   "id": "tr:at",
+   "text": "at",
+   "uk": "кінь",
+   "en": "horse",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q726"
+  },
+  {
+   "id": "tr:inek",
+   "text": "inek",
+   "uk": "корова",
+   "en": "cow",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun"
+   ],
+   "wikidata": "Q11748378"
+  },
+  {
+   "id": "tr:koyun",
+   "text": "koyun",
+   "uk": "вівця",
+   "en": "sheep",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation"
+   ],
+   "wikidata": "Q7368"
+  },
+  {
+   "id": "tr:keçi",
+   "text": "keçi",
+   "uk": "коза",
+   "en": "goat",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q2934"
+  },
+  {
+   "id": "tr:tavuk",
+   "text": "tavuk",
+   "uk": "курка",
+   "en": "chicken",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q780"
+  },
+  {
+   "id": "tr:ördek",
+   "text": "ördek",
+   "uk": "качка",
+   "en": "duck",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q3736439"
+  },
+  {
+   "id": "tr:fare",
+   "text": "fare",
+   "uk": "миша",
+   "en": "mouse",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation"
+   ],
+   "wikidata": "Q2751034"
+  },
+  {
+   "id": "tr:tavşan",
+   "text": "tavşan",
+   "uk": "кролик",
+   "en": "rabbit",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation"
+   ],
+   "wikidata": "Q9394"
+  },
+  {
+   "id": "tr:aslan",
+   "text": "aslan",
+   "uk": "лев",
+   "en": "lion",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q140"
+  },
+  {
+   "id": "tr:kaplan",
+   "text": "kaplan",
+   "uk": "тигр",
+   "en": "tiger",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q19939"
+  },
+  {
+   "id": "tr:fil",
+   "text": "fil",
+   "uk": "слон",
+   "en": "elephant",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q7378"
+  },
+  {
+   "id": "tr:maymun",
+   "text": "maymun",
+   "uk": "мавпа",
+   "en": "monkey",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q1367"
+  },
+  {
+   "id": "tr:ayı",
+   "text": "ayı",
+   "uk": "ведмідь",
+   "en": "bear",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun"
+   ],
+   "wikidata": "Q11788"
+  },
+  {
+   "id": "tr:kurt",
+   "text": "kurt",
+   "uk": "вовк",
+   "en": "wolf",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q18498"
+  },
+  {
+   "id": "tr:tilki",
+   "text": "tilki",
+   "uk": "лисиця",
+   "en": "fox",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q8331"
+  },
+  {
+   "id": "tr:yılan",
+   "text": "yılan",
+   "uk": "змія",
+   "en": "snake",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q2102"
+  },
+  {
+   "id": "tr:kurbağa",
+   "text": "kurbağa",
+   "uk": "жаба",
+   "en": "frog",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation"
+   ],
+   "wikidata": "Q53636"
+  },
+  {
+   "id": "tr:kaplumbağa",
+   "text": "kaplumbağa",
+   "uk": "черепаха",
+   "en": "turtle",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q223044"
+  },
+  {
+   "id": "tr:arı",
+   "text": "arı",
+   "uk": "бджола",
+   "en": "bee",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q7391"
+  },
+  {
+   "id": "tr:kelebek",
+   "text": "kelebek",
+   "uk": "метелик",
+   "en": "butterfly",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q11946202"
+  },
+  {
+   "id": "tr:zürafa",
+   "text": "zürafa",
+   "uk": "жирафа",
+   "en": "giraffe",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q862089"
+  },
+  {
+   "id": "tr:papağan",
+   "text": "papağan",
+   "uk": "папуга",
+   "en": "parrot",
+   "category": "animals",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q31431"
+  },
+  {
+   "id": "tr:elma",
+   "text": "elma",
+   "uk": "яблуко",
+   "en": "apple",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q89"
+  },
+  {
+   "id": "tr:armut",
+   "text": "armut",
+   "uk": "груша",
+   "en": "pear",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q434"
+  },
+  {
+   "id": "tr:muz",
+   "text": "muz",
+   "uk": "банан",
+   "en": "banana",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q503"
+  },
+  {
+   "id": "tr:portakal",
+   "text": "portakal",
+   "uk": "апельсин",
+   "en": "orange",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation"
+   ],
+   "wikidata": "Q2028096"
+  },
+  {
+   "id": "tr:limon",
+   "text": "limon",
+   "uk": "лимон",
+   "en": "lemon",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q500"
+  },
+  {
+   "id": "tr:üzüm",
+   "text": "üzüm",
+   "uk": "виноград",
+   "en": "grapes",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "wikidata"
+   ],
+   "wikidata": "Q10978"
+  },
+  {
+   "id": "tr:çilek",
+   "text": "çilek",
+   "uk": "полуниця",
+   "en": "strawberry",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q13158"
+  },
+  {
+   "id": "tr:kiraz",
+   "text": "kiraz",
+   "uk": "черешня",
+   "en": "cherry",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q196"
+  },
+  {
+   "id": "tr:karpuz",
+   "text": "karpuz",
+   "uk": "кавун",
+   "en": "watermelon",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q17507129"
+  },
+  {
+   "id": "tr:domates",
+   "text": "domates",
+   "uk": "помідор",
+   "en": "tomato",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q23501"
+  },
+  {
+   "id": "tr:patates",
+   "text": "patates",
+   "uk": "картопля",
+   "en": "potato",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q10998"
+  },
+  {
+   "id": "tr:soğan",
+   "text": "soğan",
+   "uk": "цибуля",
+   "en": "onion",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q23485"
+  },
+  {
+   "id": "tr:havuç",
+   "text": "havuç",
+   "uk": "морква",
+   "en": "carrot",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q81"
+  },
+  {
+   "id": "tr:salatalık",
+   "text": "salatalık",
+   "uk": "огірок",
+   "en": "cucumber",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q23425"
+  },
+  {
+   "id": "tr:biber",
+   "text": "biber",
+   "uk": "перець",
+   "en": "pepper",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation"
+   ],
+   "wikidata": "Q980700"
+  },
+  {
+   "id": "tr:ekmek",
+   "text": "ekmek",
+   "uk": "хліб",
+   "en": "bread",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q7802"
+  },
+  {
+   "id": "tr:peynir",
+   "text": "peynir",
+   "uk": "сир",
+   "en": "cheese",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q10943"
+  },
+  {
+   "id": "tr:süt",
+   "text": "süt",
+   "uk": "молоко",
+   "en": "milk",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "wikidata"
+   ],
+   "wikidata": "Q8495"
+  },
+  {
+   "id": "tr:yumurta",
+   "text": "yumurta",
+   "uk": "яйце",
+   "en": "egg",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "wikidata"
+   ],
+   "wikidata": "Q17147"
+  },
+  {
+   "id": "tr:bal",
+   "text": "bal",
+   "uk": "мед",
+   "en": "honey",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q10987"
+  },
+  {
+   "id": "tr:şeker",
+   "text": "şeker",
+   "uk": "цукор",
+   "en": "sugar",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "wikidata"
+   ],
+   "wikidata": "Q11002"
+  },
+  {
+   "id": "tr:tuz",
+   "text": "tuz",
+   "uk": "сіль",
+   "en": "salt",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun"
+   ],
+   "wikidata": "Q11254"
+  },
+  {
+   "id": "tr:çorba",
+   "text": "çorba",
+   "uk": "суп",
+   "en": "soup",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q41415"
+  },
+  {
+   "id": "tr:dondurma",
+   "text": "dondurma",
+   "uk": "морозиво",
+   "en": "ice cream",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "enwiktionary-translation-table",
+    "enwiktionary-uk-translation",
+    "wikidata"
+   ],
+   "wikidata": "Q13233"
+  },
+  {
+   "id": "tr:çay",
+   "text": "çay",
+   "uk": "чай",
+   "en": "tea",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "wikidata"
+   ],
+   "wikidata": "Q6097"
+  },
+  {
+   "id": "tr:kahve",
+   "text": "kahve",
+   "uk": "кава",
+   "en": "coffee",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "wikidata"
+   ],
+   "wikidata": "Q8486"
+  },
+  {
+   "id": "tr:su",
+   "text": "su",
+   "uk": "вода",
+   "en": "water",
+   "category": "food",
+   "cefr": "A1",
+   "level": "A1",
+   "flags": [],
+   "sources": [
+    "enwiktionary-turkish-noun",
+    "wikidata"
+   ],
+   "wikidata": "Q283"
+  }
+ ],
+ "pos": "noun",
+ "tier": "a1",
+ "license": "CC BY-SA 4.0 (English Wiktionary: Turkish entries and translation tables) + CC0 1.0 (Wikidata labels)",
+ "attribution": [
+  "English Wiktionary contributors, Turkish entries and English→Turkish/Ukrainian translation tables, CC BY-SA 4.0",
+  "Wikidata (CC0 1.0)"
+ ],
+ "needsReview": true,
+ "note": "hand-picked beginner Turkish nouns (no open CEFR-graded Turkish word list was used; 'A1' = very common everyday nouns, assistant judgement). Card: Turkish word big, small Ukrainian gloss for the explainer.",
+ "categories": {
+  "animals": 26,
+  "food": 27
+ }
+}

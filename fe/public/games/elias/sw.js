@@ -1,7 +1,7 @@
 /* Elias PWA service worker — scope /games/elias/
  * Bump CACHE_NAME when changing strategies so activate drops old caches.
  */
-const CACHE_NAME = "elias-pwa-v1";
+const CACHE_NAME = "elias-pwa-v5";
 const SHELL_URLS = ["/games/elias", "/games/elias?source=pwa"];
 
 self.addEventListener("install", (event) => {

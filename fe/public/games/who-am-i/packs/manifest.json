@@ -1,0 +1,215 @@
+{
+ "generatedAt": "2026-12-10",
+ "game": "who-am-i",
+ "packs": [
+  {
+   "id": "whoami-people-world",
+   "version": "1.0.0",
+   "file": "whoami-people-world.v1.0.0.json",
+   "name": "Знаменитості світу",
+   "category": "people-world",
+   "sha256": "c42157edccf498796a13596d6ba62310da1862b6dea4fde07136e4a42be8654e",
+   "bytes": 216531,
+   "gzipBytes": 43488,
+   "entries": 699
+  },
+  {
+   "id": "whoami-people-ua",
+   "version": "1.0.0",
+   "file": "whoami-people-ua.v1.0.0.json",
+   "name": "Українські зірки",
+   "category": "people-ua",
+   "sha256": "e077198269199115bd6786471bf76f0251854b00d545aa6d0ffaaa113d1d4cb9",
+   "bytes": 48375,
+   "gzipBytes": 10818,
+   "entries": 145
+  },
+  {
+   "id": "whoami-musicians",
+   "version": "1.0.0",
+   "file": "whoami-musicians.v1.0.0.json",
+   "name": "Співаки та гурти",
+   "category": "musicians",
+   "sha256": "e4bfc9d1809e993a85af0532b79451f4e936022b53bb5c7f22acdf53af8e696f",
+   "bytes": 68263,
+   "gzipBytes": 13660,
+   "entries": 259
+  },
+  {
+   "id": "whoami-athletes",
+   "version": "1.0.0",
+   "file": "whoami-athletes.v1.0.0.json",
+   "name": "Спортсмени",
+   "category": "athletes",
+   "sha256": "cf8c00afa830b09c5aa7b9bac1551f7ba36cdc6860ff559ebe184533cdc6f8ba",
+   "bytes": 78531,
+   "gzipBytes": 15394,
+   "entries": 264
+  },
+  {
+   "id": "whoami-films",
+   "version": "1.0.0",
+   "file": "whoami-films.v1.0.0.json",
+   "name": "Фільми",
+   "category": "films",
+   "sha256": "672f4d2a13215382f5498e0ec5cba6245eab6a23365ad1cb92825ee11ccb80b7",
+   "bytes": 176894,
+   "gzipBytes": 36686,
+   "entries": 688
+  },
+  {
+   "id": "whoami-series",
+   "version": "1.0.0",
+   "file": "whoami-series.v1.0.0.json",
+   "name": "Серіали",
+   "category": "series",
+   "sha256": "c72483ab522860e56825a1e3e48146184c207761d1e1c902f563eafd56eff73f",
+   "bytes": 82223,
+   "gzipBytes": 17907,
+   "entries": 330
+  },
+  {
+   "id": "whoami-cartoons",
+   "version": "1.0.0",
+   "file": "whoami-cartoons.v1.0.0.json",
+   "name": "Мультфільми та мультгерої",
+   "category": "cartoons",
+   "sha256": "913f7588ad2332c922b6920c331e48c60c04307c989cc5dc8356d156b6537145",
+   "bytes": 84749,
+   "gzipBytes": 16388,
+   "entries": 298
+  },
+  {
+   "id": "whoami-characters",
+   "version": "1.0.0",
+   "file": "whoami-characters.v1.0.0.json",
+   "name": "Вигадані персонажі",
+   "category": "characters",
+   "sha256": "465bcaf826473ce7595f5f3605348416c80fa40e546bd9768bdaca0c20608887",
+   "bytes": 31090,
+   "gzipBytes": 7592,
+   "entries": 122
+  },
+  {
+   "id": "whoami-games",
+   "version": "1.0.0",
+   "file": "whoami-games.v1.0.0.json",
+   "name": "Відеоігри",
+   "category": "games",
+   "sha256": "e0b4c7cd2704ac858a60d88aa12a894d36acc313bd10df743b5051d5624727f1",
+   "bytes": 52193,
+   "gzipBytes": 9370,
+   "entries": 215
+  },
+  {
+   "id": "whoami-songs",
+   "version": "1.0.0",
+   "file": "whoami-songs.v1.0.0.json",
+   "name": "Пісні",
+   "category": "songs",
+   "sha256": "2e1b5797fbcf19f2aaf159d004c143ab27ae1dddd1c4b3b0a49eb3396ee00002",
+   "bytes": 31121,
+   "gzipBytes": 7620,
+   "entries": 147
+  },
+  {
+   "id": "whoami-brands",
+   "version": "1.0.0",
+   "file": "whoami-brands.v1.0.0.json",
+   "name": "Бренди",
+   "category": "brands",
+   "sha256": "7d06da522743719578c79d313795b1173368f83a544b2fe131c4082f6e43a21c",
+   "bytes": 60830,
+   "gzipBytes": 13227,
+   "entries": 275
+  },
+  {
+   "id": "whoami-clubs",
+   "version": "1.0.0",
+   "file": "whoami-clubs.v1.0.0.json",
+   "name": "Спортивні клуби",
+   "category": "clubs",
+   "sha256": "01d6105a5f4d6c0e1f89a8864a3f6963d767bf0034c62ae345e62735dfb822bc",
+   "bytes": 20148,
+   "gzipBytes": 4938,
+   "entries": 84
+  },
+  {
+   "id": "whoami-places",
+   "version": "1.0.0",
+   "file": "whoami-places.v1.0.0.json",
+   "name": "Місця та країни",
+   "category": "places",
+   "sha256": "fff27bab65b4e9a3db4755edad9e0933ca42df00cdce3e85caad18305bd16057",
+   "bytes": 133392,
+   "gzipBytes": 26621,
+   "entries": 519
+  },
+  {
+   "id": "whoami-food",
+   "version": "1.0.0",
+   "file": "whoami-food.v1.0.0.json",
+   "name": "Їжа та напої",
+   "category": "food",
+   "sha256": "02565f1c38c95aaf6ef118e522ddd970fca78c06946ec3612a44d477897e28f7",
+   "bytes": 59288,
+   "gzipBytes": 12818,
+   "entries": 255
+  },
+  {
+   "id": "whoami-animals",
+   "version": "1.0.0",
+   "file": "whoami-animals.v1.0.0.json",
+   "name": "Тварини",
+   "category": "animals",
+   "sha256": "aa3d087ab7add1d75c66b54979668daf620ca65719486f9cbcba355e3bd99ff4",
+   "bytes": 76298,
+   "gzipBytes": 15864,
+   "entries": 330
+  },
+  {
+   "id": "whoami-objects",
+   "version": "1.0.0",
+   "file": "whoami-objects.v1.0.0.json",
+   "name": "Речі та предмети",
+   "category": "objects",
+   "sha256": "7efb2269832621b184394b1f887ae7e926638d3c9b8d5ed6ff71e8caa57bbd78",
+   "bytes": 74091,
+   "gzipBytes": 17220,
+   "entries": 317
+  },
+  {
+   "id": "whoami-professions",
+   "version": "1.0.0",
+   "file": "whoami-professions.v1.0.0.json",
+   "name": "Професії",
+   "category": "professions",
+   "sha256": "b435cf68ff6a4de4b6d6515e2c9382fabd4e9dc9704a8e43880e6858b05875bc",
+   "bytes": 15263,
+   "gzipBytes": 4273,
+   "entries": 56
+  },
+  {
+   "id": "whoami-memes",
+   "version": "1.0.0",
+   "file": "whoami-memes.v1.0.0.json",
+   "name": "Меми",
+   "category": "memes",
+   "sha256": "465e0b072661525aa280a42907d7a0b22394743c1335e4b9a57275cc0f2b58ef",
+   "bytes": 7499,
+   "gzipBytes": 2489,
+   "entries": 29
+  },
+  {
+   "id": "whoami-sports",
+   "version": "1.0.0",
+   "file": "whoami-sports.v1.0.0.json",
+   "name": "Види спорту",
+   "category": "sports",
+   "sha256": "b223958ba6e500a6f7af836221ac94d564690cb44cefe82452c530e40488c80f",
+   "bytes": 18196,
+   "gzipBytes": 4600,
+   "entries": 70
+  }
+ ]
+}

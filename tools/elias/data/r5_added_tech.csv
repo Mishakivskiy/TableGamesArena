@@ -1,0 +1,413 @@
+word,category,uavocab_rank,sources
+алгоритм,IT,4729,enwiktionary-topic ukwiktionary ukwikipedia
+бенчмарк,IT,12001,enwiktionary-topic ukwikipedia
+ботоферма,IT,12001,enwiktionary-topic ukwiktionary ukwikipedia
+візуалізація,IT,12001,enwiktionary-topic ukwikipedia
+декодування,IT,12001,enwiktionary-topic ukwiktionary ukwikipedia
+домен,IT,10885,enwiktionary-topic ukwiktionary ukwikipedia
+емулятор,IT,12001,ukwikipedia
+кластер,IT,12001,enwiktionary-topic ukwiktionary ukwikipedia
+компіляція,IT,12001,enwiktionary-topic ukwikipedia
+конфігурація,IT,10317,enwiktionary-topic ukwikipedia
+криптографія,IT,12001,enwiktionary-topic wikidata-discipline ukwiktionary ukwikipedia
+кібератака,IT,7127,enwiktionary-topic ukwikipedia
+кібербезпека,IT,10986,enwiktionary-topic ukwikipedia
+кібернетика,IT,12001,enwiktionary-topic wikidata-discipline ukwiktionary ukwikipedia
+кіберпростір,IT,12001,enwiktionary-topic ukwikipedia
+метадані,IT,12001,enwiktionary-topic ukwikipedia
+модем,IT,12001,enwiktionary-topic ukwikipedia
+мікропроцесор,IT,12001,enwiktionary-topic ukwikipedia
+мікросхема,IT,12001,enwiktionary-topic ukwikipedia
+накопичувач,IT,12001,enwiktionary-topic ukwiktionary
+периферія,IT,12001,enwiktionary-topic ukwikipedia
+поліморфізм,IT,12001,enwiktionary-topic ukwikipedia
+пошуковик,IT,12001,enwiktionary-topic ukwikipedia
+провайдер,IT,9988,enwiktionary-topic ukwikipedia
+програмування,IT,8569,enwiktionary-topic wikidata-discipline ukwikipedia
+процесор,IT,6480,enwiktionary-topic ukwikipedia
+робототехніка,IT,12001,enwiktionary-topic wikidata-discipline ukwikipedia
+сервер,IT,5569,enwiktionary-topic ukwikipedia
+стиснення,IT,12001,enwiktionary-topic ukwikipedia
+хакер,IT,5250,enwiktionary-topic ukwikipedia
+чипсет,IT,12001,enwiktionary-topic ukwikipedia
+шифрування,IT,12001,enwiktionary-topic ukwikipedia
+індексація,IT,12001,enwiktionary-topic ukwikipedia
+інтерфейс,IT,9002,enwiktionary-topic ukwiktionary ukwikipedia
+ітерація,IT,12001,enwiktionary-topic ukwiktionary ukwikipedia
+аксон,biology,12001,enwiktionary-topic ukwikipedia
+антитіло,biology,8812,enwiktionary-topic ukwikipedia
+ареал,biology,9671,enwiktionary-topic ukwiktionary ukwikipedia
+біорізноманіття,biology,12001,enwiktionary-topic ukwikipedia
+біосфера,biology,12001,enwiktionary-topic ukwikipedia
+геном,biology,6792,enwiktionary-topic ukwikipedia
+геноміка,biology,12001,wikidata-discipline ukwikipedia
+генотип,biology,12001,ukwikipedia
+дендрит,biology,12001,enwiktionary-topic ukwikipedia
+еволюція,biology,6719,enwiktionary-topic ukwikipedia
+ембріон,biology,12001,enwiktionary-topic ukwikipedia
+ендемік,biology,11937,enwiktionary-topic ukwikipedia
+епігенетика,biology,12001,enwiktionary-topic ukwikipedia
+еритроцит,biology,12001,enwiktionary-topic ukwikipedia
+запилення,biology,12001,enwiktionary-topic ukwikipedia
+лейкоцит,biology,12001,enwiktionary-topic ukwikipedia
+лімфоцит,biology,12001,enwiktionary-topic ukwikipedia
+метаболізм,biology,12001,enwiktionary-topic ukwikipedia
+мутація,biology,9665,enwiktionary-topic ukwikipedia
+мікробіом,biology,12001,enwiktionary-topic ukwikipedia
+мікроорганізм,biology,12001,enwiktionary-topic ukwikipedia
+мітоз,biology,12001,enwiktionary-topic ukwikipedia
+мітохондрія,biology,12001,enwiktionary-topic ukwikipedia
+нейрон,biology,12001,enwiktionary-topic ukwikipedia
+нуклеотид,biology,12001,enwiktionary-topic ukwikipedia
+органела,biology,12001,enwiktionary-topic ukwikipedia
+планктон,biology,12001,enwiktionary-topic ukwikipedia
+популяція,biology,7575,enwiktionary-topic ukwikipedia
+рибосома,biology,12001,enwiktionary-topic ukwikipedia
+симбіоз,biology,12001,enwiktionary-topic ukwiktionary ukwikipedia
+синапс,biology,12001,enwiktionary-topic ukwikipedia
+сперматозоїд,biology,12001,enwiktionary-topic ukwikipedia
+спора,biology,12001,enwiktionary-topic ukwikipedia
+схрещування,biology,12001,enwiktionary-topic ukwikipedia
+таксономія,biology,12001,wikidata-discipline ukwikipedia
+фенотип,biology,12001,enwiktionary-topic ukwikipedia
+фермент,biology,12001,enwiktionary-topic ukwiktionary ukwikipedia
+фотосинтез,biology,12001,enwiktionary-topic ukwikipedia
+яйцеклітина,biology,12001,enwiktionary-topic ukwiktionary ukwikipedia
+адсорбція,chemistry,12001,ukwiktionary ukwikipedia
+амінокислота,chemistry,6185,enwiktionary-topic ukwiktionary ukwikipedia
+ацетон,chemistry,12001,enwiktionary-topic ukwiktionary ukwikipedia
+валентність,chemistry,12001,enwiktionary-topic ukwiktionary ukwikipedia
+вуглевод,chemistry,12001,enwiktionary-topic ukwikipedia
+вуглеводень,chemistry,10779,enwiktionary-topic ukwikipedia
+глюкоза,chemistry,12001,enwiktionary-topic ukwiktionary ukwikipedia
+гліцерин,chemistry,12001,enwiktionary-topic ukwikipedia
+графен,chemistry,12001,enwiktionary-topic ukwikipedia
+гідроксид,chemistry,12001,ukwikipedia
+дисоціація,chemistry,12001,enwiktionary-topic ukwikipedia
+дистиляція,chemistry,12001,enwiktionary-topic ukwikipedia
+електроліз,chemistry,12001,ukwikipedia
+каталіз,chemistry,12001,enwiktionary-topic ukwiktionary ukwikipedia
+каталізатор,chemistry,12001,enwiktionary-topic ukwiktionary ukwikipedia
+кислотність,chemistry,12001,enwiktionary-topic ukwiktionary ukwikipedia
+кристалізація,chemistry,12001,ukwikipedia
+крохмаль,chemistry,12001,enwiktionary-topic ukwikipedia
+лактоза,chemistry,12001,enwiktionary-topic ukwikipedia
+окиснення,chemistry,12001,enwiktionary-topic ukwikipedia
+оксид,chemistry,12001,enwiktionary ukwikipedia
+осмос,chemistry,12001,enwiktionary-topic ukwikipedia
+поліетилен,chemistry,12001,ukwikipedia
+полімер,chemistry,12001,enwiktionary-topic ukwikipedia
+поліпропілен,chemistry,12001,enwiktionary-topic ukwikipedia
+реагент,chemistry,12001,ukwikipedia
+розчинник,chemistry,12001,enwiktionary-topic ukwikipedia
+сполука,chemistry,7544,enwiktionary-topic ukwikipedia
+стероїд,chemistry,12001,enwiktionary-topic ukwikipedia
+сублімація,chemistry,12001,enwiktionary-topic ukwikipedia
+формальдегід,chemistry,12001,enwiktionary-topic ukwikipedia
+фосфат,chemistry,12001,enwiktionary-topic ukwikipedia
+фруктоза,chemistry,12001,enwiktionary-topic ukwikipedia
+холестерин,chemistry,12001,enwiktionary-topic ukwikipedia
+ціанід,chemistry,12001,enwiktionary-topic ukwiktionary ukwikipedia
+ізомер,chemistry,12001,ukwikipedia
+антициклон,earth-space,12001,enwiktionary-topic ukwiktionary ukwikipedia
+афелій,earth-space,12001,enwiktionary-topic ukwiktionary ukwikipedia
+виверження,earth-space,10428,enwiktionary ukwikipedia
+галактика,earth-space,4742,enwiktionary-topic ukwikipedia
+геодезія,earth-space,12001,wikidata-discipline ukwiktionary ukwikipedia
+геоморфологія,earth-space,12001,enwiktionary-topic wikidata-discipline ukwikipedia
+довгота,earth-space,12001,enwiktionary-topic ukwikipedia
+екватор,earth-space,12001,enwiktionary-topic ukwikipedia
+екзопланета,earth-space,12001,enwiktionary-topic ukwikipedia
+епіцентр,earth-space,6288,enwiktionary-topic ukwikipedia
+ерозія,earth-space,12001,ukwikipedia
+затемнення,earth-space,10132,enwiktionary-topic ukwikipedia
+картографія,earth-space,12001,enwiktionary-topic wikidata-discipline ukwikipedia
+квазар,earth-space,12001,ukwikipedia
+космологія,earth-space,12001,enwiktionary-topic wikidata-discipline ukwikipedia
+магма,earth-space,12001,enwiktionary-topic ukwiktionary ukwikipedia
+магнітуда,earth-space,9282,ukwikipedia
+меридіан,earth-space,12001,enwiktionary-topic ukwikipedia
+мінералогія,earth-space,12001,wikidata-discipline ukwikipedia
+наднова,earth-space,12001,enwiktionary-topic ukwikipedia
+неоліт,earth-space,12001,enwiktionary-topic ukwikipedia
+палеоліт,earth-space,12001,enwiktionary-topic ukwikipedia
+палеонтологія,earth-space,12001,enwiktionary-topic wikidata-discipline ukwikipedia
+перигелій,earth-space,12001,enwiktionary-topic ukwikipedia
+пульсар,earth-space,12001,enwiktionary-topic ukwikipedia
+рівнодення,earth-space,12001,enwiktionary-topic ukwikipedia
+сейсмологія,earth-space,12001,enwiktionary-topic ukwikipedia
+сонцестояння,earth-space,12001,enwiktionary-topic ukwiktionary ukwikipedia
+стратиграфія,earth-space,12001,wikidata-discipline ukwikipedia
+сузір’я,earth-space,7721,enwiktionary-topic ukwikipedia
+тектоніка,earth-space,12001,enwiktionary-topic ukwikipedia
+топографія,earth-space,12001,enwiktionary-topic wikidata-discipline ukwikipedia
+туманність,earth-space,12001,enwiktionary-topic ukwikipedia
+акциз,economics,7236,ukwiktionary ukwikipedia
+аудит,economics,4929,wikidata-discipline ukwikipedia
+аутсорсинг,economics,12001,enwiktionary-topic ukwikipedia
+банкрутство,economics,5110,enwiktionary-topic ukwiktionary ukwikipedia
+вексель,economics,11671,enwiktionary-topic ukwiktionary ukwikipedia
+гіперінфляція,economics,12001,enwiktionary-topic ukwikipedia
+девальвація,economics,7698,enwiktionary-topic ukwikipedia
+деномінація,economics,12001,ukwikipedia
+дефляція,economics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+дивіденд,economics,6399,ukwikipedia
+економетрія,economics,12001,wikidata-discipline ukwikipedia
+ембарго,economics,10030,enwiktionary-topic ukwikipedia
+емітент,economics,11678,ukwikipedia
+картель,economics,12001,ukwiktionary ukwikipedia
+концесія,economics,11199,ukwikipedia
+криптовалюта,economics,10545,enwiktionary-topic ukwikipedia
+ліквідність,economics,7828,ukwikipedia
+макроекономіка,economics,12001,enwiktionary-topic ukwikipedia
+монополія,economics,6443,ukwiktionary ukwikipedia
+мораторій,economics,5012,enwiktionary-topic ukwikipedia
+мікроекономіка,economics,12001,wikidata-discipline ukwikipedia
+облігація,economics,3584,ukwiktionary ukwikipedia
+олігополія,economics,12001,ukwiktionary ukwikipedia
+протекціонізм,economics,12001,ukwikipedia
+рентабельність,economics,10104,enwiktionary-topic ukwikipedia
+рецесія,economics,9735,enwiktionary-topic ukwikipedia
+сальдо,economics,9519,ukwikipedia
+собівартість,economics,6120,enwiktionary-topic ukwiktionary ukwikipedia
+субсидія,economics,3680,enwiktionary ukwikipedia
+ф’ючерс,economics,7169,ukwikipedia
+інфляція,economics,2488,enwiktionary-topic ukwikipedia
+іпотека,economics,11514,enwiktionary-topic ukwiktionary ukwikipedia
+автоматика,engineering,12001,wikidata-discipline ukwiktionary ukwikipedia
+анод,engineering,12001,ukwiktionary ukwikipedia
+барометр,engineering,12001,ukwiktionary ukwikipedia
+важіль,engineering,7087,enwiktionary ukwiktionary ukwikipedia
+гідротурбіна,engineering,12001,ukwikipedia
+гіроскоп,engineering,12001,ukwikipedia
+діод,engineering,12001,ukwikipedia
+електрод,engineering,12001,ukwikipedia
+електродвигун,engineering,12001,enwiktionary-topic ukwikipedia
+зварювання,engineering,12001,ukwikipedia
+карбюратор,engineering,12001,ukwikipedia
+катод,engineering,12001,ukwikipedia
+конвеєр,engineering,12001,enwiktionary-topic ukwikipedia
+конденсатор,engineering,12001,ukwiktionary ukwikipedia
+корозія,engineering,12001,enwiktionary ukwiktionary ukwikipedia
+літакобудування,engineering,12001,enwiktionary-topic ukwikipedia
+маятник,engineering,12001,enwiktionary-topic ukwikipedia
+мікроскоп,engineering,12001,enwiktionary-topic ukwikipedia
+міцність,engineering,8221,enwiktionary ukwikipedia
+осцилограф,engineering,12001,ukwikipedia
+поршень,engineering,12001,ukwikipedia
+підшипник,engineering,12001,ukwikipedia
+радіатор,engineering,12001,enwiktionary-topic ukwikipedia
+резистор,engineering,12001,ukwikipedia
+реле,engineering,12001,ukwikipedia
+спектрометр,engineering,12001,ukwikipedia
+спідометр,engineering,12001,enwiktionary-topic ukwikipedia
+транзистор,engineering,12001,ukwiktionary ukwikipedia
+трансформатор,engineering,12001,enwiktionary-topic ukwikipedia
+турбіна,engineering,7500,enwiktionary-topic ukwikipedia
+форсунка,engineering,12001,enwiktionary-topic ukwikipedia
+шестерня,engineering,12001,ukwikipedia
+інтерферометр,engineering,12001,enwiktionary-topic ukwikipedia
+адвокатура,law,12001,enwiktionary ukwiktionary ukwikipedia
+амністія,law,6031,enwiktionary ukwiktionary ukwikipedia
+апеляція,law,4370,enwiktionary ukwiktionary ukwikipedia
+арбітраж,law,5401,enwiktionary-topic ukwiktionary ukwikipedia
+вердикт,law,9816,enwiktionary ukwikipedia
+вето,law,6147,ukwiktionary ukwikipedia
+відповідач,law,9712,enwiktionary ukwikipedia
+екстрадиція,law,5740,enwiktionary ukwikipedia
+кадастр,law,11217,ukwiktionary ukwikipedia
+конфіскація,law,5176,enwiktionary ukwikipedia
+криміналістика,law,12001,wikidata-discipline ukwikipedia
+кримінологія,law,12001,wikidata-discipline ukwiktionary ukwikipedia
+люстрація,law,7114,enwiktionary ukwiktionary ukwikipedia
+патент,law,7818,enwiktionary ukwikipedia
+позивач,law,6845,enwiktionary-topic ukwikipedia
+позов,law,1344,enwiktionary ukwikipedia
+прецедент,law,9011,ukwiktionary ukwikipedia
+ратифікація,law,5555,enwiktionary ukwikipedia
+хартія,law,10057,enwiktionary ukwiktionary ukwikipedia
+юрисдикція,law,5958,enwiktionary ukwiktionary ukwikipedia
+імпічмент,law,4896,enwiktionary ukwiktionary ukwikipedia
+антонім,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+антропонім,linguistics,12001,enwiktionary-topic ukwikipedia
+архаїзм,linguistics,12001,enwiktionary ukwiktionary ukwikipedia
+білінгвізм,linguistics,12001,enwiktionary-topic ukwikipedia
+відмінок,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+діалектизм,linguistics,12001,ukwiktionary ukwikipedia
+дієприкметник,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+дієприслівник,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+етимологія,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+калька,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+конотація,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+лексикографія,linguistics,12001,enwiktionary-topic wikidata-discipline ukwikipedia
+лексикологія,linguistics,12001,wikidata-discipline ukwikipedia
+морфологія,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+неологізм,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+омонім,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+префікс,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+присудок,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+підмет,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+семантика,linguistics,12001,enwiktionary-topic ukwikipedia
+синтаксис,linguistics,12001,enwiktionary-topic ukwikipedia
+суржик,linguistics,12001,enwiktionary-topic ukwikipedia
+суфікс,linguistics,12001,enwiktionary ukwiktionary ukwikipedia
+топонім,linguistics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+транслітерація,linguistics,12001,enwiktionary-topic ukwikipedia
+фонетика,linguistics,12001,wikidata-discipline ukwikipedia
+фонологія,linguistics,12001,enwiktionary-topic wikidata-discipline ukwikipedia
+фразеологія,linguistics,12001,enwiktionary-topic wikidata-discipline ukwikipedia
+ідіома,linguistics,12001,enwiktionary-topic ukwikipedia
+інтонація,linguistics,12001,enwiktionary-topic ukwikipedia
+інфінітив,linguistics,12001,enwiktionary-topic ukwikipedia
+абсциса,math,12001,enwiktionary-topic ukwiktionary ukwikipedia
+аксіома,math,12001,ukwiktionary ukwikipedia
+алгебра,math,12001,ukwiktionary ukwikipedia
+арктангенс,math,12001,enwiktionary-topic ukwikipedia
+асиметрія,math,12001,enwiktionary-topic ukwiktionary ukwikipedia
+багатогранник,math,12001,enwiktionary-topic ukwiktionary ukwikipedia
+вектор,math,6926,ukwikipedia
+диференціал,math,12001,ukwikipedia
+добуток,math,12001,enwiktionary-topic ukwiktionary ukwikipedia
+діаметр,math,4137,enwiktionary-topic ukwikipedia
+дільник,math,12001,enwiktionary-topic ukwiktionary ukwikipedia
+експонента,math,12001,enwiktionary-topic ukwikipedia
+ймовірність,math,3893,enwiktionary-topic ukwikipedia
+коефіцієнт,math,3852,enwiktionary-topic ukwiktionary ukwikipedia
+континуум,math,12001,enwiktionary-topic ukwikipedia
+кореляція,math,12001,enwiktionary-topic ukwiktionary ukwikipedia
+котангенс,math,12001,enwiktionary-topic ukwiktionary ukwikipedia
+логарифм,math,12001,enwiktionary ukwiktionary ukwikipedia
+матриця,math,8240,enwiktionary-topic ukwikipedia
+медіана,math,1393,ukwikipedia
+многочлен,math,12001,enwiktionary-topic ukwikipedia
+множник,math,12001,enwiktionary-topic ukwikipedia
+нескінченність,math,12001,enwiktionary-topic ukwikipedia
+парабола,math,12001,enwiktionary-topic ukwikipedia
+паралелепіпед,math,12001,enwiktionary-topic ukwikipedia
+постулат,math,12001,enwiktionary-topic ukwiktionary ukwikipedia
+похідна,math,12001,enwiktionary-topic ukwiktionary ukwikipedia
+пропорція,math,11091,enwiktionary ukwiktionary ukwikipedia
+рівняння,math,7160,enwiktionary-topic ukwikipedia
+теорема,math,10914,enwiktionary-topic ukwikipedia
+трапеція,math,12001,enwiktionary-topic ukwikipedia
+факторіал,math,12001,enwiktionary-topic ukwikipedia
+інтеграл,math,12001,enwiktionary-topic ukwiktionary ukwikipedia
+інтерполяція,math,12001,enwiktionary-topic ukwikipedia
+адреналін,medicine,12001,enwiktionary-topic ukwiktionary ukwikipedia
+алерген,medicine,12001,enwiktionary-topic ukwiktionary ukwikipedia
+анамнез,medicine,12001,enwiktionary-topic ukwiktionary ukwikipedia
+анемія,medicine,12001,enwiktionary-topic ukwiktionary ukwikipedia
+анестезія,medicine,12001,enwiktionary-topic ukwiktionary ukwikipedia
+антибіотик,medicine,9515,enwiktionary ukwikipedia
+артрит,medicine,12001,enwiktionary-topic ukwiktionary ukwikipedia
+атеросклероз,medicine,12001,enwiktionary-topic ukwiktionary ukwikipedia
+атрофія,medicine,12001,enwiktionary-topic ukwiktionary ukwikipedia
+вакцина,medicine,1319,enwiktionary ukwiktionary ukwikipedia
+гемоглобін,medicine,12001,enwiktionary-topic ukwikipedia
+гіпоксія,medicine,12001,enwiktionary-topic ukwikipedia
+гістологія,medicine,12001,enwiktionary-topic ukwikipedia
+дофамін,medicine,12001,enwiktionary-topic ukwikipedia
+діагностика,medicine,6670,enwiktionary-topic ukwikipedia
+ендоскопія,medicine,12001,ukwikipedia
+епідеміологія,medicine,12001,enwiktionary-topic ukwikipedia
+кардіограма,medicine,12001,ukwikipedia
+мелатонін,medicine,12001,enwiktionary-topic ukwikipedia
+метастаз,medicine,12001,ukwikipedia
+невроз,medicine,12001,enwiktionary-topic ukwikipedia
+некроз,medicine,12001,enwiktionary-topic ukwikipedia
+патоген,medicine,12001,enwiktionary-topic ukwikipedia
+патологія,medicine,10563,enwiktionary-topic wikidata-discipline ukwikipedia
+плацебо,medicine,12001,enwiktionary-topic ukwikipedia
+протиотрута,medicine,12001,enwiktionary-topic ukwikipedia
+ремісія,medicine,12001,enwiktionary-topic ukwiktionary ukwikipedia
+рентгенографія,medicine,12001,enwiktionary-topic ukwikipedia
+рецидив,medicine,12001,enwiktionary-topic ukwikipedia
+серотонін,medicine,12001,enwiktionary-topic ukwikipedia
+синдром,medicine,5889,enwiktionary-topic ukwikipedia
+склероз,medicine,12001,enwiktionary-topic ukwikipedia
+токсин,medicine,12001,enwiktionary-topic ukwikipedia
+томографія,medicine,12001,ukwikipedia
+трансплантація,medicine,10685,enwiktionary-topic ukwikipedia
+тромбоз,medicine,12001,enwiktionary-topic ukwikipedia
+цитологія,medicine,12001,wikidata-discipline ukwiktionary ukwikipedia
+імунологія,medicine,12001,enwiktionary-topic wikidata-discipline ukwikipedia
+інсулін,medicine,12001,enwiktionary-topic ukwikipedia
+абсолют,philosophy,12001,enwiktionary ukwiktionary ukwikipedia
+антиномія,philosophy,12001,enwiktionary-topic ukwiktionary ukwikipedia
+гедонізм,philosophy,12001,enwiktionary-topic ukwikipedia
+герменевтика,philosophy,12001,wikidata-discipline ukwikipedia
+гносеологія,philosophy,12001,enwiktionary-topic ukwikipedia
+деконструкція,philosophy,12001,enwiktionary-topic ukwikipedia
+детермінізм,philosophy,12001,ukwikipedia
+дуалізм,philosophy,12001,ukwikipedia
+діалектика,philosophy,12001,ukwikipedia
+екзистенціалізм,philosophy,12001,enwiktionary-topic ukwikipedia
+емпіризм,philosophy,12001,ukwikipedia
+епістемологія,philosophy,12001,enwiktionary-topic ukwikipedia
+казуїстика,philosophy,12001,enwiktionary-topic ukwiktionary ukwikipedia
+логос,philosophy,12001,enwiktionary-topic ukwiktionary ukwikipedia
+матеріалізм,philosophy,12001,enwiktionary-topic ukwiktionary ukwikipedia
+метафізика,philosophy,12001,enwiktionary-topic wikidata-discipline ukwikipedia
+нігілізм,philosophy,12001,ukwiktionary ukwikipedia
+онтологія,philosophy,12001,enwiktionary-topic wikidata-discipline ukwiktionary ukwikipedia
+парадигма,philosophy,12001,enwiktionary-topic ukwikipedia
+постмодернізм,philosophy,12001,enwiktionary-topic ukwikipedia
+прагматизм,philosophy,12001,enwiktionary-topic ukwiktionary ukwikipedia
+раціоналізм,philosophy,12001,enwiktionary-topic ukwikipedia
+скептицизм,philosophy,12001,enwiktionary-topic ukwikipedia
+соліпсизм,philosophy,12001,ukwikipedia
+софізм,philosophy,12001,enwiktionary-topic ukwikipedia
+стоїцизм,philosophy,12001,ukwikipedia
+утилітаризм,philosophy,12001,ukwiktionary ukwikipedia
+феноменологія,philosophy,12001,wikidata-discipline ukwikipedia
+ідеалізм,philosophy,12001,enwiktionary-topic ukwiktionary ukwikipedia
+аеродинаміка,physics,12001,enwiktionary-topic wikidata-discipline ukwiktionary ukwikipedia
+амплітуда,physics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+антиматерія,physics,12001,enwiktionary-topic ukwikipedia
+анігіляція,physics,12001,enwiktionary-topic ukwikipedia
+балістика,physics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+випромінювання,physics,7508,enwiktionary-topic ukwikipedia
+глюон,physics,12001,enwiktionary-topic ukwikipedia
+гідравліка,physics,12001,enwiktionary-topic ukwikipedia
+гідродинаміка,physics,12001,enwiktionary-topic ukwikipedia
+дейтерій,physics,12001,enwiktionary-topic ukwikipedia
+електромагніт,physics,12001,enwiktionary-topic ukwikipedia
+ентропія,physics,12001,enwiktionary-topic ukwikipedia
+кварк,physics,12001,enwiktionary-topic ukwikipedia
+магнетизм,physics,12001,enwiktionary-topic ukwikipedia
+невагомість,physics,12001,enwiktionary-topic ukwikipedia
+нейтрино,physics,12001,enwiktionary-topic ukwikipedia
+нейтрон,physics,12001,enwiktionary-topic ukwikipedia
+обертон,physics,12001,enwiktionary-topic ukwikipedia
+плазма,physics,12001,enwiktionary-topic ukwiktionary ukwikipedia
+позитрон,physics,12001,enwiktionary-topic ukwikipedia
+полярність,physics,12001,enwiktionary-topic ukwikipedia
+прискорення,physics,6907,enwiktionary-topic ukwiktionary ukwikipedia
+резонанс,physics,8077,enwiktionary-topic ukwikipedia
+статика,physics,12001,enwiktionary-topic ukwikipedia
+термодинаміка,physics,12001,enwiktionary-topic wikidata-discipline ukwikipedia
+траєкторія,physics,10653,enwiktionary-topic ukwikipedia
+турбулентність,physics,12001,enwiktionary-topic ukwikipedia
+флуктуація,physics,12001,enwiktionary-topic ukwikipedia
+фотон,physics,12001,enwiktionary-topic ukwikipedia
+ізотоп,physics,12001,enwiktionary-topic ukwikipedia
+інерція,physics,12001,enwiktionary-topic ukwikipedia
+інтерференція,physics,12001,enwiktionary-topic ukwikipedia
+іонізація,physics,12001,enwiktionary-topic ukwikipedia
+архетип,psychology,12001,enwiktionary-topic ukwikipedia
+газлайтинг,psychology,12001,enwiktionary-topic ukwikipedia
+екстраверсія,psychology,12001,enwiktionary-topic ukwikipedia
+емпатія,psychology,12001,enwiktionary-topic ukwikipedia
+нарцисизм,psychology,12001,enwiktionary-topic ukwikipedia
+параноя,psychology,12001,enwiktionary-topic ukwikipedia
+прокрастинація,psychology,12001,enwiktionary-topic ukwikipedia
+психоз,psychology,12001,enwiktionary-topic ukwikipedia
+підсвідомість,psychology,12001,enwiktionary-topic ukwikipedia
+рефлекс,psychology,12001,enwiktionary-topic ukwiktionary ukwikipedia
+самооцінка,psychology,12001,enwiktionary-topic ukwikipedia
+темперамент,psychology,12001,enwiktionary-topic ukwiktionary ukwikipedia
+фобія,psychology,12001,enwiktionary-topic ukwikipedia
+фрустрація,psychology,12001,enwiktionary-topic ukwiktionary ukwikipedia
+інстинкт,psychology,11001,enwiktionary ukwikipedia
+інтроверсія,psychology,12001,enwiktionary-topic ukwikipedia
+інтроспекція,psychology,12001,enwiktionary-topic ukwikipedia

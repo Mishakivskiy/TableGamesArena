@@ -1,0 +1,819 @@
+qid,name,en,sitelinks,reason
+Q159,Росія,Russia,421,ru/by link
+Q184,Білорусь,Belarus,360,ru/by link
+Q302,Ісус Христос,Jesus Christ,348,grim occupation: religious leader
+Q649,Москва,Moscow,339,ru/by link
+Q352,Адольф Гітлер,Adolf Hitler,329,blocklist
+Q2831,Майкл Джексон,Michael Jackson,325,blocklist
+Q7747,Путін Володимир Володимирович,Vladimir Putin,317,citizenship RU/BY
+Q935,Ісаак Ньютон,Isaac Newton,305,grim occupation: theologian
+Q1394,Володимир Ленін,Vladimir Lenin,297,citizenship RU/BY
+Q9458,Магомет,Muhammad,293,grim occupation: prophet
+Q1757,Гельсінкі,Helsinki,293,ru/by link
+Q270,Варшава,Warsaw,289,ru/by link
+Q7243,Толстой Лев Миколайович,Leo Tolstoy,283,citizenship RU/BY
+Q855,Сталін Йосип Віссаріонович,Joseph Stalin,281,citizenship RU/BY
+Q5879,Йоганн Вольфганг фон Гете,Johann Wolfgang von Goethe,281,grim occupation: theologian
+Q9441,Сіддгартха Ґаутама,The Buddha,279,grim occupation: religious leader
+Q1899,Київ,Kyiv,277,ru/by link
+Q656,Санкт-Петербург,Saint Petersburg,273,ru/by link
+Q9554,Мартін Лютер,Martin Luther,261,grim occupation: theologian
+Q991,Достоєвський Федір Михайлович,Fyodor Dostoyevsky,258,citizenship RU/BY
+Q7186,Марія Склодовська-Кюрі,,252,citizenship RU/BY
+Q9248,Баку,Baku,250,ru/by link
+Q7200,Пушкін Олександр Сергійович,Alexander Pushkin,245,citizenship RU/BY
+Q450675,Франциск,Pope Francis,240,grim occupation: bishop
+Q5685,Чехов Антон Павлович,Anton Chekhov,240,citizenship RU/BY
+Q5816,Мао Цзедун,Mao Zedong,236,blocklist
+Q2280,Мінськ,Minsk,232,ru/by link
+Q1770,Таллінн,Tallinn,230,ru/by link
+Q994,Тбілісі,Tbilisi,229,ru/by link
+Q8018,Аврелій Августин,Augustine of Hippo,229,grim occupation: theologian
+Q3646,Краснодар,Krasnodar,226,ru/by link
+Q1520,Астана,Astana,220,ru/by link
+Q1953,Єреван,Yerevan,214,ru/by link
+Q989,Іван Павло II,John Paul II,210,grim occupation: bishop
+Q9438,Тома Аквінський,Thomas Aquinas,209,grim occupation: theologian
+Q5484,Каспійське море,Caspian Sea,207,ru/by link
+Q7327,Юрій Олексійович Гагарін,Yuri Gagarin,206,soviet-only citizenship
+Q545,Балтійське море,Baltic Sea,206,ru/by link
+Q30487,Горбачов Михайло Сергійович,Mikhail Gorbachev,204,citizenship RU/BY
+Q1268,Фридерик Шопен,Frédéric Chopin,201,citizenship RU/BY
+Q30547,Мати Тереза,Mother Teresa,201,grim occupation: nun
+Q7192,Цінь Ши Хуан-ді,Qin Shi Huang,200,blocklist
+Q2494,Бенедикт XVI,Benedict XVI,200,grim occupation: bishop
+Q7226,Жанна д'Арк,Joan of Arc,199,grim occupation: religious leader
+Q1290,Блез Паскаль,Blaise Pascal,197,grim occupation: theologian
+Q9200,Павло,Paul the Apostle,197,grim occupation: theologian
+Q7231,Роза Люксембург,Rosa Luxemburg,195,citizenship RU/BY
+Q21197,Кишинів,Chișinău,195,ru/by link
+Q269,Ташкент,Tashkent,195,ru/by link
+Q7315,Чайковський Петро Ілліч,Pyotr Ilyich Tchaikovsky,193,citizenship RU/BY
+Q7604,Леонард Ейлер,Leonhard Euler,192,citizenship RU/BY
+Q626,Волга,Volga,190,ru/by link
+Q8963,Йоганн Кеплер,Johannes Kepler,188,grim occupation: theologian
+Q23438,Ашгабат,Ashgabat,188,ru/by link
+Q8440,Уґо Чавес,Hugo Chávez,187,blocklist
+Q33391,Троцький Лев Давидович,Leon Trotsky,187,citizenship RU/BY
+Q5513,Байкал,Lake Baikal,187,ru/by link
+Q9361,Бішкек,Bishkek,187,ru/by link
+Q19878,Муаммар Каддафі,Muammar Gaddafi,186,blocklist
+Q27231,Східна Азія,East Asia,185,ru/by link
+Q8479,Петро I,Peter the Great,183,citizenship RU/BY
+Q12706,Максим Горький,Maxim Gorky,182,citizenship RU/BY
+Q39420,Сочі,Sochi,181,ru/by link
+Q9106,Менделєєв Дмитро Іванович,Dmitri Mendeleev,181,citizenship RU/BY
+Q8589,Ашока,Ashoka,180,grim occupation: monk
+Q35802,Бенедикт Спіноза,Benedictus de Spinoza,179,grim occupation: theologian
+Q1317,Осама бен Ладен,Osama bin Laden,178,grim occupation: terroris
+Q56226,Кім Чен Ин,Kim Jong-un,178,blocklist
+Q43723,Біньямін Нетаньягу,Benjamin Netanyahu,175,blocklist
+Q5187,Чечня,Chechnya,175,ru/by link
+Q6512,Серен К'єркегор,Søren Kierkegaard,173,grim occupation: theologian
+Q1316,Саддам Хусейн,Saddam Hussein,172,blocklist
+Q35314,Хрущов Микита Сергійович,Nikita Khrushchev,171,citizenship RU/BY
+Q23530,Медведєв Дмитро Анатолійович,Dmitry Medvedev,170,citizenship RU/BY
+Q17293,Далай-лама XIV,Tenzin Gyatso,170,grim occupation: monk
+Q7314,Стравінський Ігор Федорович,Igor Stravinsky,169,citizenship RU/BY
+Q78516,Нетребко Ганна Юріївна,Anna Netrebko,169,citizenship RU/BY
+Q5118,Дагестан,Dagestan,166,ru/by link
+Q5481,Татарстан,Tatarstan,165,ru/by link
+Q900,Казань,Kazan,164,ru/by link
+Q25973,Герман Гессе,Hermann Hesse,164,citizenship RU/BY
+Q6240,Гафіз,Hafez,164,grim occupation: mystic
+Q41513,Вільям Блейк,William Blake,163,grim occupation: theologian
+Q34453,Єльцин Борис Миколайович,Boris Yeltsin,162,citizenship RU/BY
+Q41117,Кім Ір Сен,Kim Il-sung,162,soviet citizenship
+Q57336,Алі Хаменеї,Ali Khamenei,162,blocklist
+Q959,Владивосток,Vladivostok,162,ru/by link
+Q5689,Аландські острови,Åland,162,ru/by link
+Q8620,Кваме Нкрума,Kwame Nkrumah,161,grim occupation: theologian
+Q34474,Солженіцин Олександр Ісайович,Aleksandr Solzhenitsyn,160,citizenship RU/BY
+Q43347,Джалаледдін Румі,Rumi,160,grim occupation: mystic
+Q8581,Салах ад-Дін,Saladin,159,blocklist
+Q883,Новосибірськ,Novosibirsk,159,ru/by link
+Q914,Волгоград,Volgograd,159,ru/by link
+Q43718,Гоголь Микола Васильович,Nikolai Gogol,158,citizenship RU/BY
+Q5710,Башкортостан,Bashkortostan,158,ru/by link
+Q25089,Вуді Аллен,Woody Allen,158,blocklist
+Q2866,Лукашенко Олександр Григорович,Alexander Lukashenka,158,citizenship RU/BY
+Q1829,Калінінград,Kaliningrad,157,ru/by link
+Q43499,Еразм Ротердамський,Erasmus,156,grim occupation: theologian
+Q33923,Петро,Saint Peter,155,grim occupation: bishop
+Q40213,Вільям Батлер Єйтс,William Butler Yeats,155,grim occupation: mystic
+Q34211,Ясір Арафат,Yasser Arafat,155,blocklist
+Q35493,Алмати,Almaty,154,ru/by link
+Q36591,Набоков Володимир Володимирович,Vladimir Nabokov,154,citizenship RU/BY
+Q6605,Саха,Sakha Republic,154,ru/by link
+Q36450,Катерина II,Catherine II of Russia,154,citizenship RU/BY
+Q8467,Умар ібн аль-Хаттаб,Umar ibn Al-Khattāb,154,grim occupation: religious leader
+Q8474,Сулейман I Пишний,Suleiman the Magnificent,154,blocklist
+Q42831,Тургенєв Іван Сергійович,Ivan Turgenev,153,citizenship RU/BY
+Q36014,Хо Ши Мін,Ho Chi Minh,153,blocklist
+Q44329,Башар аль-Ассад,Bashar al-Assad,153,blocklist
+Q10304982,Жаїр Болсонару,Jair Bolsonaro,151,blocklist
+Q887,Єкатеринбург,Yekaterinburg,150,ru/by link
+Q38511,Турку,Turku,150,ru/by link
+Q5753,Самарканд,Samarkand,149,ru/by link
+Q8003,Ейзенштейн Сергій Михайлович,Sergei Eisenstein,149,citizenship RU/BY
+Q37175,Джонні Депп,Johnny Depp,149,blocklist
+Q1749,Калінінградська область,Kaliningrad Oblast,148,ru/by link
+Q3734,Адигея,Adygea,148,ru/by link
+Q5332,Саратов,Saratov,148,ru/by link
+Q34448,Махмуд Ахмадінежад,Mahmoud Ahmadinejad,146,blocklist
+Q891,Нижній Новгород,Nizhny Novgorod,146,ru/by link
+Q4115712,Каунас,Kaunas,145,ru/by link
+Q5237,Північна Осетія,North Ossetia–Alania,145,ru/by link
+Q27645,Бакунін Михайло Олександрович,Mikhail Bakunin,144,citizenship RU/BY
+Q41223,Пастернак Борис Леонідович,Boris Pasternak,144,citizenship RU/BY
+Q5219,Інгушетія,Ingushetia,143,ru/by link
+Q908,Ростов-на-Дону,Rostov-on-Don,143,ru/by link
+Q35811,Заратуштра,Zoroaster,143,grim occupation: prophet
+Q3953,Калмикія,Kalmykia,143,ru/by link
+Q1914,Карелія,Republic of Karelia,142,ru/by link
+Q11758,Людвік Заменгоф,L. L. Zamenhof,141,citizenship RU/BY
+Q35883,Аральське море,Aral Sea,141,ru/by link
+Q58132,Ніколас Мадуро,Nicolás Maduro,141,blocklist
+Q41502,Генрик Сенкевич,Henryk Sienkiewicz,140,citizenship RU/BY
+Q41749,Йозеф Геббельс,Joseph Goebbels,140,blocklist
+Q2073,Республіка Комі,Komi Republic,140,ru/by link
+Q765165,Брежнєв Леонід Ілліч,Leonid Brezhnev,140,citizenship RU/BY
+Q10707,Роберт Мугабе,Robert Mugabe,139,blocklist
+Q676555,Франциск Ассізький,Francis of Assisi,139,grim occupation: missionary
+Q960,Тува,Tuva,139,ru/by link
+Q16574,Чан Кайші,Chiang Kai-shek,139,blocklist
+Q5971,Республіка Алтай,Altai Republic,139,ru/by link
+Q47478,Свамі Вівекананда,Swami Vivekananda,139,grim occupation: monk
+Q5267,Кабардино-Балкарія,Kabardino-Balkaria,139,ru/by link
+Q580,Лодзь,Łódź,139,ru/by link
+Q6809,Бурятія,Buryatia,139,ru/by link
+Q40811,Сухумі,Sokhumi,138,ru/by link
+Q16977,Ден Сяопін,Deng Xiaoping,138,blocklist
+Q1463,Маркос Фердинанд,Ferdinand Marcos,138,grim occupation: dictator
+Q5466,Чувашія,Chuvashia,138,ru/by link
+Q898,Омськ,Omsk,138,ru/by link
+Q894,Самара,Samara,137,ru/by link
+Q40787,Микола II,Nicholas II of Russia,137,citizenship RU/BY
+Q23873,Іван XXIII,John XXIII,137,grim occupation: bishop
+Q10665,Кім Чен Ір,Kim Jong-il,136,blocklist
+Q37577,Жан Кальвін,John Calvin,136,grim occupation: theologian
+Q5422,Удмуртія,Udmurtia,136,ru/by link
+Q915,Перм,Perm,136,ru/by link
+Q911,Уфа,Ufa,135,ru/by link
+Q29179,Франциско Франко,Francisco Franco,135,blocklist
+Q43303,Малколм Ікс,,135,grim occupation: religious leader
+Q37610,Давид Бен-Ґуріон,David Ben-Gurion,134,citizenship RU/BY
+Q38823,Рухолла Мусаві Хомейні,Ruhollah Khomeini,134,blocklist
+Q5328,Карачаєво-Черкесія,Karachay-Cherkessia,133,ru/by link
+Q44371,Терешкова Валентина Володимирівна,Valentina Tereshkova,133,citizenship RU/BY
+Q41370,Давид,David,133,blocklist
+Q42544,Томас Мор,Thomas More,133,grim occupation: theologian
+Q6585,Іркутська область,Irkutsk Oblast,133,ru/by link
+Q82925,Джозеф Конрад,Joseph Conrad,133,citizenship RU/BY
+Q13972,Тарту,Tartu,133,ru/by link
+Q155979,Олексій Навальний,,133,citizenship RU/BY
+Q1697,Московська область,Moscow Oblast,132,ru/by link
+Q3680,Краснодарський край,Krasnodar Krai,132,ru/by link
+Q39464,Пол Пот,Pol Pot,132,blocklist
+Q6576,Іркутськ,Irkutsk,132,ru/by link
+Q80440,Ахматова Анна Андріївна,Anna Akhmatova,132,citizenship RU/BY
+Q1409,Калігула,Caligula,132,blocklist
+Q5340,Мордовія,Mordovia,131,ru/by link
+Q79822,Адам Міцкевич,,131,citizenship RU/BY
+Q57371,Ільхам Алієв,Ilham Aliyev,130,soviet citizenship
+Q5446,Марій Ел,Mari El,130,ru/by link
+Q906,Челябінськ,Chelyabinsk,130,ru/by link
+Q9161,Йосип Броз Тіто,Josip Broz Tito,130,blocklist
+Q3927,Астрахань,Astrakhan,130,ru/by link
+Q6543,Хакасія,Khakassia,130,ru/by link
+Q27092,Японське море,Sea of Japan,129,ru/by link
+Q46599,Лермонтов Михайло Юрійович,Mikhail Lermontov,129,citizenship RU/BY
+Q79969,Емма Ґолдман,Emma Goldman,128,citizenship RU/BY
+Q32927,Валерій Леонтьєв,Valery Leontiev,128,citizenship RU/BY
+Q5196,Грозний,Grozny,127,ru/by link
+Q132524,Айн Ренд,Ayn Rand,127,citizenship RU/BY
+Q82110,Стівен Сіґал,Steven Seagal,127,citizenship RU/BY
+Q37278,Іван Павло I,John Paul I,127,grim occupation: bishop
+Q46602,Бунін Іван Олексійович,Ivan Bunin,127,citizenship RU/BY
+Q862,Бродський Йосип Олександрович,Joseph Brodsky,126,soviet citizenship
+Q6610,Якутськ,Yakutsk,126,ru/by link
+Q171195,Нагарджуна,Nagarjuna,125,grim occupation: monk
+Q2235,Великий Новгород,Veliky Novgorod,125,ru/by link
+Q132964,Маяковський Володимир Володимирович,Vladimir Mayakovsky,125,citizenship RU/BY
+Q42985,Павлов Іван Петрович,Ivan Pavlov,125,citizenship RU/BY
+Q4341,Приморський край,Primorsky Krai,125,ru/by link
+Q7730,Єврейська автономна область,Jewish Autonomous Oblast,125,ru/by link
+Q37333,Люблін,Lublin,124,ru/by link
+Q274334,Світлана Алексієвич,Svetlana Alexievich,123,citizenship RU/BY
+Q82409,Семюел Тейлор Колрідж,Samuel Taylor Coleridge,123,grim occupation: theologian
+Q919,Красноярськ,Krasnoyarsk,123,ru/by link
+Q4454,Хабаровськ,Khabarovsk,122,ru/by link
+Q49325,Альберт Швейцер,Albert Schweitzer,122,grim occupation: theologian
+Q43033,Десмонд Туту,Desmond Tutu,121,grim occupation: theologian
+Q43067,Генріх Гіммлер,Heinrich Himmler,121,blocklist
+Q5851,Новосибірська область,Novosibirsk Oblast,121,ru/by link
+Q7984,Чукотський автономний округ,Chukotka Autonomous Okrug,121,ru/by link
+Q374,горілка,vodka,121,ru/by link
+Q28614,Гаррі Каспаров,Garry Kasparov,121,citizenship RU/BY
+Q5752,Кропоткін Петро Олексійович,Peter Kropotkin,121,citizenship RU/BY
+Q1763,Мурманськ,Murmansk,120,ru/by link
+Q2423,Ярославль,Yaroslavl,120,ru/by link
+Q368,Августо Піночет,Augusto Pinochet,120,blocklist
+Q835,Михайло Булгаков,Mikhail Bulgakov,120,citizenship RU/BY
+Q15616276,Телеграм,,120,ru/by link
+Q42398,Михайло Шолохов,Mikhail Sholokhov,119,citizenship RU/BY
+Q3426,Воронеж,Voronezh,119,ru/by link
+Q42229,Мел Ґібсон,Mel Gibson,119,blocklist
+Q47048,Оулу,Oulu,119,ru/by link
+Q1459658,Віктор Янукович,Viktor Yanukovych,119,citizenship RU/BY
+Q80504,Ніколае Чаушеску,Nicolae Ceaușescu,119,blocklist
+Q512,Володимир Висоцький,Vladimir Vysotsky,118,soviet-only citizenship
+Q7792,Сахалін,Sakhalin,118,ru/by link
+Q5168,Махачкала,Makhachkala,118,ru/by link
+Q7996,Іван IV Грозний,Ivan the Terrible,117,blocklist
+Q45823,Баренцове море,Barents Sea,116,ru/by link
+Q2164,Ненецький автономний округ,Nenets Autonomous Okrug,115,ru/by link
+Q44071,Андропов Юрій Володимирович,Yuri Andropov,115,citizenship RU/BY
+Q6407,Ямало-Ненецький автономний округ,Yamalo-Nenets Autonomous Okrug,115,ru/by link
+Q43922,Лев XIII,Leo XIII,115,grim occupation: bishop
+Q11666,Шарапова Марія Юріївна,Maria Sharapova,114,citizenship RU/BY
+Q44725,Берингове море,Bering Sea,114,ru/by link
+Q6862,Амур,Amur River,114,ru/by link
+Q997,Сахаров Андрій Дмитрович,Andrei Sakharov,114,soviet citizenship
+Q457786,Родріго Дутерте,Rodrigo Duterte,114,blocklist
+Q57394,Назарбаєв Нурсултан Абішевич,Nursultan Nazarbayev,114,soviet citizenship
+Q75612,Ісаак Башевіс Зінґер,Isaac Bashevis Singer,114,citizenship RU/BY
+Q70991,Гільдеґарда Бінгенська,Hildegard of Bingen,114,grim occupation: nun
+Q976,Томськ,Tomsk,114,ru/by link
+Q11769,Берингова протока,Bering Strait,113,ru/by link
+Q129352,Ханкенді,Khankendi,113,ru/by link
+Q82049,Джордж Барклі,George Berkeley,113,grim occupation: theologian
+Q43105,Ельбрус,Mount Elbrus,113,ru/by link
+Q42827,Григорій I,Gregory I,113,grim occupation: monk
+Q48231,Іді Амін,Idi Amin,113,blocklist
+Q44133,Біле море,White Sea,112,ru/by link
+Q80240,Урал,Ural,112,ru/by link
+Q31628,Єсенін Сергій Олександрович,Sergei Yesenin,112,citizenship RU/BY
+Q973,Об,Ob,112,ru/by link
+Q46809,Рауль Кастро,Raúl Castro,112,blocklist
+Q46841,Лена,Lena River,112,ru/by link
+Q5627,Ульяновськ,Ulyanovsk,111,ru/by link
+Q43989,Распутін Григорій Юхимович,Grigori Rasputin,111,grim occupation: monk
+Q51552,Роман Полянський,Roman Polanski,111,blocklist
+Q15193,Олександр I,Alexander I of Russia,111,citizenship RU/BY
+Q47906,Герман Герінг,Hermann Göring,111,grim occupation: war criminal
+Q58720,Ломоносов Михайло Васильович,Mikhail Lomonosov,111,citizenship RU/BY
+Q75823,Клара Цеткін,Clara Zetkin,111,soviet citizenship
+Q6320,Ханти-Мансійський автономний округ — Югра,Khanty-Mansi Autonomous Okrug,110,ru/by link
+Q132572,Тирасполь,Tiraspol,110,ru/by link
+Q15935,Каньє Вест,Kanye West,110,blocklist
+Q1851,Архангельськ,Arkhangelsk,110,ru/by link
+Q43720,Пій IX,Pius IX,110,grim occupation: bishop
+Q80048,Аль Капоне,Al Capone,110,blocklist
+Q174880,Тереза Авільська,Teresa of Ávila,110,grim occupation: nun
+Q187447,Пабло Ескобар,Pablo Escobar,110,grim occupation: drug lord
+Q76422,Людвіг Андреас Феєрбах,Ludwig Feuerbach,110,grim occupation: theologian
+Q1229,Дон,Don,109,ru/by link
+Q41602,Охотське море,Sea of Okhotsk,109,ru/by link
+Q483512,Айседора Дункан,Isadora Duncana,109,soviet citizenship
+Q80510,Пугачова Алла Борисівна,Alla Pugacheva,109,citizenship RU/BY
+Q81126,Маньчжурія,Manchuria,109,ru/by link
+Q121180,Владислав Реймонт,Władysław Reymont,108,citizenship RU/BY
+Q124617,Жуков Георгій Костянтинович,Georgy Zhukov,108,citizenship RU/BY
+Q34628,Готгольд Ефраїм Лессінг,Gotthold Ephraim Lessing,108,grim occupation: theologian
+Q83322,Нанак,Guru Nanak,108,grim occupation: religious leader
+Q43706,Іван Золотоустий,John Chrysostom,108,grim occupation: theologian
+Q3159,Курськ,Kursk,108,ru/by link
+Q102217,Вітебськ,Vitebsk,107,ru/by link
+Q44248,Єронім Стридонський,Jerome,107,grim occupation: theologian
+Q14686,Фінська затока,Gulf of Finland,107,ru/by link
+Q2288,Твер,Tver,107,ru/by link
+Q80389,Курильські острови,Kuril Islands,107,ru/by link
+Q101054,Багаулла,Baháʼu'lláh,106,grim occupation: religious leader
+Q130734,Микола I,Nicholas I of Russia,106,citizenship RU/BY
+Q43977,Ян Гус,Jan Hus,106,grim occupation: theologian
+Q44281,Ігнатій Лойола,Ignatius of Loyola,106,grim occupation: theologian
+Q80135,Шостакович Дмитро Дмитрович,Dmitri Shostakovich,106,citizenship RU/BY
+Q5426,Іжевськ,Izhevsk,106,ru/by link
+Q5815,Тюмень,Tyumen,106,ru/by link
+Q2746,Рязань,Ryazan,106,ru/by link
+Q83171,Олександр II,Alexander II of Russia,106,citizenship RU/BY
+Q26702,Кардинал Рішельє,"Armand-Jean du Plessis, duc de Richelieu",106,grim occupation: bishop
+Q1895,Петрозаводськ,Petrozavodsk,105,ru/by link
+Q5337,Оренбург,Orenburg,105,ru/by link
+Q6014,Барнаул,Barnaul,105,ru/by link
+Q47139,Слободан Милошевич,Slobodan Milošević,105,blocklist
+Q80021,Даугавпілс,Daugavpils,105,ru/by link
+Q108316,Олександр VI,Alexander VI,104,grim occupation: theologian
+Q74881,Далянь,Dalian,104,ru/by link
+Q41239,Ціолковський Костянтин Едуардович,Konstantin Tsiolkovsky,104,citizenship RU/BY
+Q63070,Марія Магдалина,Mary Magdalene,104,grim occupation: theologian
+Q875,Абакан,Abakan,104,ru/by link
+Q4496,Мітт Ромні,Mitt Romney,104,grim occupation: missionary
+Q164765,Блок Олександр Олександрович,Alexander Blok,104,citizenship RU/BY
+Q93284,Марк Шагал,Marc Chagall,104,citizenship RU/BY
+Q112128,Хусейн ібн Алі,Husayn ibn Ali,103,grim occupation: theologian
+Q140147,Берестя,Brest,103,ru/by link
+Q33629,Карське море,Kara Sea,103,ru/by link
+Q4295,П'єр Абеляр,Peter Abelard,103,grim occupation: theologian
+Q44269,Миколай Чудотворець,Saint Nicholas,103,grim occupation: bishop
+Q5239,Владикавказ,Vladikavkaz,103,ru/by link
+Q61064,Кандінський Василь Васильович,Wassily Kandinsky,103,citizenship RU/BY
+Q106508,Жерар Депардьє,Gérard Depardieu,102,citizenship RU/BY
+Q6816,Улан-Уде,Ulan-Ude,102,ru/by link
+Q181376,Гродно,Hrodna,102,ru/by link
+Q1957,Вологда,Vologda,102,ru/by link
+Q2770,Тула,Tula,102,ru/by link
+Q155547,Йоганн Готфрид Гердер,Johann Gottfried Herder,102,grim occupation: theologian
+Q48373,Девід Лівінгстон,David Livingstone,102,grim occupation: missionary
+Q131416,Дербент,Derbent,101,ru/by link
+Q47282,Ош,Osh,101,ru/by link
+Q484292,Айтматов Чингіз Торекулович,Chingiz Aĭtmatov,101,soviet citizenship
+Q123034,Ульріх Цвінглі,Huldrych Zwingli,100,grim occupation: theologian
+Q129199,Лобачевський Микола Іванович,Nikolai Ivanovich Lobachevsky,100,citizenship RU/BY
+Q131671,Ксенофан,Xenophanes,100,grim occupation: theologian
+Q151929,Шеварднадзе Едуард Амвросійович,Eduard Shevardnadze,100,soviet citizenship
+Q174929,Тертуліан,Tertullian,100,grim occupation: theologian
+Q3490,Липецьк,Lipetsk,100,ru/by link
+Q853,Андрій Тарковський,Andrei Tarkovsky,100,citizenship RU/BY
+Q188526,Цвєтаєва Марина Іванівна,Marina Tsvetaeva,100,citizenship RU/BY
+Q183372,Альфред Норт Вайтгед,Alfred North Whitehead,100,grim occupation: theologian
+Q12735,Ян Амос Коменський,John Amos Comenius,99,grim occupation: theologian
+Q15288,Ладозьке озеро,Lake Ladoga,99,ru/by link
+Q232458,Наталія Орейро,Natalia Oreiro,99,citizenship RU/BY
+Q43689,Амвросій Медіоланський,Ambrose,99,grim occupation: theologian
+Q2678,Гомель,Gomel,99,ru/by link
+Q80413,Нова Земля,Novaya Zemlya,99,ru/by link
+Q2630,Іваново,Ivanovo,98,ru/by link
+Q7951,Петропавловськ-Камчатський,Petropavlovsk-Kamchatsky,98,ru/by link
+Q7988,Море Лаптєвих,Laptev Sea,98,ru/by link
+Q6066,Кемерово,Kemerovo,98,ru/by link
+Q43936,Вільям Оккам,William of Ockham,98,grim occupation: theologian
+Q5206,Ставрополь,Stavropol,98,ru/by link
+Q12366816,Керсті Кальюлайд,Kersti Kaljulaid,97,soviet citizenship
+Q485496,Шимкент,Shymkent,97,ru/by link
+Q1341,Тольятті,Tolyatti,97,ru/by link
+Q377,Янка Купала,Yanka Kupala,97,citizenship RU/BY
+Q885,Юзеф Пілсудський,Józef Piłsudski,97,citizenship RU/BY
+Q128102,Іртиш,Irtysh,96,ru/by link
+Q12967,Леопольд II,Leopold II of Belgium,96,blocklist
+Q2801,Брянськ,Bryansk,96,ru/by link
+Q645,Нева,Neva,96,ru/by link
+Q2143,Сиктивкар,Syktyvkar,96,ru/by link
+Q186327,Мерілін Менсон,Marilyn Manson,96,blocklist
+Q226525,Карл Шпіттелер,Carl Spitteler,96,grim occupation: theologian
+Q131240,Політковська Ганна Степанівна,Anna Politkovskaya,95,citizenship RU/BY
+Q57558,Карімов Іслам Абдуганієвич,Islam Karimov,95,soviet citizenship
+Q71910,Тетріс,,95,soviet origin
+Q159252,Чукотське море,Chukchi Sea,95,ru/by link
+Q163434,Східно-Сибірське море,East Siberian Sea,95,ru/by link
+Q167668,Лієпая,Liepāja,95,ru/by link
+Q58767,Транссибірська магістраль,Trans-Siberian railway,95,ru/by link
+Q485508,Чарлз Менсон,Charles Manson,95,grim occupation: cult leader
+Q49481,Прокоф'єв Сергій Сергійович,Sergei Prokofiev,95,citizenship RU/BY
+Q154959,Гуго Гроцій,Hugo Grotius,94,grim occupation: theologian
+Q8197,Західна Двіна,Daugava,94,ru/by link
+Q171677,Роджер Бекон,Roger Bacon,94,grim occupation: theologian
+Q43939,Ансельм Кентерберійський,Anselm of Canterbury,94,grim occupation: theologian
+Q55415,Лені Ріфеншталь,Leni Riefenstahl,94,blocklist
+Q159636,Джозеф Прістлі,Joseph Priestley,93,grim occupation: theologian
+Q93227,Римський-Корсаков Микола Андрійович,Nikolai Rimsky-Korsakov,93,citizenship RU/BY
+Q44258,Василій Великий,Basil of Caesarea,93,grim occupation: theologian
+Q184535,Ковалевська Софія Василівна,Sofia Kovalevskaya,93,citizenship RU/BY
+Q190896,Абу Ханіфа,Abū Ḥanīfa,93,grim occupation: theologian
+Q131861,Рахманінов Сергій Васильович,Sergei Rachmaninoff,92,citizenship RU/BY
+Q44265,Бенедикт Нурсійський,Benedict of Nursia,92,grim occupation: theologian
+Q76433,Єва Браун,Eva Braun,92,blocklist
+Q133063,Григорій VII,Gregory VII,92,grim occupation: monk
+Q164004,Бородін Олександр Порфирович,Alexander Borodin,92,citizenship RU/BY
+Q131487,Карл Адольф Г'єллеруп,Karl Adolph Gjellerup,91,grim occupation: theologian
+Q131674,Карпов Анатолій Євгенович,Anatoly Karpov,91,citizenship RU/BY
+Q25144,Кевін Спейсі,Kevin Spacey,91,blocklist
+Q172844,Капиця Петро Леонідович,Pyotr Kapitsa,91,citizenship RU/BY
+Q172702,Каракуми,Karakum Desert,91,ru/by link
+Q172911,Ілля Рєпін,Ilya Repin,91,citizenship RU/BY
+Q12658,Вільгельм Оствальд,Wilhelm Ostwald,90,citizenship RU/BY
+Q154232,Суворов Олександр Васильович,Alexander Suvorov,90,citizenship RU/BY
+Q172254,Мечников Ілля Ілліч,Élie Metchnikoff,90,citizenship RU/BY
+Q46420,Ібн Арабі,Ibn Arabi,90,grim occupation: theologian
+Q163900,Франциск Ксав'єр,Francis Xavier,90,grim occupation: theologian
+Q191480,Іван Крилов,Ivan Krylov,90,citizenship RU/BY
+Q273055,Р. Келлі,R. Kelly,90,blocklist
+Q132682,Мусоргський Модест Петрович,Modest Petrovich Mussorgsky,89,citizenship RU/BY
+Q44220,Андерс Беринг Брейвік,Anders Behring Breivik,89,grim occupation: terroris
+Q1618,Чарльз Ліндберг,Charles Lindbergh,89,blocklist
+Q20850503,Пригожин Євген Вікторович,Yevgeny Prigozhin,89,citizenship RU/BY
+Q57070,Густав Людвіг Герц,Gustav Ludwig Hertz,89,soviet citizenship
+Q37736,Північний Кавказ,North Caucasus,88,ru/by link
+Q44011,Григорій Богослов,Gregory of Nazianzus,88,grim occupation: theologian
+Q167828,Яшин Лев Іванович,Lev Yashin,88,soviet-only citizenship
+Q185832,Еммануїл Сведенборг,Emmanuel Swedenborg,88,grim occupation: theologian
+Q208003,Некрасов Микола Олексійович,Nikolay Nekrasov,88,citizenship RU/BY
+Q43963,Джек-Різник,Jack the Ripper,88,grim occupation: serial killer
+Q152306,Карл Густав Маннергейм,Carl Gustaf Emil Mannerheim,88,citizenship RU/BY
+Q363846,Нємцов Борис Юхимович,Boris Nemtsov,88,citizenship RU/BY
+Q104668,Гінзбург Віталій Лазарович,Vitaly Ginzburg,87,citizenship RU/BY
+Q62132,Лапландія,Sápmi,87,ru/by link
+Q18735049,Міа Халіфа,Mia Khalifa,87,grim occupation: pornographic
+Q213512,Білл Косбі,Bill Cosby,87,blocklist
+Q151874,Павлова Анна Павлівна,Anna Pavlova,87,citizenship RU/BY
+Q154269,Леонов Олексій Архипович,Alexey Leonov,87,citizenship RU/BY
+Q154938,Беда Преподобний,Bede,87,grim occupation: theologian
+Q130752,Єлизавета Петрівна,Elizabeth I of Russia,86,citizenship RU/BY
+Q131374,Алехін Олександр Олександрович,Alexander Alekhine,86,citizenship RU/BY
+Q44024,Афанасій Великий,Athanasius of Alexandria,86,grim occupation: theologian
+Q149067,Дуров Павло Валерійович,Pavel Durov,86,citizenship RU/BY
+Q30121972,Чарлі Кірк,Charlie Kirk,86,blocklist
+Q173893,Джон Вікліф,John Wycliffe,86,grim occupation: theologian
+Q49484,Станіславський Костянтин Сергійович,Constantine Stanislavsky,86,citizenship RU/BY
+Q175117,Москва,Moskva River,86,ru/by link
+Q191598,Карамзін Микола Михайлович,Nikolay Karamzin,86,citizenship RU/BY
+Q37217,Тютчев Федір Іванович,Fyodor Tyutchev,86,citizenship RU/BY
+Q130777,Малевич Казимир Северинович,Kazimir Malevich,85,citizenship RU/BY
+Q131120,Курникова Анна Сергіївна,Anna Kournikova,85,citizenship RU/BY
+Q177477,Байконур,Baikonur Cosmodrome,85,ru/by link
+Q5499,Московський метрополітен,Moscow Metro,85,ru/by link
+Q229166,Ембер Герд,Amber Heard,85,blocklist
+Q159592,Джон Непер,John Napier,85,grim occupation: theologian
+Q201221,Герцен Олександр Іванович,Alexander Herzen,85,citizenship RU/BY
+Q487125,Віктор Цой,Viktor Tsoi,85,soviet-only citizenship
+Q105180,Сожурне Трус,Sojourner Truth,84,grim occupation: religious leader
+Q127641,Вітус Беринг,Vitus Bering,84,citizenship RU/BY
+Q162737,Ангара,Angara,84,ru/by link
+Q178865,Ботвинник Михайло Мойсейович,Mikhail Botvinnik,84,citizenship RU/BY
+Q241026,Мухаммед аль-Бухарі,Muḥammad ibn Ismā‘īl al-Bukhārī,84,grim occupation: theologian
+Q477232,Актобе,Aktobe,84,ru/by link
+Q166162,Онезьке озеро,Lake Onega,84,ru/by link
+Q170472,Ориген,Origen,84,grim occupation: theologian
+Q177310,Спаський Борис Васильович,Boris Spassky,84,citizenship RU/BY
+Q190778,Центральний федеральний округ,Central Federal District,84,ru/by link
+Q166056,Джуліо Мазаріні,Cardinal Mazarin,83,grim occupation: bishop
+Q29108,Зеніт,FC Zenit Saint Petersburg,83,ru/by link
+Q185018,Земля Франца-Йосифа,Franz Josef Land,83,ru/by link
+Q188128,Абрикосов Олексій Олексійович,Alexei Abrikosov,83,citizenship RU/BY
+Q294281,Мухаммад аш-Шафії,Al-Shafi'i,83,grim occupation: theologian
+Q42904,Діма Білан,Dima Bilan,83,citizenship RU/BY
+Q373808,Худжанд,Khujand,83,ru/by link
+Q7035479,Нікол Пашинян,Nikol Pashinyan,83,soviet citizenship
+Q79082,Кама,Kama,83,ru/by link
+Q93910,Новокузнецьк,Novokuznetsk,83,ru/by link
+Q12998,Жорж Леметр,Georges Lemaître,82,grim occupation: theologian
+Q170842,Корольов Сергій Павлович,Sergei Korolev,82,citizenship RU/BY
+Q183279,Алфьоров Жорес Іванович,Zhores Alferov,82,citizenship RU/BY
+Q192885,Бєлінський Віссаріон Григорович,Vissarion Belinsky,82,citizenship RU/BY
+Q41970,П'ятигорськ,Pyatigorsk,82,ru/by link
+Q180819,Виготський Лев Семенович,Lev Vygotsky,82,citizenship RU/BY
+Q190388,Іван від Хреста,John of the Cross,82,grim occupation: mystic
+Q213550,Біллі Грем,Billy Graham,82,grim occupation: theologian
+Q172089,Ока,Oka,82,ru/by link
+Q102664,Таль Михайло Нехемійович,Mikhail Tal,81,soviet citizenship
+Q104273,Баб,Báb,81,grim occupation: religious leader
+Q194280,Г'ю Гефнер,Hugh Hefner,81,blocklist
+Q8168,Печора,Pechora,81,ru/by link
+Q95449,Магнітогорськ,Magnitogorsk,81,ru/by link
+Q106026,Арій,Arius,80,grim occupation: theologian
+Q142999,Євсевій Кесарійський,Eusebius of Caesarea,80,grim occupation: theologian
+Q491558,Ібн Таймія,Ibn Taymiyyah,80,grim occupation: theologian
+Q205162,Берлін Ісайя,Isaiah Berlin,80,citizenship RU/BY
+Q5622,Німан,Neman,80,ru/by link
+Q6319,Ісинбаєва Олена Гаджиївна,Yelena Isinbayeva,80,citizenship RU/BY
+Q76325,Філіп Меланхтон,,80,grim occupation: theologian
+Q51884,Іоанн Дамаскін,John of Damascus,80,grim occupation: theologian
+Q218960,Лоренс Стерн,Laurence Sterne,79,grim occupation: theologian
+Q78879,Колима,Kolyma,79,ru/by link
+Q192279,Толстой Олексій Миколайович,Aleksey Tolstoy,79,citizenship RU/BY
+Q43746,Бонавентура,Bonaventure,79,grim occupation: theologian
+Q102673,Газпром,Gazprom,78,ru/by link
+Q189454,Блаватська Олена Петрівна,Helena Blavatsky,78,citizenship RU/BY
+Q180636,Петросян Тигран Вартанович,Tigran Petrosian,78,soviet-only citizenship
+Q190089,Дунс Скот,John Duns Scotus,78,grim occupation: theologian
+Q1978163,Носков Микола Іванович,Nikolai Noskov,78,citizenship RU/BY
+Q182123,Іреней Ліонський,Irenaeus,78,grim occupation: theologian
+Q42063,Сюаньцзан,Xuanzang,78,grim occupation: monk
+Q61944,Семей,Semey,78,ru/by link
+Q107473,Карл Барт,Karl Barth,77,grim occupation: theologian
+Q186709,Микола Бухарін,Nikolai Bukharin,77,citizenship RU/BY
+Q213393,Джон Веслі,John Wesley,77,grim occupation: missionary
+Q271457,Купрін Олександр Іванович,Aleksandr Kuprin,77,citizenship RU/BY
+Q487439,Уральськ,Oral,77,ru/by link
+Q8187,Північна Двіна,Northern Dvina,77,ru/by link
+Q153224,Колмогоров Андрій Миколайович,Andrey Kolmogorov,77,citizenship RU/BY
+Q181728,Еліезер Бен-Єгуда,Eliezer Ben-Yehuda,77,citizenship RU/BY
+Q192331,Чернишевський Микола Гаврилович,Nikolay Chernyshevsky,77,citizenship RU/BY
+Q10118,Азаренко Вікторія Федорівна,Victoria Azarenka,76,citizenship RU/BY
+Q192273,Карелія,Karelia,76,ru/by link
+Q176371,ЦСКА,PFC CSKA Moscow,76,ru/by link
+Q18637166,Ендрю Тейт,Andrew Tate,76,blocklist
+Q152441,Януш Корчак,,76,citizenship RU/BY
+Q162548,Оскемен,Oskemen,76,ru/by link
+Q182147,Зимовий палац,Winter Palace,76,ru/by link
+Q183074,Хуана Інес де ла Крус,Sor Juana Inés,76,grim occupation: nun
+Q183002,Сургут,Surgut,76,ru/by link
+Q188883,Климент Александрійський,Clement of Alexandria,76,grim occupation: theologian
+Q297736,Євтушенко Євген Олександрович,Yevgeny Yevtushenko,76,citizenship RU/BY
+Q486545,Тараз,Taraz,76,ru/by link
+Q55207,Михалков Микита Сергійович,Nikita Mikhalkov,75,citizenship RU/BY
+Q58707,Аерофлот,Aeroflot,75,ru/by link
+Q161092,Крамник Володимир Борисович,Vladimir Kramnik,75,citizenship RU/BY
+Q175517,Норильськ,Norilsk,75,ru/by link
+Q400,Дженна Джеймсон,Jenna Jameson,75,grim occupation: pornographic
+Q174994,Бессарабія,Bessarabia,75,ru/by link
+Q84217,Нурєєв Рудольф Хаметович,Rudolf Nureyev,75,soviet citizenship
+Q182905,Плеханов Георгій Валентинович,Georgi Plekhanov,75,citizenship RU/BY
+Q185718,Колчак Олександр Васильович,Alexander Kolchak,75,citizenship RU/BY
+Q106594,Острів Врангеля,Wrangel Island,74,ru/by link
+Q312299,Малік ібн Анас,Malik ibn Anas,74,grim occupation: theologian
+Q93153,Саркісян Армен Варданович,Armen Sarkissian,74,soviet citizenship
+Q57106,Генріх Шліман,Heinrich Schliemann,74,citizenship RU/BY
+Q5281,Яндекс,Yandex,74,ru/by link
+Q204868,Замятін Євген Іванович,Yevgeny Zamyatin,74,citizenship RU/BY
+Q128746,Ірвінг Берлін,Irving Berlin,73,citizenship RU/BY
+Q182165,Прем'єр-ліга,Russian Premier League,73,ru/by link
+Q214816,П'єр Бейль,Pierre Bayle,73,grim occupation: theologian
+Q216936,Шон Комбс,Sean Combs,73,blocklist
+Q487684,Туркменабат,Türkmenabat,73,ru/by link
+Q491123,Кизилорда,Kyzylorda,73,ru/by link
+Q7731,Олексій Михайлович,Alexei I of Russia,73,citizenship RU/BY
+Q166350,Гімн Білорусі,My Belarusy,73,ru/by link
+Q201012,Новосибірські острови,New Siberian Islands,73,ru/by link
+Q207294,Бобруйськ,Babruysk,73,ru/by link
+Q131259,Рибак Олександр Ігорович,Alexander Rybak,72,citizenship RU/BY
+Q208993,Реріх Микола Костянтинович,Nicholas Roerich,72,citizenship RU/BY
+Q152503,Михайло Борисович Ходорковський,Mikhail Khodorkovsky,72,citizenship RU/BY
+Q260794,Санні Леоні,Sunny Leone,72,grim occupation: pornographic
+Q438839,Дугін Олександр Гелійович,Alexander Dugin,72,citizenship RU/BY
+Q82207,Індигірка,Indigirka,72,ru/by link
+Q19347291,Дедпул,Deadpool,72,adult content
+Q152350,Броненосець «Потьомкін»,Battleship Potemkin,71,russian-language only
+Q192281,Північна Земля,Severnaya Zemlya,71,ru/by link
+Q47230,Аршавін Андрій Сергійович,Andrey Arshavin,71,citizenship RU/BY
+Q29112,Спартак,Spartak Moscow,71,ru/by link
+Q160149,Марк Ротко,Mark Rothko,71,citizenship RU/BY
+Q44079,Кирило Александрійський,Cyril of Alexandria,71,grim occupation: Pope
+Q170040,Рубін,Rubin Kazan,70,ru/by link
+Q238955,Долорес Ібаррурі,Dolores Ibárruri,70,soviet citizenship
+Q29115,Локомотив,FC Lokomotiv Moscow,70,ru/by link
+Q201377,Оскар Пісторіус,Oscar Pistorius,70,blocklist
+Q207416,Бартоломе де лас Касас,Bartolomé de las Casas,70,grim occupation: theologian
+Q310866,Андреєв Леонід Миколайович,Leonid Andreyev,70,citizenship RU/BY
+Q49080,Бабель Ісак Еммануїлович,Isaak Babel,70,citizenship RU/BY
+Q191734,Григорій Ніський,Gregory of Nyssa,69,grim occupation: theologian
+Q133318,Сафін Марат Михайлович,Marat Safin,69,citizenship RU/BY
+Q211785,Салтиков-Щедрін Михайло Євграфович,Mikhail Saltykov-Shchedrin,69,citizenship RU/BY
+Q22102,Латиніна Лариса Семенівна,Larisa Latynina,69,citizenship RU/BY
+Q152318,Савицька Світлана Євгенівна,Svetlana Savitskaya,69,citizenship RU/BY
+Q172957,Ту-154,Tupolev Tu-154,69,ru/by link
+Q17497,Динамо,FC Dinamo Moscow,68,ru/by link
+Q17297,матрьошка,matryoshka doll,68,ru/by link
+Q1823418,Муратов Дмитро Андрійович,Dmitri Muratov,68,citizenship RU/BY
+Q189937,Джон Нокс,John Knox,68,grim occupation: theologian
+Q207459,Григорій Зінов'єв,Grigory Zinoviev,68,citizenship RU/BY
+Q19253,Чудсько-Псковське озеро,Lake Peipus,67,ru/by link
+Q202163,Лужники,Luzhniki Stadium,67,ru/by link
+Q348497,Еренбург Ілля Григорович,Ilya Ehrenburg,67,citizenship RU/BY
+Q460756,Плісецька Майя Михайлівна,Maya Plisetskaya,67,citizenship RU/BY
+Q5595,Куршська коса,Curonian Spit,67,ru/by link
+Q152043,Мстислав Ростропович,Mstislav Rostropovich,66,citizenship RU/BY
+Q203002,Ігор Володимирович Акінфєєв,Igor Akinfeev,66,citizenship RU/BY
+Q281278,Олів'є,Olivier salad,66,ru/by link
+Q609176,Далекий Схід Росії,Russian Far East,66,ru/by link
+Q192243,Дуга Струве,Struve Geodetic Arc,66,ru/by link
+Q295420,Баришніков Михайло Миколайович,Mikhail Baryshnikov,66,soviet citizenship
+Q187172,Бодхідхарма,Bodhidharma,66,grim occupation: monk
+Q20469,Дзагоєв Алан Елізбарович,Alan Dzagoev,66,citizenship RU/BY
+Q75745,Селенга,Selenga,66,ru/by link
+Q104148,Смислов Василь Васильович,Vasily Smyslov,65,citizenship RU/BY
+Q171976,Островський Олександр Миколайович,Alexander Ostrovsky,65,citizenship RU/BY
+Q22868,RT,RT,65,ru/by link
+Q69351,Мухаммед ібн Абд аль-Ваххаб,Muhammad ibn Abd al-Wahhab,65,grim occupation: theologian
+Q18809,Луначарський Анатолій Васильович,Anatoly Lunacharsky,65,citizenship RU/BY
+Q272504,Маркус Гарві,Marcus Garvey,65,grim occupation: religious leader
+Q335064,Короленко Володимир Галактіонович,Vladimir Korolenko,65,citizenship RU/BY
+Q199894,Томас Кранмер,Thomas Cranmer,64,grim occupation: theologian
+Q201866,Кержаков Олександр Анатолійович,Aleksandr Kerzhakov,64,citizenship RU/BY
+Q1741798,Рамануджа,Shri Ramanujacharya,64,grim occupation: theologian
+Q217198,Сергій Карякін,Sergey Karjakin,64,citizenship RU/BY
+Q494596,Філіп Кіркоров,Philipp Kirkorov,64,citizenship RU/BY
+Q55208,Андрій Кончаловський,Andrei Konchalovsky,64,citizenship RU/BY
+Q2709,Саша Грей,Sasha Grey,63,grim occupation: pornographic
+Q650555,Кино,Kino,63,soviet origin
+Q152474,Рафаель Трухільйо,Rafael Trujillo,63,grim occupation: dictator
+Q231630,Гапріндашвілі Нона Терентіївна,Nona Gaprindashvili,63,soviet citizenship
+Q246417,Черишев Денис Дмитрович,Denis Cheryshev,63,citizenship RU/BY
+Q250225,Петербурзький метрополітен,Saint Petersburg Metro,63,ru/by link
+Q310873,Нікулін Юрій Володимирович,Yuri Nikulin,63,citizenship RU/BY
+Q209481,Із широко заплющеними очима,Eyes Wide Shut,63,adult content
+Q220854,Краснодар,FC Krasnodar,63,ru/by link
+Q242454,Земфіра,Zemfira,63,citizenship RU/BY
+Q253395,Белла Ахмадуліна,Bella Akhmadulina,63,citizenship RU/BY
+Q154240,Пугачов Омелян Іванович,Yemelyan Pugachev,63,citizenship RU/BY
+Q192157,Біла,Belaya,63,ru/by link
+Q104865,Комаров Володимир Михайлович,Vladimir Komarov,62,soviet-only citizenship
+Q110802,Татарська протока,Strait of Tartary,62,ru/by link
+Q194363,Ніжинський Вацлав Фомич,Vaslav Nijinsky,62,citizenship RU/BY
+Q312480,Леонід Гайдай,Leonid Gaidai,62,citizenship RU/BY
+Q717810,Євген Леонов,Yevgeny Leonov,62,citizenship RU/BY
+Q380250,Інокентій Смоктуновський,Innokenty Smoktunovsky,62,citizenship RU/BY
+Q144439,Болеслав Прус,Bolesław Prus,62,citizenship RU/BY
+Q209004,Лєсков Микола Семенович,Nikolai Leskov,62,citizenship RU/BY
+Q210252,Ключевська Сопка,Klyuchevskaya Sopka,62,ru/by link
+Q146673,Основний інстинкт,,61,adult content
+Q55190,Бондарчук Сергій Федорович,Sergei Bondarchuk,61,citizenship RU/BY
+Q466330,Міра Баї,Meera,61,grim occupation: mystic
+Q95677819,Джордж Флойд,George Floyd,61,grim occupation: pornographic
+Q347685,Корній Чуковський,Korney Chukovsky,61,citizenship RU/BY
+Q151646,Бела Кун,Béla Kun,60,soviet citizenship
+Q192506,Горовиць Володимир Самійлович,Vladimir Horowitz,60,citizenship RU/BY
+Q82695,Гайдар Єгор Тимурович,Egor Gajdar,60,citizenship RU/BY
+Q153981,Томас Мюнцер,Thomas Müntzer,60,grim occupation: theologian
+Q234458,Ірина Шейк,Irina Shayk,60,citizenship RU/BY
+Q4131386,Поліна Гагаріна,Polina Gagarina,60,citizenship RU/BY
+Q55636,Мігель Ідальго,Miguel Hidalgo Y Costilla,60,grim occupation: theologian
+Q57590,Микола Азаров,Mykola Azarov,60,blocklist
+Q152298,Титов Герман Степанович,Gherman Titov,60,citizenship RU/BY
+Q189164,Шаляпін Федір Іванович,Feodor Chaliapin,60,citizenship RU/BY
+Q208054,Протока Лаперуза,La Pérouse Strait,60,ru/by link
+Q311826,Мухаммед Абдо,Muhammad Abduh,60,grim occupation: theologian
+Q208268,Командорські острови,Commander Islands,59,ru/by link
+Q200437,Сталкер,Stalker,59,russian-language only
+Q231582,Падмасамбхава,Padmasambhava,59,grim occupation: religious leader
+Q182930,Ростов,FC Rostov,59,ru/by link
+Q313324,Бо Цзюй-і,Bai Juyi,59,grim occupation: monk
+Q233092,Аса Акіра,Asa Akira,59,grim occupation: pornographic
+Q18288,Катюша,Katyusha,58,soviet origin
+Q212889,Корчний Віктор Львович,Viktor Korchnoi,58,soviet citizenship
+Q23448791,Соболенко Арина Сергіївна,Aryna Sabalenka,58,citizenship RU/BY
+Q205711,Соловецькі острови,Solovetsky Islands,58,ru/by link
+Q210735,Томас Торквемада,Tomás de Torquemada,58,grim occupation: monk
+Q521817,Ян Непомнящий,Ian Nepomniachtchi,58,citizenship RU/BY
+Q178389,балалайка,balalaika,58,ru/by link
+Q201843,Ханка,Khanka,58,ru/by link
+Q233240,Стормі Деніелс,Stormy Daniels,58,grim occupation: pornographic
+Q125772,Соляріс,Solaris,57,russian-language only
+Q207727,Пауль Керес,Paul Keres,57,soviet citizenship
+Q488159,Дід Мороз,Ded Moroz,57,ru/by link
+Q200203,Бурановські бабусі,Buranovskiye Babushki,57,ru/by link
+Q207777,Уссурі,Ussuri,57,ru/by link
+Q270951,Алсу,Alsou,57,citizenship RU/BY
+Q2854543,Катерининський палац,Catherine Palace,57,ru/by link
+Q570567,Останнє танго в Парижі,Last Tango in Paris,57,adult content
+Q232754,Водянова Наталія Михайлівна,Natalia Vodianova,57,citizenship RU/BY
+Q101516,Прокудін-Горський Сергій Михайлович,Sergei Prokudin-Gorskii,56,citizenship RU/BY
+Q1029664,Сафіна Дінара Мубінівна,Dinara Safina,56,citizenship RU/BY
+Q11667,Дементьєва Олена В'ячеславівна,Elena Dementieva,56,citizenship RU/BY
+Q187247,Карелін Олександр Олександрович,Alexander Karelin,56,citizenship RU/BY
+Q21622022,Медведєв Даниїл Сергійович,Daniil Medvedev,56,citizenship RU/BY
+Q42055714,Рибакіна Олена Андріївна,Elena Rybakina,56,citizenship RU/BY
+Q192064,Кузнецова Світлана Олександрівна,Svetlana Kuznetsova,56,citizenship RU/BY
+Q237081,Ані Лорак,Ani Lorak,56,citizenship RU/BY
+Q30628,Тера Патрік,Tera Patrick,55,grim occupation: pornographic
+Q318064,Доґен,Dōgen,55,grim occupation: monk
+Q53105,Москва сльозам не вірить,Moscow Does Not Believe in Tears,55,russian-language only
+Q14566553,П'ятдесят відтінків сірого,Fifty Shades of Grey,55,adult content
+Q297750,Арвідас Сабоніс,Arvydas Sabonis,55,soviet citizenship
+Q191101,БАТЕ,FC BATE Borisov,55,ru/by link
+Q124890,Ріхтер Святослав Теофілович,Sviatoslav Richter,54,citizenship RU/BY
+Q1601986,Батьківщина-Мати,The Motherland Calls,54,ru/by link
+Q24261863,Little Big,Little Big,54,ru/by link
+Q211477,Динамо,FC Dinamo Minsk,54,ru/by link
+Q28988,Ананда,Ānanda,54,grim occupation: monk
+Q658192,Вільнюський університет,Vilnius University,54,ru/by link
+Q948023,Дерсу Узала,Dersu Uzala,54,soviet origin
+Q207534,Альфред Тарський,Alfred Tarski,54,citizenship RU/BY
+Q330067,Перший канал,Channel One Russia,54,ru/by link
+Q72579,Семюел Ґолдвін,Samuel Goldwyn,54,citizenship RU/BY
+Q106374,Халіфман Олександр Валерійович,Alexander Khalifman,53,citizenship RU/BY
+Q1076041,Наташа Корольова,Natasha Korolyova,53,citizenship RU/BY
+Q486250,ГЛОНАСС,GLONASS,53,ru/by link
+Q49941,Чиччоліна,Ilona Staller,53,grim occupation: pornographic
+Q620950,Олександра Костенюк,Alexandra Kosteniuk,53,citizenship RU/BY
+Q1999930,Діамантова рука,The Diamond Arm,53,russian-language only
+Q381944,Ельдар Рязанов,Eldar Ryazanov,53,citizenship RU/BY
+Q26456,Раші,Rashi,53,grim occupation: theologian
+Q55499,Туманна,Tumen River,53,ru/by link
+Q16514790,Пушилін Денис Володимирович,Denis Pushilin,52,citizenship RU/BY
+Q310821,Рабі Аківа,Akiva ben Joseph,52,grim occupation: theologian
+Q28616,Горьківський автомобільний завод,GAZ,52,ru/by link
+Q329347,Лукойл,Lukoil,52,ru/by link
+Q486778,Гельфанд Борис Абрамович,Boris Gelfand,52,citizenship RU/BY
+Q18066,Успенський Едуард Миколайович,Eduard Uspensky,52,citizenship RU/BY
+Q232720,Чибурданідзе Мая Григорівна,Maia Chiburdanidze,52,soviet citizenship
+Q235069,Мері Бейкер Едді,Mary Baker Eddy,52,grim occupation: theologian
+Q287099,Собчак Ксенія Анатоліївна,Kseniya Sobchak,52,citizenship RU/BY
+Q11648811,Життя Адель,Blue Is the Warmest Colour,51,adult content
+Q147878,Іванове дитинство,Ivan's Childhood,51,russian-language only
+Q381884,Сергій Лазарев,Sergey Lazarev,51,citizenship RU/BY
+Q312474,Ніколаєв Андріян Григорович,Andriyan Nikolayev,51,citizenship RU/BY
+Q461457,Біломорсько-Балтійський канал,White Sea – Baltic Canal,51,ru/by link
+Q295114,Німцович Арон Ісайович,Aaron Nimzovich,51,citizenship RU/BY
+Q487141,Сільвія Сейнт,Silvia Saint,51,grim occupation: pornographic
+Q503046,Андрій Рубльов,Andrei Rublev,51,soviet origin
+Q240444,Ахмат,FC Akhmat Grozny,50,ru/by link
+Q317792,Поляков Валерій Володимирович,Valeri Polyakov,50,citizenship RU/BY
+Q335293,Кумараджива,Kumārajīva,50,grim occupation: monk
+Q979668,Данило Квят,Daniil Kvyat,50,citizenship RU/BY
+Q310184,Джордж Баланчин,George Balanchine,50,citizenship RU/BY
+Q593870,Незаймані ліси Комі,Virgin Komi Forests,50,ru/by link
+Q222227,Кукай,Kūkai,50,grim occupation: monk
+Q845176,Війна і мир,War and Peace (film series),50,soviet origin
+Q239379,Кара-Богаз-Гол,Garabogazköl,49,ru/by link
+Q44496,Чикатило Андрій Романович,Andréi Chikatilo,49,citizenship RU/BY
+Q211962,Троїце-Сергієва лавра,Trinity Lavra of St. Sergius,49,ru/by link
+Q2309,АвтоВАЗ,AvtoVAZ,49,ru/by link
+Q726105,Володимир Меньшов,Vladimir Menshov,49,citizenship RU/BY
+Q190001,Континентальна хокейна ліга,Kontinental Hockey League,49,ru/by link
+Q274778,Крила Рад,FC Krylia Sovetov Samara,49,ru/by link
+Q603622,Казанський кремль,Kazan Kremlin,49,ru/by link
+Q838149,Дзеркало,The Mirror,49,russian-language only
+Q233259,Ліза Енн,Lisa Ann,48,grim occupation: pornographic
+Q19559884,Огест Еймс,August Ames,48,grim occupation: pornographic
+Q25763,Великий Іран,Greater Iran,48,ru/by link
+Q277576,Путорана,Putorana Plateau,48,ru/by link
+Q295746,Саленко Олег Анатолійович,Oleg Salenko,48,citizenship RU/BY
+Q506013,Глибоке горло,Deep Throat,48,adult content
+Q889348,Урал,FC Ural Yekaterinburg,48,ru/by link
+Q312320,Маріус Петіпа,Marius Petipa,48,citizenship RU/BY
+Q340595,Цвейба Ахрік Сократович,Akhrik Tsveiba,48,citizenship RU/BY
+Q777739,Іван Васильович змінює професію,Ivan Vasilievich: Back to the Future,48,russian-language only
+Q1127167,Стомлені сонцем,Burnt by the Sun,47,ru/by link
+Q270725,Новодівичий монастир,Novodevichy Convent,47,ru/by link
+Q650720,Більшовик,Bolshevik Island,47,ru/by link
+Q845868,Таймир,Taymyr,47,ru/by link
+Q217372,Острів Жовтневої Революції,October Revolution Island,47,ru/by link
+Q459392,Никифоров Юрій Валерійович,Yuriy Nikiforov,47,citizenship RU/BY
+Q18749736,Джонні Сінс,Johnny Sins,47,grim occupation: pornographic
+Q233118,Трейсі Лордс,Traci Lords,47,grim occupation: pornographic
+Q316343,Васубандгу,Vasubandhu,47,grim occupation: monk
+Q320142,Шаріпутра,Śāriputra,47,grim occupation: monk
+Q791652,Авачинська Сопка,Avachinsky,47,ru/by link
+Q324338,Торпедо,FC Torpedo Moscow,46,ru/by link
+Q4052939,War Thunder,War Thunder,46,ru/by link
+Q485529,Дедюшко Олександр Вікторович,Aleksandr Dedyushko,46,citizenship RU/BY
+Q161731,Чебурашка,Cheburashka,46,soviet origin
+Q228832,Волкова Юлія Олегівна,Julia Volkova,46,citizenship RU/BY
+Q277683,Ленські стовпи,Lena Pillars,46,ru/by link
+Q590342,World of Tanks,World of Tanks,46,ru/by link
+Q913426,Іронія долі,The Irony of Fate,46,russian-language only
+Q210134,Луїс Кан,Louis Kahn,46,citizenship RU/BY
+Q42654,Російська блакитна,Russian Blue,46,ru/by link
+Q254220,Кабаєва Аліна Маратівна,Alina Kabaeva,46,citizenship RU/BY
+Q28132520,Лана Роудс,Lana Rhoades,46,grim occupation: pornographic
+Q4444,Особливо небезпечний,Wanted,46,ru/by link
+Q495560,Шайла Стайлз,Shyla Stylez,46,grim occupation: pornographic
+Q648391,Котельний острів,Kotelny Island,46,ru/by link
+Q827505,Волго-Донський канал,Volga–Don Canal,46,ru/by link
+Q1130395,Іди та дивись,Come and See,45,soviet origin
+Q118976,Олександр Невський,Alexander Nevsky,45,russian-language only
+Q159436,Джессі Джейн,Jesse Jane,45,grim occupation: pornographic
+Q469439,Шитао,Shitao,45,grim occupation: monk
+Q217362,Північний острів,Severny Island,45,ru/by link
+Q229566,Кармен Касс,Carmen Kass,45,soviet citizenship
+Q531866,Шахтар,FC Shakhtyor Salihorsk,45,ru/by link
+Q15972383,Левіафан,Leviathan,45,ru/by link
+Q212776,1812 рік,1812 Overture,45,ru/by link
+Q231657,Торі Блек,Tori Black,45,grim occupation: pornographic
+Q745945,Обська губа,Gulf of Ob,45,ru/by link
+Q279359,Віленський Ґаон,Gaon of Vilnius,44,citizenship RU/BY
+Q311057,Борис I Михайло,Boris I of Bulgaria,44,grim occupation: monk
+Q48514,Сессю,Sesshū Tōyō,44,grim occupation: monk
+Q274642,Амкар,FC Amkar Perm,44,ru/by link
+Q280918,Покидаючи Лас-Вегас,,44,adult content
+Q319682,Луїс Барт Маєр,Louis B. Mayer,44,citizenship RU/BY
+Q488509,Шапка-вушанка,ushanka,44,ru/by link
+Q147881,Цар-гармата,Tsar Cannon,44,ru/by link
+Q733059,Монгол,Mongol,44,ru/by link
+Q118490,Попович Павло Романович,Pavel Popovich,43,citizenship RU/BY
+Q2137561,Уфа,FC Ufa,43,ru/by link
+Q65115154,Бель Дельфін,Belle Delphine,43,grim occupation: pornographic
+Q829250,Людина з кіноапаратом,Man with a Movie Camera,43,soviet origin
+Q839630,Корякська сопка,Koryaksky,43,ru/by link
+Q15838823,Аксьонов Сергій Валерійович,Sergei Aksyonov,43,citizenship RU/BY
+Q909445,Сором,Shame,43,adult content
+Q147875,Цар-дзвін,Tsar Bell,43,ru/by link
+Q623329,Люйшунькоу,Lüshunkou District,43,ru/by link
+Q638156,Автомобільний завод імені Лихачова,ZiL,43,ru/by link
+Q542283,котлета по-київськи,chicken Kiev,43,ru/by link
+Q1138968,Ностальгія,Nostalghia,42,soviet origin
+Q955619,Рой Джонс,Roy Jones Jr.,42,citizenship RU/BY
+Q217685,Калігула,Caligula,42,adult content
+Q741351,Канал імені Москви,Moscow Canal,42,ru/by link
+Q830553,Небезпечні зв'язки,Dangerous Liaisons,42,adult content
+Q212806,Південний острів,Yuzhny Island,42,ru/by link
+Q55188,Земля,Earth,42,soviet origin
+Q662342,К-19,K-19: The Widowmaker,42,ru/by link
+Q917583,Снігурка,Snegurochka,42,ru/by link
+Q1313289,Еммануель,Emmanuelle,41,adult content
+Q714524,Летять журавлі,The Cranes Are Flying,41,russian-language only
+Q155495,Золоті гори Алтаю,Golden Mountains of Altai,41,ru/by link
+Q772725,Динамо-Берестя,FC Dynamo Brest,41,ru/by link
+Q240438,Аланія,FC Alania Vladikavkaz,41,ru/by link
+Q504157,Фатальний потяг,Fatal Attraction,41,adult content
+Q2306068,Біле сонце пустелі,White Sun of the Desert,41,russian-language only
+Q493807,Янгольське серце,Angel Heart,41,adult content
+Q43590358,Пасічник Леонід Іванович,Leonid Pasechnik,40,citizenship RU/BY
+Q1953944,"Кавказька полонянка, або Нові пригоди Шурика","Kidnapping, Caucasian Style",40,russian-language only
+Q300552,Сербський фільм,A Serbian Film,40,adult content
+Q545869,Німан,FC Neman Grodno,40,ru/by link
+Q727147,Хімки,FC Khimki,40,ru/by link
+Q385494,Повернення,The Return,40,ru/by link
+Q726285,Гомель,FC Gomel,40,ru/by link

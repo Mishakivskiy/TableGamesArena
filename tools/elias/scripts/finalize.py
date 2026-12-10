@@ -5,7 +5,7 @@ import json, gzip, hashlib, pathlib, statistics, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parent.parent; P = ROOT / "data" / "packs"; PUB = ROOT / "data" / "packs-public"
 if PUB.exists(): shutil.rmtree(PUB)
 PUB.mkdir()
-ids = ["elias-r1-hard", "elias-r2-taboo", "elias-r3-people", "elias-r4-drawing", "elias-r5-very-hard", "elias-r6-english"]
+ids = ["elias-r1-hard", "elias-r2-taboo", "elias-r3-people", "elias-r4-drawing", "elias-r5-very-hard", "elias-r6-english", "elias-r7-turkish"]
 packs = {i: json.load(open(P / f"{i}.json", encoding="utf-8")) for i in ids if (P / f"{i}.json").exists()}
 man, tot, totgz, V = [], 0, 0, {}
 fmt = lambda b: f"{b/1024:.0f} kB"
@@ -23,8 +23,13 @@ V.update(R1_TOTAL=len(r1), R1_B2=len(b2), R1_B1=len(b1), R1_B2_HARDER=sum(1 for 
 r2 = E_("elias-r2-taboo"); m2 = statistics.median(e["rank"] for e in r2)
 V.update(R2_TOTAL=len(r2), R2_EASIER=sum(1 for e in r2 if e["rank"] <= m2), R2_HARDER=sum(1 for e in r2 if e["rank"] > m2))
 r4 = E_("elias-r4-drawing"); V["R4_TOTAL"] = len(r4)
-r5 = E_("elias-r5-very-hard"); c1 = [e for e in r5 if e["source"] == "C1"]; m5 = statistics.median(e["rank"] for e in r5)
-V.update(R5_TOTAL=len(r5), R5_C1=len(c1), R5_PICK=len(r5) - len(c1), R5_HARDER=sum(1 for e in r5 if e["rank"] >= m5))
+r5 = E_("elias-r5-very-hard"); c1 = [e for e in r5 if e.get("source") == "C1"]
+# v1.1.0: tech entries outside the uavocab top-12 000 carry the sentinel rank 12 001 (counted as rare, as in the engine).
+# The median stays the median of the v1.0.0 entries (C1 + unrated-picked), so the "harder" half of the old pack is unchanged.
+m5 = statistics.median(e["rank"] for e in r5 if e.get("level") != "tech")
+R5K = lambda e: e.get("rank", 0)   # same convention as the engine (missing rank -> 0)
+V.update(R5_TOTAL=len(r5), R5_C1=len(c1), R5_PICK=len(r5) - len(c1), R5_HARDER=sum(1 for e in r5 if R5K(e) >= m5), R5_TECH=sum(1 for e in r5 if e.get("level") == "tech"),
+            R5_UNRATED=sum(1 for e in r5 if e.get("source") == "unrated-picked"))
 r6 = E_("elias-r6-english"); V.update(R6_TOTAL=len(r6), R6_A1=sum(1 for e in r6 if e["cefr"] == "A1"), R6_A2=sum(1 for e in r6 if e["cefr"] == "A2"), R6_CLEAN=sum(1 for e in r6 if not e["flags"]))
 if "elias-r3-people" in packs:
     r3 = E_("elias-r3-people"); cl = [e for e in r3 if not set(e["flags"]) & {"controversial", "ru-state", "sensitive"}]

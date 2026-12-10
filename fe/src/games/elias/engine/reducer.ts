@@ -1,11 +1,14 @@
-import { drawCard, ensureDeck } from "./deck";
+import { drawCard, ensureDeck, getEntry } from "./deck";
 import { assertValidForStart, createLobbyGame } from "./createGame";
 import {
   buildRoundPlan,
   COUNTDOWN_MS,
+  enabledRoundsFromCounts,
   hasSharedTurnClock,
   isUnlimitedWords,
   normalizeEnabledRounds,
+  normalizeRoundCounts,
+  normalizeTabooForbiddenCount,
   TIMER_GRACE_MS,
   UNDO_WINDOW_MS,
 } from "./rules";
@@ -23,6 +26,7 @@ import type {
   CardOutcome,
   CardResult,
   Command,
+  CurrentCard,
   Deps,
   Effect,
   Game,
@@ -144,7 +148,7 @@ function drawIntoTurn(
   if (!game.turn) throw new EngineError("WRONG_PHASE");
   const drawn = drawCard(game, rules.packId, deps);
   let g = drawn.game;
-  const card =
+  const card: CurrentCard =
     rules.special === "PEOPLE_BOTH_PARTS"
       ? {
           entryId: drawn.entryId,
@@ -152,6 +156,18 @@ function drawIntoTurn(
           part: { first: false, last: false },
         }
       : { entryId: drawn.entryId, revealed };
+
+  if (rules.special === "TABOO_FORBIDDEN") {
+    const entry = getEntry(deps.packs[rules.packId], drawn.entryId);
+    const pool =
+      entry && "forbidden" in entry ? entry.forbidden.slice() : [];
+    const want = normalizeTabooForbiddenCount(
+      g.settings.tabooForbiddenCount,
+    );
+    const n = Math.min(want, pool.length);
+    card.forbiddenShown =
+      n >= pool.length ? pool : deps.random.shuffle(pool).slice(0, n);
+  }
 
   g = {
     ...g,
@@ -239,8 +255,125 @@ function finishCard(
     };
     return { game: touch(g, now), effects };
   }
+
+  // Drawing (shared clock, unlimited words): like R5 — after score land on
+  // WORD_HIDDEN so the drawer taps reveal for the next word (clock keeps running).
+  if (
+    rules.special === "DRAW_CANVAS" &&
+    isUnlimitedWords(rules) &&
+    hasSharedTurnClock(rules)
+  ) {
+    return advanceDrawingAfterScore(g, now, effects);
+  }
+
+  // R5 (22s × N words): after score, skip WORD_DONE and land on WORD_HIDDEN
+  // for the next word — one tap to reveal, not next+double-confirm.
+  if (
+    rules.mode === "WORD_TIMER" &&
+    !hasSharedTurnClock(rules) &&
+    !isUnlimitedWords(rules)
+  ) {
+    return advanceWordTimerAfterScore(g, now, effects);
+  }
+
   g = { ...g, phase: "WORD_DONE" };
   return { game: touch(g, now), effects };
+}
+
+/** After scoring an R5-style word: next WORD_HIDDEN or TURN_REVIEW. */
+function advanceWordTimerAfterScore(
+  game: Game,
+  now: number,
+  effects: Effect[],
+): ApplyResult {
+  const rules = currentRules(game);
+  const nextIndex = (game.turn?.wordIndex ?? 0) + 1;
+  const wordsPerTurn = rules.wordsPerTurn ?? 1;
+  if (game.turn?.lastWord || nextIndex >= wordsPerTurn) {
+    return {
+      game: touch(
+        {
+          ...game,
+          phase: "TURN_REVIEW",
+          turn: game.turn
+            ? {
+                ...game.turn,
+                endsAt: undefined,
+                pausedRemainingMs: undefined,
+                card: null,
+              }
+            : null,
+        },
+        now,
+      ),
+      effects,
+    };
+  }
+
+  return {
+    game: touch(
+      {
+        ...game,
+        phase: "WORD_HIDDEN",
+        turn: {
+          ...game.turn!,
+          wordIndex: nextIndex,
+          card: null,
+          endsAt: undefined,
+        },
+      },
+      now,
+    ),
+    effects: [...effects, { kind: "persist" }],
+  };
+}
+
+/** After scoring a drawing word: WORD_HIDDEN for reveal; shared clock unchanged. */
+function advanceDrawingAfterScore(
+  game: Game,
+  now: number,
+  effects: Effect[],
+): ApplyResult {
+  const clockOver =
+    game.turn?.endsAt != null && now + TIMER_GRACE_MS >= game.turn.endsAt;
+  if (clockOver || game.turn?.lastWord) {
+    return {
+      game: touch(
+        {
+          ...game,
+          phase: "TURN_REVIEW",
+          turn: game.turn
+            ? {
+                ...game.turn,
+                endsAt: undefined,
+                pausedRemainingMs: undefined,
+                card: null,
+              }
+            : null,
+        },
+        now,
+      ),
+      effects,
+    };
+  }
+
+  const nextIndex = (game.turn?.wordIndex ?? 0) + 1;
+  return {
+    game: touch(
+      {
+        ...game,
+        phase: "WORD_HIDDEN",
+        turn: {
+          ...game.turn!,
+          wordIndex: nextIndex,
+          card: null,
+          endsAt: game.turn!.endsAt,
+        },
+      },
+      now,
+    ),
+    effects: [...effects, { kind: "clearCanvas" }, { kind: "persist" }],
+  };
 }
 
 /**
@@ -349,11 +482,8 @@ function goToNextRoundOrResult(game: Game, deps: Deps, now: number): ApplyResult
     return prepareRound(g, deps, now);
   }
 
-  const [a, b] = totals(game);
-  if (a === b) {
-    return beginSuddenDeath(game, deps, now);
-  }
-
+  // Ties are fine for a party game — no forced “sudden death” mini-round.
+  void deps;
   return {
     game: touch({ ...game, phase: "RESULT", turn: null }, now),
     effects: [{ kind: "persist" }],
@@ -390,17 +520,9 @@ function beginSuddenDeath(game: Game, deps: Deps, now: number): ApplyResult {
     hasCountdown: false,
   };
   void rules;
-  const ensured = ensureDeck(
-    {
-      ...g,
-      // temporarily point round to sudden rules via a synthetic approach:
-      rounds: g.rounds.some((r) => r.packId === suddenRules.packId)
-        ? g.rounds
-        : [...g.rounds, suddenRules],
-    },
-    suddenRules,
-    deps,
-  );
+  // Ensure the R5 deck without appending sudden rules onto the party plan
+  // (that previously made a 1-round game look like it grew a second round).
+  const ensured = ensureDeck(g, suddenRules, deps);
   g = { ...ensured.game, phase: "SUDDEN_DEATH", sudden: g.sudden };
 
   // Pick next explainer for team 0
@@ -630,18 +752,43 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
       if (cmd.settings.excludeFlags) {
         settings.excludeFlags = cmd.settings.excludeFlags;
       }
-      if (cmd.settings.enabledRounds) {
+      if (cmd.settings.roundCounts) {
+        settings.roundCounts = normalizeRoundCounts(
+          cmd.settings.roundCounts,
+          cmd.settings.enabledRounds ?? settings.enabledRounds,
+          cmd.settings.drawingEnabled,
+        );
+        settings.enabledRounds = enabledRoundsFromCounts(settings.roundCounts);
+      } else if (cmd.settings.enabledRounds) {
         settings.enabledRounds = normalizeEnabledRounds(
           cmd.settings.enabledRounds,
           cmd.settings.drawingEnabled,
         );
-      } else if (cmd.settings.drawingEnabled !== undefined) {
-        settings.enabledRounds = normalizeEnabledRounds(
+        settings.roundCounts = normalizeRoundCounts(
+          undefined,
           settings.enabledRounds,
-          cmd.settings.drawingEnabled,
+          settings.drawingEnabled,
         );
+      } else if (cmd.settings.drawingEnabled !== undefined) {
+        const nextCounts = { ...normalizeRoundCounts(settings.roundCounts) };
+        if (cmd.settings.drawingEnabled === false) {
+          nextCounts.DRAWING = 0;
+        } else if (nextCounts.DRAWING === 0) {
+          nextCounts.DRAWING = 1;
+        }
+        settings.roundCounts = nextCounts;
+        settings.enabledRounds = enabledRoundsFromCounts(nextCounts);
       }
       settings.drawingEnabled = settings.enabledRounds.includes("DRAWING");
+      if (cmd.settings.tabooForbiddenCount !== undefined) {
+        settings.tabooForbiddenCount = normalizeTabooForbiddenCount(
+          cmd.settings.tabooForbiddenCount,
+        );
+      } else {
+        settings.tabooForbiddenCount = normalizeTabooForbiddenCount(
+          settings.tabooForbiddenCount,
+        );
+      }
       const { players, teams } = buildPlayers(settings);
       return {
         game: touch(
@@ -1205,6 +1352,40 @@ export function apply(game: Game, cmd: Command, deps: Deps): ApplyResult {
     case "endGame": {
       return {
         game: touch({ ...game, phase: "GAME_END", turn: null }, now),
+        effects: [{ kind: "persist" }],
+      };
+    }
+
+    case "backToLobby": {
+      // Only before any play — otherwise lobby “edit” would wipe a live game.
+      if (game.phase !== "ROUND_INTRO") {
+        throw new EngineError("WRONG_PHASE");
+      }
+      if (game.roundIndex !== 0 || game.scoreLog.length > 0 || game.turn) {
+        throw new EngineError("NOT_ALLOWED_IN_ROUND");
+      }
+      return {
+        game: touch(
+          {
+            ...game,
+            phase: "LOBBY",
+            id: "lobby",
+            seed: "",
+            rngCounter: 0,
+            roundIndex: 0,
+            startTeam: 0,
+            turnIndex: 0,
+            turnOrder: [],
+            turn: null,
+            decks: {},
+            usedIds: [],
+            scoreLog: [],
+            packVersions: {},
+            sudden: undefined,
+            rounds: buildRoundPlan(game.settings),
+          },
+          now,
+        ),
         effects: [{ kind: "persist" }],
       };
     }
